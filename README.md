@@ -13,9 +13,13 @@ Nu se instalează nimic, nu e nevoie de server, nu folosește niciun serviciu AI
 4. **Verifică dosarul** → raport cu erori și avertismente, cu link la documentul în cauză. Se poate printa sau salva ca PDF.
 5. Dosarul se poate salva ca `.json` și redeschide mai târziu (format compatibil cu aplicația Java de mai jos).
 
+**Varianta publicată pe claude.ai** (`web/artifact/`): aceeași pagină, plus butonul „✦ Citește cu Claude”, care
+trimite documentul (textul PDF-ului sau poza) la Claude prin contul utilizatorului, doar la apăsare și cu acord
+la prima folosire. Valorile citite apar marcate „citit de Claude - verificați”; verificarea finală rămâne cea locală.
+
 Documente de test: `examples/documente-test/` (date fictive; declarația are intenționat altă greutate și alt număr de înmatriculare).
 
-Pentru dezvoltare: sursa este `web/src/app.html`; după modificări rulați `python3 web/build.py`, care include pdf.js
+Pentru dezvoltare: sursa este `web/src/app.html`; după modificări rulați `python3 web/build.py`, care generează ambele variante și include pdf.js
 (Mozilla, licență Apache 2.0, în `web/vendor/pdfjs/`) și exemplul în fișierul final.
 
 ## Varianta Java (linie de comandă)

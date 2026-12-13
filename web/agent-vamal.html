@@ -4,8 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agent Vamal - verificare documente de transport</title>
+<meta name="claude:search" content="Instrument de verificare a dosarelor de transport rutier: se încarcă PDF-uri și poze ale documentelor (CMR, factură, packing list, declarație vamală), câmpurile sunt citite și comparate, iar un raport arată neconcordanțele de greutate, colete, vehicul, parteneri, birouri vamale și coduri HS. Formular pe două coloane cu previzualizarea documentului și raport cu erori și avertismente.">
 <style>
   :root {
+    color-scheme: light;
     --bg: #f4f6f8; --card: #fff; --ink: #1d2733; --muted: #5d6b7a; --line: #dde3ea;
     --accent: #1f5fa8; --accent-soft: #e6eef8;
     --err: #b42318; --err-soft: #fdecea; --warn: #9a6700; --warn-soft: #fff6dd;
@@ -81,6 +83,14 @@
   .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: spin 1s linear infinite; vertical-align: middle; }
   @keyframes spin { to { transform: rotate(360deg); } }
   .muted { color: var(--muted); }
+  button.claude { background: #f3eefc; border-color: #c9b6ee; color: #4b2a8a; font-weight: 600; }
+  button.claude:hover { border-color: #6b3fc4; }
+  button.claude:disabled { opacity: .6; cursor: default; }
+  .hint.claude { color: #4b2a8a; }
+  .hint.unsure { color: var(--warn); font-weight: 600; }
+  .claude-note { margin: 0; padding: 8px 14px; background: #f7f3fd; color: #3d2470; border-bottom: 1px solid var(--line); font-size: 13px; }
+  #notice { display: none; margin: 10px 0; padding: 10px 14px; border-radius: 8px; background: var(--warn-soft); color: var(--warn); }
+  #notice.show { display: block; }
   @media (max-width: 860px) {
     .card-body { grid-template-columns: 1fr; }
     .preview { border-right: none; border-bottom: 1px solid var(--line); }
@@ -116,16 +126,19 @@
         <label class="btn" title="Fișier CSV: cod;denumire - lista oficială de birouri vamale (EU COL)">Registru birouri vamale (.csv) <input id="registry-input" type="file" accept=".csv,.txt" hidden></label>
         <span id="registry-status" class="muted"></span>
       </div>
-      <p class="privacy">Totul rulează în acest browser. Documentele nu sunt trimise nicăieri și nu este folosit niciun serviciu AI.</p>
+      <p class="privacy" id="privacy-local">Totul rulează în acest browser. Documentele nu sunt trimise nicăieri și nu este folosit niciun serviciu AI.</p>
+      <p class="privacy" id="privacy-claude" hidden>Citirea și verificarea rulează în browser. Un document ajunge la Claude (prin contul dumneavoastră) doar când apăsați „Citește cu Claude”. Verificarea finală se face tot aici, cu aceleași reguli de fiecare dată.</p>
     </div>
   </section>
 
+  <div id="notice" role="status"></div>
   <section id="docs-section">
     <h2 id="docs-title" hidden>Documente în dosar</h2>
     <div id="docs"></div>
   </section>
 
   <section id="actions" hidden>
+    <button id="claude-all" class="claude" hidden title="Trimite documentele la Claude prin contul dumneavoastră. Prima dată vi se cere acordul.">✦ Citește documentele cu Claude</button>
     <button id="run" class="primary">Verifică dosarul</button>
     <button id="save-json">Salvează dosarul (.json)</button>
     <button id="clear">Golește dosarul</button>
@@ -365,9 +378,36 @@
 /* =====================================================================
  *  Configurare pdf.js (inclus în fișier, rulează local)
  * ===================================================================== */
-if (window.pdfjsLib) {
-  const workerCode = document.getElementById('pdf-worker-src').textContent;
-  pdfjsLib.GlobalWorkerOptions.workerSrc = URL.createObjectURL(new Blob([workerCode], { type: 'text/javascript' }));
+// Fișierul offline conține codul worker-ului în pagină; versiunea publicată îl încarcă din fișierul alăturat.
+let workerReady = null;
+function ensurePdfWorker() {
+  if (!window.pdfjsLib) return Promise.resolve();
+  if (!workerReady) {
+    const inline = document.getElementById('pdf-worker-src').textContent.trim();
+    workerReady = (inline ? Promise.resolve(inline) : fetch('pdf.worker.min.js').then(r => r.text()))
+      .then(code => { pdfjsLib.GlobalWorkerOptions.workerSrc = URL.createObjectURL(new Blob([code], { type: 'text/javascript' })); });
+  }
+  return workerReady;
+}
+
+/* Integrare Claude: există doar când pagina e deschisă în claude.ai (altfel totul merge local). */
+const AI = { sample: null, images: 0, downloads: null };
+if (window.claude && typeof window.claude.use === 'function') {
+  claude.use('sample').then(async s => {
+    if (!s) return;
+    AI.sample = s;
+    const lim = await s.limits().catch(() => null);
+    AI.images = lim?.images ? lim.images.maxCount : 0;
+    document.getElementById('privacy-local').hidden = true;
+    document.getElementById('privacy-claude').hidden = false;
+    render();
+  }).catch(() => {});
+  claude.use('downloads').then(d => { AI.downloads = d; }).catch(() => {});
+}
+function notify(msg) {
+  const n = document.getElementById('notice');
+  n.textContent = msg;
+  n.classList.toggle('show', !!msg);
 }
 
 /* =====================================================================
@@ -545,12 +585,14 @@ async function readImage(file, doc) {
   doc.kind = 'photo';
   doc.fileUrl = URL.createObjectURL(file);
   doc.previews = [doc.fileUrl];
+  doc.blobs = [file];
   doc.type = guessTypeFromName(file.name) || 'CMR';
 }
 
 async function readPdf(file, doc) {
   doc.fileUrl = URL.createObjectURL(file);
   if (!window.pdfjsLib) throw new Error('cititorul PDF nu este disponibil');
+  await ensurePdfWorker();
   const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
   const lines = [];
   const pages = Math.min(pdf.numPages, 30);
@@ -564,6 +606,7 @@ async function readPdf(file, doc) {
     doc.kind = 'photo';
     doc.scanned = true;
     for (let p = 1; p <= Math.min(pdf.numPages, 4); p++) doc.previews.push(await renderPage(pdf, p, 1.6));
+    doc.blobs = doc.previews.map(dataUrlToBlob);
     doc.type = guessTypeFromName(file.name) || 'CMR';
     return;
   }
@@ -574,6 +617,14 @@ async function readPdf(file, doc) {
   doc.type = ex.type;
   doc.fields = ex.fields;
   for (const k of Object.keys(ex.fields)) doc.origin[k] = 'auto';
+}
+
+function dataUrlToBlob(url) {
+  const [head, b64] = url.split(',');
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new Blob([bytes], { type: head.match(/data:([^;]+)/)[1] });
 }
 
 async function renderPage(pdf, n, scale) {
@@ -853,6 +904,113 @@ function extract(lines, fileName) {
   return { type, fields: f };
 }
 const fmtHs = c => c.length >= 8 ? c.slice(0, 4) + ' ' + c.slice(4, 6) + ' ' + c.slice(6) : c;
+
+/* =====================================================================
+ *  Citire cu Claude (doar în claude.ai, la cererea utilizatorului)
+ * ===================================================================== */
+const CLAUDE_FIELDS = `number: numărul documentului (la declarații: MRN-ul)
+date: data documentului, ZZ.LL.AAAA
+consignorName, consignorId: expeditorul/exportatorul/furnizorul și codul lui EORI/CUI/VAT
+consigneeName, consigneeId: destinatarul/importatorul/cumpărătorul și codul lui EORI/VAT
+carrierName: transportatorul
+vehiclePlate, trailerPlate: numărul de înmatriculare al vehiculului și al remorcii, exact cum e scris
+containers: numerele de container, separate prin virgulă
+countryOfLoading, countryOfDestination: țara de încărcare/expediere și țara de destinație, cod ISO din 2 litere (RO, RS...)
+placeOfLoading, placeOfDelivery: locul încărcării și locul livrării (localitatea)
+officeOfDeparture, officeOfDestination, officeOfExit: codurile birourilor vamale de plecare/export, destinație, ieșire (ex. RO123456)
+officesOfTransit: codurile birourilor de tranzit, separate prin virgulă
+totalPackages: numărul total de colete (număr)
+totalGrossKg, totalNetKg: greutatea brută și netă totală în kg (număr, ex. 5500)
+hsCodes: codurile HS/NC ale mărfurilor, separate prin virgulă
+stampsOk: doar la CMR - true dacă vezi ștampila/semnătura expeditorului (căsuța 22) ȘI a transportatorului (căsuța 23), false dacă lipsește vreuna`;
+
+async function readWithClaude(docs) {
+  docs = docs.filter(canClaude);
+  if (!docs.length || !AI.sample) return;
+  const images = [];
+  const parts = docs.map(d => {
+    let src;
+    if (d.kind === 'pdf') {
+      src = `text extras din PDF:\n<<<\n${d.lines.join('\n').slice(0, 15000)}\n>>>`;
+    } else {
+      const free = Math.max(0, AI.images - images.length);
+      const mine = d.blobs.slice(0, free);
+      const first = images.length + 1;
+      images.push(...mine);
+      src = mine.length ? `imaginea ${first}${mine.length > 1 ? '-' + (first + mine.length - 1) : ''} de mai jos (fotografie sau scan)` : null;
+    }
+    return src ? `[document id=${d.id}] fișier „${d.fileName}”, ${src}` : null;
+  });
+  const sent = docs.filter((d, i) => parts[i]);
+  if (!sent.length) { notify('Prea multe imagini într-o singură cerere: folosiți butonul „Citește cu Claude” al fiecărui document.'); return; }
+  const prompt = `Citești documente de transport rutier internațional (CMR, factură, packing list, declarație vamală de tranzit sau export) pentru verificarea lor înainte de vamă.
+Reguli stricte:
+- Scrie DOAR ce apare în document. Nu deduce și nu completa din alte documente.
+- Dacă un câmp nu apare în document: null.
+- Dacă un câmp apare dar e greu de citit (scris de mână neclar, ștampilă peste text, poză neclară): scrie varianta cea mai probabilă și pune numele câmpului în lista "unsure".
+- Numerele: fără separator de mii, cu punct zecimal (5.500,00 kg devine 5500).
+
+Câmpurile de extras:
+${CLAUDE_FIELDS}
+
+Tipul documentului ("type"): CMR, INVOICE, PACKING_LIST, TRANSIT_DECLARATION, EXPORT_DECLARATION sau OTHER.
+
+Documentele:
+${parts.filter(Boolean).join('\n\n')}
+
+Răspunde numai cu un array JSON, câte un obiect pentru fiecare document, de forma:
+[{"id": 3, "type": "CMR", "fields": {"number": "0457", "totalGrossKg": 5500, "vehiclePlate": "BH 12 ABC", ...}, "unsure": ["totalGrossKg"], "note": "o propoziție scurtă despre calitatea documentului sau ce lipsește, ori null"}]`;
+
+  sent.forEach(d => { d.claudeBusy = true; });
+  notify('');
+  render();
+  try {
+    const opts = images.length ? { images } : {};
+    const res = await AI.sample.json(prompt, opts);
+    const list = Array.isArray(res) ? res : (Array.isArray(res?.documents) ? res.documents : [res]);
+    for (const r of list) {
+      const d = sent.find(x => x.id === Number(r?.id)) || (sent.length === 1 ? sent[0] : null);
+      if (d) applyClaude(d, r);
+    }
+  } catch (e) {
+    const msg = {
+      not_granted: 'Nu ați permis paginii să folosească Claude. Puteți completa în continuare manual.',
+      sampling_disabled: 'Claude nu este disponibil pentru acest cont.',
+      rate_limited: e.reason === 'usage_limit' ? 'Ați atins limita de utilizare a contului Claude. Încercați mai târziu sau completați manual.' : 'Prea multe cereri deodată. Încercați din nou peste puțin timp.',
+      image_rejected: 'Imaginea nu a putut fi trimisă (format sau dimensiune). Încercați JPG sau PNG.',
+      refused: 'Claude a refuzat să citească acest document.',
+      invalid_json: 'Răspunsul lui Claude nu a putut fi interpretat. Încercați din nou.',
+      prompt_too_large: 'Documentele sunt prea mari pentru o singură cerere: citiți-le pe rând.',
+      session_expired: 'Sesiunea claude.ai a expirat: reautentificați-vă.',
+    }[e?.code] || 'Citirea cu Claude nu a reușit. Încercați din nou sau completați manual.';
+    notify(msg);
+    if (['not_granted', 'sampling_disabled', 'not_declared', 'capability_disabled', 'capability_removed'].includes(e?.code)) AI.sample = null;
+  } finally {
+    sent.forEach(d => { d.claudeBusy = false; });
+    render();
+  }
+}
+
+function applyClaude(doc, r) {
+  if (!r || typeof r !== 'object') return;
+  if (TYPES[r.type] && (doc.type === 'OTHER' || doc.kind === 'photo')) doc.type = r.type;
+  doc.alt = doc.alt || {};
+  doc.unsure = new Set(Array.isArray(r.unsure) ? r.unsure.map(String).filter(k => FIELD[k]) : []);
+  for (const [k, raw] of Object.entries(r.fields || {})) {
+    if (!FIELD[k] || raw == null || raw === '') continue;
+    let v;
+    if (FIELD[k].check) v = raw === true;
+    else if (Array.isArray(raw)) v = raw.map(String).join(', ');
+    else if (FIELD[k].compare === 'kg') v = parseNumber(raw) != null ? fmtNum(parseNumber(raw)) : String(raw);
+    else v = String(raw).trim();
+    if (FIELD[k].check && !v) continue;
+    const cur = doc.fields[k], origin = doc.origin[k];
+    if (isEmpty(cur) || origin === 'claude') { doc.fields[k] = v; doc.origin[k] = 'claude'; delete doc.alt[k]; }
+    else if (!FIELD[k].check && !(FIELD[k].compare ? sameFor(k, cur, v) : normCode(cur) === normCode(v))) doc.alt[k] = v;
+  }
+  doc.claudeNote = typeof r.note === 'string' && r.note.trim() ? r.note.trim().slice(0, 300) : null;
+  doc.claudeDone = true;
+}
 
 /* =====================================================================
  *  Conversie formular -> model de verificare
@@ -1161,7 +1319,7 @@ function othersFor(doc, key) {
 /* =====================================================================
  *  Interfață
  * ===================================================================== */
-const ORIGIN_LABEL = { auto: 'citit din PDF', manual: 'introdus manual', confirmed: 'confirmat vizual', import: 'din dosar salvat' };
+const ORIGIN_LABEL = { auto: 'citit din PDF', manual: 'introdus manual', confirmed: 'confirmat vizual', import: 'din dosar salvat', claude: 'citit de Claude - verificați' };
 
 function renderField(doc, key) {
   const f = FIELD[key];
@@ -1189,7 +1347,20 @@ function renderField(doc, key) {
       }
     }
   }
+  const alt = doc.alt?.[key];
+  if (alt != null) hint += `<div class="hint claude">Claude a citit altceva: <b>${esc(alt)}</b> <button class="small" data-usealt="${doc.id}" data-key="${key}">Folosește valoarea lui Claude</button></div>`;
+  if (doc.unsure?.has(key)) hint += `<div class="hint unsure">? Claude nu este sigur de această valoare - verificați pe document</div>`;
   return `<div class="row"><label>${esc(f.label)}${REQUIRED[doc.type].includes(key) ? ' *' : ''}${origin}</label><div>${input}${hint}</div></div>`;
+}
+
+function canClaude(doc) {
+  if (!AI.sample || doc.kind === 'loading') return false;
+  if (doc.kind === 'pdf') return !!doc.lines?.length;
+  return AI.images > 0 && !!doc.blobs?.length;
+}
+function claudeButton(doc) {
+  if (!canClaude(doc)) return '';
+  return `<button class="small claude" data-claude="${doc.id}" ${doc.claudeBusy ? 'disabled' : ''}>✦ ${doc.claudeDone ? 'Recitește' : 'Citește'} cu Claude</button>`;
 }
 
 function renderDoc(doc) {
@@ -1210,7 +1381,9 @@ function renderDoc(doc) {
       `<div class="more"><button class="small" data-showall="${doc.id}">${doc.showAll ? 'Arată doar câmpurile relevante' : 'Arată toate câmpurile'}</button></div>`;
   const err = doc.error ? `<div class="hint diff" style="padding:8px 14px">${esc(doc.error)}</div>` : '';
   return `<div class="card" id="doc-${doc.id}">
-    <div class="card-head"><span class="name">${esc(doc.fileName)}</span>${badge}${typeSel}<span class="spacer"></span><button class="small" data-remove="${doc.id}">Elimină</button></div>
+    <div class="card-head"><span class="name">${esc(doc.fileName)}</span>${badge}${typeSel}<span class="spacer"></span>${claudeButton(doc)}<button class="small" data-remove="${doc.id}">Elimină</button></div>
+    ${doc.claudeBusy ? '<p class="claude-note"><span class="spinner"></span> Claude citește documentul... (prima dată vi se cere acordul)</p>' : ''}
+    ${doc.claudeNote ? `<p class="claude-note">Observația lui Claude: ${esc(doc.claudeNote)}</p>` : ''}
     ${err}
     <div class="card-body ${previews ? (doc.kind === 'photo' ? 'photo' : '') : 'noprev'}">${previews}<div class="form">${fields}</div></div>
   </div>`;
@@ -1223,6 +1396,10 @@ function render() {
   document.getElementById('docs').innerHTML = state.docs.map(renderDoc).join('');
   const loading = state.docs.some(d => d.kind === 'loading');
   document.getElementById('run').disabled = loading;
+  const eligible = state.docs.filter(canClaude);
+  const allBtn = document.getElementById('claude-all');
+  allBtn.hidden = eligible.length < 2;
+  allBtn.disabled = state.docs.some(d => d.claudeBusy);
   document.getElementById('status').textContent = loading ? 'Se citesc documentele...' : (has ? `${state.docs.length} document(e) în dosar` : '');
 }
 
@@ -1241,9 +1418,11 @@ function renderReport(rep) {
     <h2>Raport de verificare</h2>
     <div class="verdict ${cls}">${verdict}
       <small>${rep.docs.length} documente verificate · ${errs} erori · ${warns} avertismente · ${rep.date.toLocaleString('ro-RO')}</small></div>
-    <div class="report-actions"><button id="print">Printează / salvează PDF</button><button id="dl-report">Descarcă raportul (.json)</button></div>
+    <div class="report-actions">${window.claude ? '' : '<button id="print">Printează / salvează PDF</button>'}<button id="dl-html">Descarcă raportul (.html)</button><button id="dl-report">Descarcă raportul (.json)</button></div>
     ${items || '<p>Toate verificările au trecut.</p>'}`;
-  document.getElementById('print').onclick = () => window.print();
+  const pr = document.getElementById('print');
+  if (pr) pr.onclick = () => window.print();
+  document.getElementById('dl-html').onclick = () => download('raport-vamal.html', reportHtml(rep, verdict), 'text/html');
   document.getElementById('dl-report').onclick = () => download('raport-vamal.json', JSON.stringify({
     data: rep.date.toISOString(), verdict, documente: rep.docs.map(d => d.ref),
     constatari: rep.findings.map(f => ({ severitate: f.severity, categorie: f.category, cod: f.code, mesaj: f.message, documente: f.docs.map(d => d.ref) })),
@@ -1251,11 +1430,24 @@ function renderReport(rep) {
   document.getElementById('report').scrollIntoView({ behavior: 'smooth' });
 }
 
-function download(name, text) {
+async function download(name, text, type = 'application/json') {
+  if (AI.downloads) {
+    try { await AI.downloads.save({ filename: name, data: text }); }
+    catch (e) { notify('Fișierul nu a fost salvat.'); }
+    return;
+  }
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+  a.href = URL.createObjectURL(new Blob([text], { type }));
   a.download = name;
   a.click();
+}
+
+function reportHtml(rep, verdict) {
+  const rows = rep.findings.map(f => `<tr><td>${f.severity}</td><td>${f.category}</td><td>${esc(f.message)}</td><td>${f.docs.map(d => esc(d.ref)).join('<br>')}</td></tr>`).join('');
+  return `<!DOCTYPE html><html lang="ro"><head><meta charset="utf-8"><title>Raport vamal</title>
+<style>body{font:14px/1.45 Arial,sans-serif;margin:30px;color:#111}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:6px 8px;text-align:left;vertical-align:top}th{background:#eee}h1{font-size:20px}</style></head><body>
+<h1>Raport de verificare - ${esc(verdict)}</h1><p>${rep.date.toLocaleString('ro-RO')} · Documente: ${rep.docs.map(d => esc(d.ref)).join(', ')}</p>
+<table><tr><th>Severitate</th><th>Categorie</th><th>Constatare</th><th>Documente</th></tr>${rows || '<tr><td colspan="4">Toate verificările au trecut.</td></tr>'}</table></body></html>`;
 }
 
 /* =====================================================================
@@ -1296,7 +1488,7 @@ function importShipment(obj, sourceName) {
 
 async function importJson(file) {
   try { importShipment(JSON.parse(await file.text()), file.name.replace(/\.json$/i, '')); }
-  catch (e) { alert('Fișierul JSON nu a putut fi citit: ' + e.message); }
+  catch (e) { notify('Fișierul JSON nu a putut fi citit: ' + e.message); }
   render();
 }
 
@@ -1329,7 +1521,7 @@ document.getElementById('file-input').addEventListener('change', e => { handleFi
 document.getElementById('json-input').addEventListener('change', e => { if (e.target.files[0]) importJson(e.target.files[0]); e.target.value = ''; });
 document.getElementById('add-manual').onclick = () => { newDoc({ fileName: 'Document fără fișier', type: 'CMR' }); render(); };
 document.getElementById('load-example').onclick = () => {
-  try { importShipment(JSON.parse(document.getElementById('example-json').textContent), 'exemplu'); } catch (e) { alert('Exemplul nu este disponibil.'); }
+  try { importShipment(JSON.parse(document.getElementById('example-json').textContent), 'exemplu'); } catch (e) { notify('Exemplul nu este disponibil.'); }
   render();
 };
 document.getElementById('registry-input').addEventListener('change', async e => {
@@ -1348,10 +1540,18 @@ document.getElementById('registry-input').addEventListener('change', async e => 
 });
 document.getElementById('run').onclick = () => renderReport(runChecks());
 document.getElementById('save-json').onclick = () => download('dosar-vamal.json', JSON.stringify(exportShipment(), null, 2));
-document.getElementById('clear').onclick = () => {
-  if (!confirm('Ștergeți toate documentele din dosar?')) return;
-  state.docs = []; document.getElementById('report').innerHTML = ''; render();
+let clearArmed = null;
+document.getElementById('clear').onclick = e => {
+  const b = e.currentTarget;
+  if (!clearArmed) {
+    b.textContent = 'Apăsați din nou pentru a goli';
+    clearArmed = setTimeout(() => { clearArmed = null; b.textContent = 'Golește dosarul'; }, 4000);
+    return;
+  }
+  clearTimeout(clearArmed); clearArmed = null; b.textContent = 'Golește dosarul';
+  state.docs = []; document.getElementById('report').innerHTML = ''; notify(''); render();
 };
+document.getElementById('claude-all').onclick = () => readWithClaude(state.docs.filter(canClaude));
 
 const docsEl = document.getElementById('docs');
 docsEl.addEventListener('change', e => {
@@ -1366,7 +1566,7 @@ docsEl.addEventListener('change', e => {
   }
 });
 docsEl.addEventListener('click', e => {
-  const t = e.target.closest('[data-remove],[data-accept],[data-showall],[data-zoom]');
+  const t = e.target.closest('[data-remove],[data-accept],[data-showall],[data-zoom],[data-claude],[data-usealt]');
   if (!t) return;
   if (t.dataset.remove) { state.docs = state.docs.filter(d => d.id !== +t.dataset.remove); render(); }
   else if (t.dataset.accept) {
@@ -1374,6 +1574,11 @@ docsEl.addEventListener('click', e => {
     const g = othersFor(d, key)[0];
     if (g) { d.fields[key] = g.value; d.origin[key] = 'confirmed'; render(); }
   } else if (t.dataset.showall) { const d = state.docs.find(x => x.id === +t.dataset.showall); d.showAll = !d.showAll; render(); }
+  else if (t.dataset.claude) readWithClaude([state.docs.find(x => x.id === +t.dataset.claude)]);
+  else if (t.dataset.usealt) {
+    const d = state.docs.find(x => x.id === +t.dataset.usealt), key = t.dataset.key;
+    d.fields[key] = d.alt[key]; d.origin[key] = 'claude'; delete d.alt[key]; render();
+  }
   else if (t.dataset.zoom) { const [id, i] = t.dataset.zoom.split(':'); openModal(state.docs.find(x => x.id === +id).previews[+i]); }
 });
 document.getElementById('report').addEventListener('click', e => {
