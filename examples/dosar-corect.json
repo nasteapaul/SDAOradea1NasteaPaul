@@ -1,0 +1,173 @@
+{
+  "id": "EXP-2026-0457",
+  "documents": [
+    {
+      "type": "CMR",
+      "number": "CMR-2026-0457",
+      "date": "2026-12-10",
+      "carrier": {
+        "name": "Trans Crișana SRL",
+        "address": "Oradea",
+        "country": "RO",
+        "vatOrEori": "RO87654321"
+      },
+      "vehiclePlate": "BH 12 ABC",
+      "trailerPlate": "BH 34 XYZ",
+      "containerNumbers": [
+        "CSQU3054383"
+      ],
+      "placeOfLoading": "Oradea",
+      "placeOfDelivery": "Beograd",
+      "totalPackages": 30,
+      "totalGrossKg": 5500,
+      "items": [
+        {
+          "description": "Discuri frână",
+          "hsCode": "8708 30 10",
+          "packages": 20,
+          "grossKg": 4200,
+          "netKg": 3900
+        },
+        {
+          "description": "Filtre ulei",
+          "hsCode": "8421 23 00",
+          "packages": 10,
+          "grossKg": 1300,
+          "netKg": 1150
+        }
+      ],
+      "consignor": {
+        "name": "Bihor Auto Parts SRL",
+        "address": "Str. Exemplu 1, Oradea",
+        "country": "RO",
+        "vatOrEori": "RO12345678"
+      },
+      "consignee": {
+        "name": "Belgrad Auto Delovi DOO",
+        "address": "Ulica Primer 5, Beograd",
+        "country": "RS",
+        "vatOrEori": "RS100200300"
+      },
+      "countryOfLoading": "RO",
+      "countryOfDestination": "RS"
+    },
+    {
+      "type": "INVOICE",
+      "number": "FV-1182",
+      "date": "2026-12-09",
+      "items": [
+        {
+          "description": "Discuri frână",
+          "hsCode": "8708 30 10",
+          "packages": 20,
+          "grossKg": 4200,
+          "netKg": 3900
+        },
+        {
+          "description": "Filtre ulei",
+          "hsCode": "8421 23 00",
+          "packages": 10,
+          "grossKg": 1300,
+          "netKg": 1150
+        }
+      ],
+      "totalPackages": 30,
+      "totalGrossKg": 5500,
+      "totalNetKg": 5050,
+      "consignor": {
+        "name": "Bihor Auto Parts SRL",
+        "address": "Str. Exemplu 1, Oradea",
+        "country": "RO",
+        "vatOrEori": "RO12345678"
+      },
+      "consignee": {
+        "name": "Belgrad Auto Delovi DOO",
+        "address": "Ulica Primer 5, Beograd",
+        "country": "RS",
+        "vatOrEori": "RS100200300"
+      },
+      "countryOfLoading": "RO",
+      "countryOfDestination": "RS"
+    },
+    {
+      "type": "PACKING_LIST",
+      "number": "PL-1182",
+      "date": "2026-12-09",
+      "consignor": {
+        "name": "Bihor Auto Parts SRL",
+        "address": "Str. Exemplu 1, Oradea",
+        "country": "RO",
+        "vatOrEori": "RO12345678"
+      },
+      "consignee": {
+        "name": "Belgrad Auto Delovi DOO",
+        "address": "Ulica Primer 5, Beograd",
+        "country": "RS",
+        "vatOrEori": "RS100200300"
+      },
+      "items": [
+        {
+          "description": "Discuri frână",
+          "hsCode": "8708 30 10",
+          "packages": 20,
+          "grossKg": 4200,
+          "netKg": 3900
+        },
+        {
+          "description": "Filtre ulei",
+          "hsCode": "8421 23 00",
+          "packages": 10,
+          "grossKg": 1300,
+          "netKg": 1150
+        }
+      ],
+      "containerNumbers": [
+        "CSQU 305438 3"
+      ],
+      "totalPackages": 30,
+      "totalGrossKg": 5500,
+      "totalNetKg": 5050
+    },
+    {
+      "type": "EXPORT_DECLARATION",
+      "number": "26ROBH0000000123A1",
+      "date": "2026-12-10",
+      "vehiclePlate": "BH-12-ABC",
+      "officeOfDeparture": "RO000001",
+      "officeOfExit": "RO000005",
+      "items": [
+        {
+          "description": "Discuri frână",
+          "hsCode": "8708 30 10",
+          "packages": 20,
+          "grossKg": 4200,
+          "netKg": 3900
+        },
+        {
+          "description": "Filtre ulei",
+          "hsCode": "8421 23 00",
+          "packages": 10,
+          "grossKg": 1300,
+          "netKg": 1150
+        }
+      ],
+      "totalPackages": 30,
+      "totalGrossKg": 5500,
+      "totalNetKg": 5050,
+      "consignor": {
+        "name": "Bihor Auto Parts SRL",
+        "address": "Str. Exemplu 1, Oradea",
+        "country": "RO",
+        "vatOrEori": "RO12345678"
+      },
+      "consignee": {
+        "name": "Belgrad Auto Delovi DOO",
+        "address": "Ulica Primer 5, Beograd",
+        "country": "RS",
+        "vatOrEori": "RS100200300"
+      },
+      "countryOfLoading": "RO",
+      "countryOfDestination": "RS"
+    }
+  ]
+}
