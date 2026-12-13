@@ -1,7 +1,7 @@
 # Registru local de birouri vamale: cod;denumire
 # ATENȚIE: date DE EXEMPLU pentru demonstrație, nu coduri oficiale verificate.
-# Înlocuiți cu lista oficială EU Customs Office List (COL), descărcabilă de pe portalul
-# Comisiei Europene, sau rulați cu --registru <fisier.csv>.
+# Folosit doar de teste și pentru demonstrație. Pentru dosare reale încărcați lista oficială
+# EU Customs Office List (COL): --registru <fișier .xml sau .csv> (vezi README).
 RO000001;Exemplu - Birou vamal Oradea
 RO000002;Exemplu - Birou vamal Borș (frontieră RO-HU)
 RO000003;Exemplu - Birou vamal Cluj-Napoca

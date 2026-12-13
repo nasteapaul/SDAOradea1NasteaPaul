@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ns10:RDEntityList xmlns:ns10="urn:test" xmlns:ns15="urn:test2">
+<ns10:RDEntity name="CustomsOfficeEnquiry">
+<ns15:RDEntry>
+<ns15:dataItem name="ReferenceNumber">RO000100</ns15:dataItem>
+<ns15:dataItem name="ReferenceNumberMainOffice">RO000999</ns15:dataItem>
+<ns15:dataGroup name="CustomsOfficeLsd">
+<ns15:dataItem name="LanguageCode">RO</ns15:dataItem>
+<ns15:dataItem name="CustomsOfficeUsualName">Birou Vamal de Interior Oradea</ns15:dataItem>
+</ns15:dataGroup>
+</ns15:RDEntry>
+<ns15:RDEntry>
+<ns15:dataItem name="ReferenceNumber">HU123456</ns15:dataItem>
+<ns15:dataGroup name="CustomsOfficeLsd">
+<ns15:dataItem name="CustomsOfficeUsualName">Ártánd &amp; Co</ns15:dataItem>
+</ns15:dataGroup>
+</ns15:RDEntry>
+<ns15:RDEntry>
+<ns15:dataItem name="ReferenceNumber">RS000200</ns15:dataItem>
+</ns15:RDEntry>
+</ns10:RDEntity>
+</ns10:RDEntityList>

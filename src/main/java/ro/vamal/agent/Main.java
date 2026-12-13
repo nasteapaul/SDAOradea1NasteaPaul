@@ -16,7 +16,8 @@ import java.util.List;
  * Utilizare:
  * <pre>
  *   java -jar agent-vamal.jar dosar.json [alt-dosar.json ...] [--json] [--toleranta 0.5]
- *        [--toleranta-kg 1] [--registru birouri.csv]
+ *        [--toleranta-kg 1] [--registru birouri.xml|.csv]
+ *   java -jar agent-vamal.jar --converteste-registru lista-COL.xml birouri.csv
  * </pre>
  * Cod de ieșire: 0 = fără erori, 1 = există erori, 2 = eroare de utilizare.
  */
@@ -31,12 +32,32 @@ public class Main {
         double tolKg = defaults.weightToleranceKg();
         CustomsOfficeRegistry registry = defaults.officeRegistry();
 
+        if (args.length >= 1 && args[0].equals("--converteste-registru")) {
+            if (args.length != 3) {
+                usage(out);
+                System.exit(2);
+            }
+            CustomsOfficeRegistry r = CustomsOfficeRegistry.load(Path.of(args[1]));
+            if (r.isEmpty()) {
+                out.println("Niciun birou vamal găsit în " + args[1]);
+                System.exit(2);
+            }
+            r.writeCsv(Path.of(args[2]));
+            out.println(r.size() + " birouri vamale scrise în " + args[2]);
+            return;
+        }
+
         for (int i = 0; i < args.length; i++) {
             switch (args[i]) {
                 case "--json" -> json = true;
                 case "--toleranta" -> tolPct = Double.parseDouble(args[++i]);
                 case "--toleranta-kg" -> tolKg = Double.parseDouble(args[++i]);
-                case "--registru" -> registry = CustomsOfficeRegistry.load(Path.of(args[++i]));
+                case "--registru" -> {
+                    registry = CustomsOfficeRegistry.load(Path.of(args[++i]));
+                    if (registry.isEmpty()) {
+                        out.println("Atenție: niciun birou vamal găsit în " + args[i] + "; se verifică doar formatul codurilor.");
+                    }
+                }
                 case "-h", "--help" -> {
                     usage(out);
                     return;
@@ -69,7 +90,11 @@ public class Main {
                   --json              raport în format JSON
                   --toleranta <p>     toleranța procentuală la greutăți (implicit 0.5)
                   --toleranta-kg <k>  toleranța absolută la greutăți, kg (implicit 1)
-                  --registru <csv>    registru birouri vamale (cod;denumire)
+                  --registru <fișier> lista birouri vamale: XML-ul oficial EU COL sau CSV (cod;denumire).
+                                      Fără ea se verifică doar formatul codurilor, nu și existența.
+
+                Conversie listă oficială în CSV compact:
+                  java -jar agent-vamal.jar --converteste-registru <lista-COL.xml> <birouri.csv>
                 """);
     }
 }

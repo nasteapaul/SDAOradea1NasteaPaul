@@ -36,12 +36,15 @@ tranzit/export) și găsește **neconcordanțele** dintre documente înainte să
 | **Colete** | total = suma pozițiilor; același număr în toate documentele |
 | **Transport** | același număr de înmatriculare vehicul/remorcă (normalizat: `BH-12-ABC` = `bh 12 abc`); containere identice și cu cifra de control ISO 6346 corectă; coduri de țară valide; aceleași țări și locuri de încărcare/livrare |
 | **Parteneri** | același expeditor/destinatar (ignoră diacritice, majuscule, SRL/GmbH/DOO...; semnalează greșeli de scriere); format EORI/TVA și potrivire cu țara |
-| **Birouri vamale** | format cod (`RO123456`); existență în registru; biroul de plecare în țara de încărcare; birou de ieșire obligatoriu la export în afara UE și situat în UE; tranzit prin afara UE fără birouri de tranzit; plecare = destinație; birouri diferite între documente |
+| **Birouri vamale** | format cod (`RO123456`); existență în lista oficială COL (dacă e încărcată); biroul de plecare în țara de încărcare; birou de ieșire obligatoriu la export în afara UE și situat în UE; tranzit prin afara UE fără birouri de tranzit; plecare = destinație; birouri diferite între documente |
 | **Marfă** | coduri HS/NC valide (6/8/10 cifre); aceleași coduri în factură și declarație |
 
 Fiecare constatare are o **severitate**: `EROARE` (trebuie corectat), `AVERTISMENT` (de verificat de un om), `INFO`.
 
 ## Rulare
+
+La fiecare push și pull request, GitHub Actions (`.github/workflows/ci.yml`) rulează `mvn package` cu testele,
+verifică exemplele și că `web/agent-vamal.html` e regenerat din `web/src/app.html`.
 
 Cerințe: Java 21, Maven.
 
@@ -50,7 +53,7 @@ mvn package
 java -jar target/agent-vamal.jar examples/dosar-corect.json
 java -jar target/agent-vamal.jar examples/dosar-cu-erori.json
 java -jar target/agent-vamal.jar examples/dosar-cu-erori.json --json      # raport JSON
-java -jar target/agent-vamal.jar dosar.json --toleranta 1 --toleranta-kg 5 --registru birouri.csv
+java -jar target/agent-vamal.jar dosar.json --toleranta 1 --toleranta-kg 5 --registru lista-COL.xml
 ```
 
 Cod de ieșire: `0` = fără erori, `1` = există erori — util pentru integrare în alte sisteme.
@@ -83,11 +86,22 @@ Vezi `examples/dosar-corect.json`. Pe scurt:
 }
 ```
 
-## Registrul de birouri vamale
+## Lista de birouri vamale (EU COL)
 
-`src/main/resources/customs-offices.csv` conține **doar coduri de exemplu**, nu coduri oficiale.
-Pentru utilizare reală, încărcați lista oficială *EU Customs Office List (COL)* în format `cod;denumire`
-și rulați cu `--registru fisier.csv`.
+Fără listă, agentul verifică **doar formatul** codurilor de birou (`RO123456`), nu și dacă biroul există.
+Pentru verificarea existenței se încarcă lista oficială *EU Customs Office List (COL)*:
+
+1. Descărcați lista de pe portalul Comisiei Europene, *Reference Data & Customs Offices List*
+   (https://ec.europa.eu/taxation_customs/dds2/rd/rd_home.jsp?Lang=en), fișierul XML cu birourile vamale.
+2. Folosiți-o direct:
+   - **pagina web**: butonul „Lista birouri vamale (.xml / .csv)”. Lista rămâne salvată în browser până apăsați „Uită lista”;
+   - **Java**: `--registru lista-COL.xml`.
+3. Opțional, convertiți-o într-un CSV mic (`cod;denumire`), mai ușor de încărcat și de pus în fișierele proiectului Claude:
+   `java -jar target/agent-vamal.jar --converteste-registru lista-COL.xml birouri.csv`
+
+Se acceptă și un CSV propriu: `cod;denumire`, sau cu antet (coloanele „Reference Number” și „Usual Name”).
+Un birou care nu apare în listă dă un **avertisment** (`BIROU_NECUNOSCUT`), nu o eroare.
+`examples/birouri-exemplu.csv` conține doar coduri inventate, folosite de teste.
 
 ## Arhitectură
 
@@ -107,4 +121,4 @@ Pentru o regulă nouă: implementați `Rule` și adăugați-o în `CustomsAgent.
 1. **Extragere automată din PDF/scan** — un `DocumentExtractor` care trimite documentul la un model AI
    (ex. Claude) și primește înapoi JSON-ul de mai sus; regulile rămân deterministe și verificabile.
 2. Interfață web (upload dosar → raport).
-3. Registru oficial COL și validare a traseului pe hartă.
+3. Validarea traseului pe hartă.

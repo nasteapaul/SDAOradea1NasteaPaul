@@ -123,8 +123,9 @@
       <div class="toolbar">
         <label>Toleranță greutate <input id="tol-pct" type="text" value="0.5"> %</label>
         <label>sau minim <input id="tol-kg" type="text" value="1"> kg</label>
-        <label class="btn" title="Fișier CSV: cod;denumire - lista oficială de birouri vamale (EU COL)">Registru birouri vamale (.csv) <input id="registry-input" type="file" accept=".csv,.txt" hidden></label>
-        <span id="registry-status" class="muted"></span>
+        <label class="btn" title="Lista oficială EU Customs Office List (COL): fișierul XML descărcat de pe portalul Comisiei Europene, sau un CSV cod;denumire">Lista birouri vamale (.xml / .csv) <input id="registry-input" type="file" accept=".xml,.csv,.txt" hidden></label>
+        <span id="registry-status" class="muted">Fără listă: se verifică doar formatul codurilor.</span>
+        <button id="registry-forget" hidden>Uită lista</button>
       </div>
       <p class="privacy" id="privacy-local">Totul rulează în acest browser. Documentele nu sunt trimise nicăieri și nu este folosit niciun serviciu AI.</p>
       <p class="privacy" id="privacy-claude" hidden>Citirea și verificarea rulează în browser. Un document ajunge la Claude (prin contul dumneavoastră) doar când apăsați „Citește cu Claude”. Verificarea finală se face tot aici, cu aceleași reguli de fiecare dată.</p>
@@ -1006,7 +1007,7 @@ function ruleOffices(docs) {
       if (isEmpty(o)) continue;
       const c = normCode(o);
       if (!OFFICE.test(c)) out.push(F('EROARE', 'VAMA', 'BIROU_FORMAT', `Cod birou vamal de ${role} invalid: „${o}” (format: 2 litere țară + 6 caractere, ex. RO123456).`, [d]));
-      else if (state.registry && !state.registry.has(c)) out.push(F('AVERTISMENT', 'VAMA', 'BIROU_NECUNOSCUT', `Biroul vamal de ${role} ${c} nu există în registrul de birouri vamale încărcat.`, [d]));
+      else if (state.registry && !state.registry.has(c)) out.push(F('AVERTISMENT', 'VAMA', 'BIROU_NECUNOSCUT', `Biroul vamal de ${role} ${c} nu apare în lista de birouri vamale încărcată.`, [d]));
     }
     if (validOffice(d.officeOfDeparture) && loading && officeCountry(d.officeOfDeparture) !== loading)
       out.push(F('EROARE', 'VAMA', 'BIROU_PLECARE_TARA', `Biroul vamal de plecare ${normCode(d.officeOfDeparture)} este în ${officeCountry(d.officeOfDeparture)}, dar marfa se încarcă în ${loading}.`, [d]));
@@ -1312,20 +1313,84 @@ document.getElementById('load-example').onclick = () => {
   try { importShipment(JSON.parse(document.getElementById('example-json').textContent), 'exemplu'); } catch (e) { notify('Exemplul nu este disponibil.'); }
   render();
 };
+// ---------- lista de birouri vamale (EU COL) ----------
+// Aceleași reguli ca CustomsOfficeRegistry.java: XML-ul oficial COL (ReferenceNumber + CustomsOfficeUsualName)
+// sau CSV (cod;denumire, ori cu antet „Reference Number” / „Usual Name”).
+const REGISTRY_KEY = 'agent-vamal.registru-birouri';
+function parseOfficeRegistry(text) {
+  const map = new Map();
+  const put = (code, name) => { if (!map.get(code)) map.set(code, name || ''); };
+  const unesc = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
+  const t = text.replace(/^﻿/, '');
+  if (t.trimStart().startsWith('<')) {
+    const ref = /(?:<(?:[\w.-]+:)?ReferenceNumber\s*>|name\s*=\s*"ReferenceNumber"\s*>)\s*([A-Za-z]{2}[A-Za-z0-9]{6})\s*</g;
+    const nameRe = /(?:<(?:[\w.-]+:)?(?:CustomsOffice)?UsualName\s*>|name\s*=\s*"(?:CustomsOffice)?UsualName"\s*>)([^<]*)</;
+    const hits = [...t.matchAll(ref)];
+    hits.forEach((m, k) => {
+      const seg = t.slice(m.index + m[0].length, k + 1 < hits.length ? hits[k + 1].index : t.length);
+      const n = seg.match(nameRe);
+      put(m[1].toUpperCase(), n ? unesc(n[1].trim()) : '');
+    });
+    return map;
+  }
+  const unq = s => { let v = s.trim(); if (v.length >= 2 && v[0] === '"' && v.endsWith('"')) v = v.slice(1, -1).replace(/""/g, '"'); return v.trim(); };
+  const looksLikeCode = f => { const c = normCode(unq(f)); return OFFICE.test(c) && /\d/.test(c); };
+  const col = (h, keys) => { for (const k of keys) { const i = h.findIndex(x => unq(x).toLowerCase().includes(k)); if (i >= 0) return i; } return -1; };
+  let codeCol = 0, nameCol = -1, headerSeen = false;
+  for (const raw of t.split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line || line.startsWith('#')) continue;
+    const sep = line.includes(';') ? ';' : line.includes('\t') ? '\t' : ',';
+    const f = line.split(sep);
+    if (!headerSeen && !looksLikeCode(f[0])) {
+      headerSeen = true;
+      const c = col(f, ['refer', 'cod', 'code']);
+      if (c >= 0) codeCol = c;
+      nameCol = col(f, ['usual', 'name', 'denumire', 'nume']);
+      if (c >= 0 || nameCol >= 0) continue;
+    }
+    headerSeen = true;
+    if (codeCol >= f.length || !looksLikeCode(f[codeCol])) continue;
+    const nc = nameCol >= 0 ? nameCol : codeCol + 1;
+    put(normCode(unq(f[codeCol])), nc < f.length ? unq(f[nc]) : '');
+  }
+  return map;
+}
+function setRegistry(map, info) {
+  state.registry = map && map.size ? map : null;
+  const status = document.getElementById('registry-status');
+  status.textContent = state.registry
+    ? `${state.registry.size} birouri vamale în listă${info ? ' (' + info + ')' : ''}`
+    : 'Fără listă: se verifică doar formatul codurilor.';
+  document.getElementById('registry-forget').hidden = !state.registry;
+}
+function saveRegistry(map, info) {
+  try {
+    const csv = [...map].map(([c, n]) => c + ';' + n.replace(/[;\r\n]/g, ' ')).join('\n');
+    localStorage.setItem(REGISTRY_KEY, JSON.stringify({ info, csv }));
+    return true;
+  } catch (e) { return false; }
+}
+(function restoreRegistry() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(REGISTRY_KEY) || 'null');
+    if (saved && saved.csv) setRegistry(parseOfficeRegistry(saved.csv), saved.info);
+  } catch (e) { /* stocare indisponibilă: pagina merge și fără listă */ }
+})();
 document.getElementById('registry-input').addEventListener('change', async e => {
   const file = e.target.files[0];
-  if (!file) return;
-  const codes = new Set();
-  for (const line of (await file.text()).split(/\r?\n/)) {
-    const t = line.trim();
-    if (!t || t.startsWith('#')) continue;
-    const code = normCode(t.split(/[;,\t]/)[0]);
-    if (OFFICE.test(code)) codes.add(code);
-  }
-  state.registry = codes.size ? codes : null;
-  document.getElementById('registry-status').textContent = codes.size ? `${codes.size} birouri vamale încărcate` : 'Niciun cod valid găsit în fișier';
   e.target.value = '';
+  if (!file) return;
+  const map = parseOfficeRegistry(await file.text());
+  if (!map.size) { notify(`Niciun cod de birou vamal găsit în ${file.name}. Lista anterioară a rămas neschimbată.`); return; }
+  const info = `${file.name}, încărcată ${new Date().toLocaleDateString('ro-RO')}`;
+  setRegistry(map, info);
+  if (!saveRegistry(map, info)) notify('Lista e folosită acum, dar browserul nu a permis salvarea ei; va trebui încărcată din nou data viitoare.');
 });
+document.getElementById('registry-forget').onclick = () => {
+  try { localStorage.removeItem(REGISTRY_KEY); } catch (e) { /* ignorat */ }
+  setRegistry(null);
+};
 document.getElementById('run').onclick = () => renderReport(runChecks());
 document.getElementById('save-json').onclick = () => download('dosar-vamal.json', JSON.stringify(exportShipment(), null, 2));
 let clearArmed = null;

@@ -121,7 +121,8 @@ class CustomsAgentTest {
 
     @Test
     void biroulNecunoscutInRegistruEsteAvertisment() {
-        Report r = check(withDoc(DocumentType.EXPORT_DECLARATION, d -> offices(d, "RO999999", "RO000005", null, null)));
+        CustomsAgent withRegistry = new CustomsAgent(new CheckConfig(0.5, 1, 24_000, exampleRegistry()));
+        Report r = withRegistry.check(withDoc(DocumentType.EXPORT_DECLARATION, d -> offices(d, "RO999999", "RO000005", null, null)));
         assertTrue(r.hasCode("BIROU_NECUNOSCUT"));
         assertEquals(Severity.AVERTISMENT, r.findings().stream()
                 .filter(f -> f.code().equals("BIROU_NECUNOSCUT")).findFirst().orElseThrow().severity());
@@ -170,6 +171,21 @@ class CustomsAgentTest {
     }
 
     // ================= utilitare =================
+
+    private static CustomsOfficeRegistry exampleRegistry() {
+        try {
+            return CustomsOfficeRegistry.load(Path.of("examples/birouri-exemplu.csv"));
+        } catch (java.io.IOException e) {
+            throw new java.io.UncheckedIOException(e);
+        }
+    }
+
+    @Test
+    void implicitNuSeFolosesteNiciunRegistru() {
+        assertTrue(CheckConfig.defaults().officeRegistry().isEmpty());
+        Report r = check(withDoc(DocumentType.EXPORT_DECLARATION, d -> offices(d, "RO999999", "RO000005", null, null)));
+        assertFalse(r.hasCode("BIROU_NECUNOSCUT"));
+    }
 
     private Report check(Shipment s) {
         return agent.check(s);

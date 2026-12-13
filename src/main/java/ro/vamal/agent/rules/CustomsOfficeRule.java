@@ -137,7 +137,7 @@ public class CustomsOfficeRule implements Rule {
                             + "\" (format: 2 litere țară + 6 caractere, ex. RO123456).", d.ref()));
         } else if (!cfg.officeRegistry().isEmpty() && !cfg.officeRegistry().contains(c)) {
             out.add(Finding.warning(Category.VAMA, "BIROU_NECUNOSCUT",
-                    "Biroul vamal de " + role + " " + c + " nu există în registrul de birouri vamale.", d.ref()));
+                    "Biroul vamal de " + role + " " + c + " nu apare în lista de birouri vamale încărcată.", d.ref()));
         }
     }
 

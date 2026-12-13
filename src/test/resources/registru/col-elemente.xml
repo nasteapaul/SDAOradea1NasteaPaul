@@ -1,0 +1,10 @@
+<CustomsOffices>
+  <CustomsOffice>
+    <ReferenceNumber>DE004502</ReferenceNumber>
+    <CustomsOfficeLsd><LanguageCode>DE</LanguageCode><CustomsOfficeUsualName>Zollamt München</CustomsOfficeUsualName></CustomsOfficeLsd>
+  </CustomsOffice>
+  <CustomsOffice>
+    <ReferenceNumber>AT100000</ReferenceNumber>
+    <CustomsOfficeLsd><UsualName>Zollamt Wien</UsualName></CustomsOfficeLsd>
+  </CustomsOffice>
+</CustomsOffices>
