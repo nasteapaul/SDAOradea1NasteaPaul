@@ -77,8 +77,8 @@ Vezi `examples/dosar-corect.json`. Pe scurt:
       "containerNumbers": ["CSQU3054383"],
       "countryOfLoading": "RO", "countryOfDestination": "RS",
       "placeOfLoading": "Oradea", "placeOfDelivery": "Beograd",
-      "officeOfDeparture": "RO000001", "officeOfDestination": null,
-      "officesOfTransit": [], "officeOfExit": "RO000005",
+      "officeOfDeparture": "ROCJ6570", "officeOfDestination": null,
+      "officesOfTransit": [], "officeOfExit": "ROTM5510",
       "totalPackages": 30, "totalGrossKg": 5500, "totalNetKg": 5050,
       "items": [ { "description": "Discuri frână", "hsCode": "8708 30 10", "packages": 20, "grossKg": 4200, "netKg": 3900 } ]
     }
@@ -88,19 +88,20 @@ Vezi `examples/dosar-corect.json`. Pe scurt:
 
 ## Lista de birouri vamale (EU COL)
 
-Fără listă, agentul verifică **doar formatul** codurilor de birou (`RO123456`), nu și dacă biroul există.
-Pentru verificarea existenței se încarcă lista oficială *EU Customs Office List (COL)*:
+Aplicația include **lista oficială EU Customs Office List (COL)**, cu peste 4.000 de birouri din UE și din țările
+de tranzit comun: `src/main/resources/birouri-vamale-col.csv` (`cod;denumire`). Java și pagina web o folosesc implicit.
+Un birou care nu apare în listă primește un **avertisment** (`BIROU_NECUNOSCUT`), nu o eroare.
 
-1. Descărcați lista de pe portalul Comisiei Europene, *Reference Data & Customs Offices List*
-   (https://ec.europa.eu/taxation_customs/dds2/rd/rd_home.jsp?Lang=en), fișierul XML cu birourile vamale.
-2. Folosiți-o direct:
-   - **pagina web**: butonul „Lista birouri vamale (.xml / .csv)”. Lista rămâne salvată în browser până apăsați „Uită lista”;
-   - **Java**: `--registru lista-COL.xml`.
-3. Opțional, convertiți-o într-un CSV mic (`cod;denumire`), mai ușor de încărcat și de pus în fișierele proiectului Claude:
-   `java -jar target/agent-vamal.jar --converteste-registru lista-COL.xml birouri.csv`
+**Actualizare automată:** workflow-ul `.github/workflows/birouri-vamale.yml` descarcă în fiecare luni fișierul
+`COL-Generic-AAAALLZZ.zip` de pe [pagina Comisiei Europene](https://ec.europa.eu/taxation_customs/dds2/col/col_download_home.jsp?Lang=en),
+îl convertește, regenerează pagina web și face commit doar dacă lista s-a schimbat. Se poate porni și manual din tab-ul *Actions*.
 
-Se acceptă și un CSV propriu: `cod;denumire`, sau cu antet (coloanele „Reference Number” și „Usual Name”).
-Un birou care nu apare în listă dă un **avertisment** (`BIROU_NECUNOSCUT`), nu o eroare.
+Altă listă (de exemplu una mai nouă, descărcată de mână):
+- **pagina web**: butonul „Lista birouri vamale (.xml / .csv)”. Rămâne salvată în browser până la „Uită lista încărcată”;
+- **Java**: `--registru lista-COL.xml` (sau `.csv`); `--fara-registru` verifică doar formatul codurilor;
+- conversie în CSV: `java -jar target/agent-vamal.jar --converteste-registru lista-COL.xml birouri.csv`.
+
+Se acceptă XML-ul COL sau un CSV `cod;denumire` (ori cu antet „Reference Number” / „Usual Name”).
 `examples/birouri-exemplu.csv` conține doar coduri inventate, folosite de teste.
 
 ## Arhitectură

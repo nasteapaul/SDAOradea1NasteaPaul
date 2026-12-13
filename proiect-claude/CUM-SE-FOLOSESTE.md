@@ -7,8 +7,7 @@
    `instructiuni-agent-vamal.md`.
 4. Opțional, în **Project knowledge** (fișierele proiectului) puteți adăuga lista oficială de birouri
    vamale (EU Customs Office List) sau proceduri interne ale firmei. Claude le va folosi la verificare.
-   XML-ul oficial e mare; convertiți-l întâi într-un CSV mic cu
-   `java -jar agent-vamal.jar --converteste-registru lista-COL.xml birouri.csv` (vezi README).
+   Lista e deja în repo, la zi: încărcați fișierul `src/main/resources/birouri-vamale-col.csv`.
 
 ## Utilizare, la fiecare transport
 1. Deschideți proiectul și porniți o conversație nouă (una per dosar).

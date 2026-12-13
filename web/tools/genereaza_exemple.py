@@ -70,7 +70,7 @@ pdf("declaratie-export-26RO.pdf", "DECLARAȚIE DE EXPORT (EX A)", [
     ("Exportator: Bihor Auto Parts SRL", "EORI: RO12345678"),
     ("Destinatar: Belgrad Auto Delovi DOO", "EORI: RS100200300"),
     ("Țara de export: RO", "Țara de destinație: RS"),
-    ("Biroul vamal de export: RO000001", "Biroul vamal de ieșire: RO000005"),
+    ("Biroul vamal de export: ROCJ6570", "Biroul vamal de ieșire: ROTM5510"),
     ("Mijloc de transport la plecare: BH 21 ABC", ""),
     ("Număr colete: 30", ""),
     ("Greutate brută: 5.850,00 kg", "Greutate netă: 5.050,00 kg"),

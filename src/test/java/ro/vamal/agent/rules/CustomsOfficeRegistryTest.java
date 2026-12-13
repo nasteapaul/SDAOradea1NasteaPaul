@@ -70,6 +70,6 @@ class CustomsOfficeRegistryTest {
         CustomsOfficeRegistry r = CustomsOfficeRegistry.bundled();
         if (CustomsOfficeRegistry.class.getResource(CustomsOfficeRegistry.BUNDLED_RESOURCE) == null) return;
         assertTrue(r.size() > 1000, "lista COL inclusă are doar " + r.size() + " birouri");
-        assertTrue(r.contains("RO000100"), "lista COL inclusă nu conține RO000100");
+        assertTrue(r.contains("ROCJ6570"), "lista COL inclusă nu conține ROCJ6570 (Bihor)");
     }
 }
