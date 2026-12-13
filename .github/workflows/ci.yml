@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  java:
+    name: Aplicația Java (build + teste)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: mvn package (rulează și testele)
+        run: mvn -B package
+      - name: Exemplele dau rezultatul așteptat
+        run: |
+          java -jar target/agent-vamal.jar examples/dosar-corect.json
+          if java -jar target/agent-vamal.jar examples/dosar-cu-erori.json; then
+            echo "dosar-cu-erori.json ar fi trebuit să aibă erori (cod de ieșire 1)"; exit 1
+          fi
+
+  web:
+    name: Pagina web regenerată din sursă
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: python3 web/build.py
+        run: python3 web/build.py
+      - name: Fișierele generate sunt la zi
+        run: |
+          if ! git diff --exit-code -- web/; then
+            echo "::error::web/agent-vamal.html sau web/artifact/ nu corespund cu web/src/app.html. Rulați python3 web/build.py și faceți commit."
+            exit 1
+          fi
