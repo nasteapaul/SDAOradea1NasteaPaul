@@ -159,7 +159,7 @@
     <div id="docs"></div>
   </section>
 
-  <section id="actions" hidden>
+  <section id="actions">
     <button id="claude-all" class="claude" hidden title="Trimite documentele la Claude prin contul dumneavoastră. Prima dată vi se cere acordul.">✦ Citește documentele cu Claude</button>
     <button id="run" class="primary">Verifică dosarul</button>
     <button id="save-json">Salvează dosarul (.json)</button>
@@ -853,8 +853,12 @@ async function addFiles(files) {
   await runPipeline(fresh);
 }
 
+const hasDocsToCheck = () => state.docs.some(d => d.kind !== 'loading' && d.type !== 'OTHER');
+
 async function runPipeline(fresh) {
   if (PIPE.busy) return;
+  // fără niciun document de verificat: eroare direct, fără să întrebăm agentul
+  if (!hasDocsToCheck()) { progress(null); renderReport(runChecks()); return; }
   PIPE.busy = true;
   render();
   try {
@@ -1150,7 +1154,12 @@ function sameValue(docs, out, category, severity, code, label, get, norm) {
 
 function ruleCompleteness(docs, all) {
   const out = [];
-  if (!docs.length) { out.push(F('EROARE', 'COMPLETITUDINE', 'DOSAR_GOL', 'Dosarul nu conține niciun document de verificat.')); return out; }
+  if (!docs.length) {
+    out.push(all.length
+      ? F('EROARE', 'COMPLETITUDINE', 'DOSAR_GOL', 'Niciun document de verificat: documentele atașate sunt marcate „Alt document”. Alegeți tipul corect sau adăugați documentele transportului.')
+      : F('EROARE', 'COMPLETITUDINE', 'DOSAR_GOL', 'Nu a fost atașat niciun document. Adăugați documentele transportului (CMR, factură, packing list, declarație vamală).'));
+    return out;
+  }
   if (!docs.some(d => d.type === 'CMR')) out.push(F('EROARE', 'COMPLETITUDINE', 'LIPSA_CMR', 'Lipsește scrisoarea de trăsură CMR din dosar.'));
   if (!docs.some(d => d.type === 'INVOICE')) out.push(F('EROARE', 'COMPLETITUDINE', 'LIPSA_FACTURA', 'Lipsește factura comercială din dosar.'));
   if (!docs.some(d => /DECLARATION/.test(d.type))) out.push(F('AVERTISMENT', 'COMPLETITUDINE', 'LIPSA_DECLARATIE', 'Nu există nicio declarație vamală (tranzit sau export) în dosar.'));
@@ -1480,7 +1489,9 @@ function renderDoc(doc) {
 function render() {
   const has = state.docs.length > 0;
   document.getElementById('docs-title').hidden = !has;
-  document.getElementById('actions').hidden = !has;
+  document.getElementById('actions').hidden = false;
+  document.getElementById('save-json').disabled = !has;
+  document.getElementById('clear').disabled = !has;
   document.getElementById('docs').innerHTML = state.docs.map(renderDoc).join('');
   const loading = state.docs.some(d => d.kind === 'loading');
   document.getElementById('run').disabled = loading || PIPE.busy;
@@ -1507,7 +1518,7 @@ function renderReport(rep) {
     <h2>Raport de verificare</h2>
     <div class="verdict ${cls}">${verdict}
       <small>${rep.docs.length} documente verificate · ${errs} erori · ${warns} avertismente · ${rep.date.toLocaleString('ro-RO')}</small></div>
-    ${AI.sample ? `<div class="agent"><h3>✦ Interpretarea agentului</h3><div class="txt" id="agent-text">Agentul analizează rezultatele...</div><div class="small-note">Text scris de Claude pe baza documentelor și a cunoștințelor agentului. Erorile și avertismentele de mai jos sunt calculate exact, de reguli.</div></div>` : ''}
+    ${AI.sample && rep.docs.length ? `<div class="agent"><h3>✦ Interpretarea agentului</h3><div class="txt" id="agent-text">Agentul analizează rezultatele...</div><div class="small-note">Text scris de Claude pe baza documentelor și a cunoștințelor agentului. Erorile și avertismentele de mai jos sunt calculate exact, de reguli.</div></div>` : ''}
     <div class="report-actions">${window.claude ? '' : '<button id="print">Printează / salvează PDF</button>'}<button id="dl-html">Descarcă raportul (.html)</button><button id="dl-report">Descarcă raportul (.json)</button></div>
     ${items || '<p>Toate verificările au trecut.</p>'}`;
   const pr = document.getElementById('print');
