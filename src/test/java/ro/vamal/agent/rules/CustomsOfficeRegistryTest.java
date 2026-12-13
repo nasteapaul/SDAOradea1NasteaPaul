@@ -64,4 +64,12 @@ class CustomsOfficeRegistryTest {
         assertTrue(CustomsOfficeRegistry.parse("<a><b>nimic</b></a>").isEmpty());
         assertTrue(CustomsOfficeRegistry.parse("doar text\n").isEmpty());
     }
+
+    @Test
+    void listaOficialaInclusaEsteCompletaDacaExista() {
+        CustomsOfficeRegistry r = CustomsOfficeRegistry.bundled();
+        if (CustomsOfficeRegistry.class.getResource(CustomsOfficeRegistry.BUNDLED_RESOURCE) == null) return;
+        assertTrue(r.size() > 1000, "lista COL inclusă are doar " + r.size() + " birouri");
+        assertTrue(r.contains("RO000100"), "lista COL inclusă nu conține RO000100");
+    }
 }

@@ -27,7 +27,8 @@ import java.util.regex.Pattern;
  *       Liniile care încep cu '#' sunt ignorate.</li>
  * </ul>
  *
- * <p>Implicit registrul e gol: fără lista oficială se verifică doar formatul codului, nu și existența biroului.
+ * <p>Implicit se folosește lista oficială inclusă în aplicație ({@code /birouri-vamale-col.csv}, actualizată de
+ * workflow-ul {@code birouri-vamale.yml}). Dacă lipsește, registrul e gol și se verifică doar formatul codului.
  */
 public final class CustomsOfficeRegistry {
 
@@ -45,6 +46,18 @@ public final class CustomsOfficeRegistry {
 
     public static CustomsOfficeRegistry empty() {
         return new CustomsOfficeRegistry(Map.of());
+    }
+
+    /** Resursa cu lista oficială COL, inclusă în aplicație. */
+    public static final String BUNDLED_RESOURCE = "/birouri-vamale-col.csv";
+
+    /** Lista oficială inclusă în aplicație, sau un registru gol dacă nu există. */
+    public static CustomsOfficeRegistry bundled() {
+        try (var in = CustomsOfficeRegistry.class.getResourceAsStream(BUNDLED_RESOURCE)) {
+            return in == null ? empty() : parse(new String(in.readAllBytes(), StandardCharsets.UTF_8));
+        } catch (IOException e) {
+            return empty();
+        }
     }
 
     /** Încarcă registrul dintr-un fișier XML COL sau CSV (formatul se recunoaște automat). */

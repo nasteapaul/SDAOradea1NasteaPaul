@@ -18,7 +18,13 @@ for name, code in (("pdf.min.js", main), ("pdf.worker.min.js", worker)):
     if "</script" in code.lower() or "<!--" in code:
         raise SystemExit(f"{name} conține secvențe care nu pot fi incluse într-un <script>")
 
-base = html.replace("/*EXAMPLE_JSON*/", example, 1)
+# Lista oficială de birouri vamale (EU COL), actualizată de .github/workflows/birouri-vamale.yml
+col = root.parent / "src" / "main" / "resources" / "birouri-vamale-col.csv"
+offices = col.read_text(encoding="utf-8") if col.exists() else ""
+if "<" in offices:
+    raise SystemExit("birouri-vamale-col.csv conține '<', nu poate fi inclus în pagină")
+
+base = html.replace("/*EXAMPLE_JSON*/", example, 1).replace("/*OFFICES_CSV*/", offices, 1)
 
 offline = (base.replace("<script>/*PDFJS_MAIN*/</script>", "<script>" + main + "</script>", 1)
                .replace("/*PDFJS_WORKER*/", worker, 1))

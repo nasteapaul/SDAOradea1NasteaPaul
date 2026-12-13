@@ -125,7 +125,7 @@
         <label>sau minim <input id="tol-kg" type="text" value="1"> kg</label>
         <label class="btn" title="Lista oficială EU Customs Office List (COL): fișierul XML descărcat de pe portalul Comisiei Europene, sau un CSV cod;denumire">Lista birouri vamale (.xml / .csv) <input id="registry-input" type="file" accept=".xml,.csv,.txt" hidden></label>
         <span id="registry-status" class="muted">Fără listă: se verifică doar formatul codurilor.</span>
-        <button id="registry-forget" hidden>Uită lista</button>
+        <button id="registry-forget" hidden title="Revine la lista oficială inclusă în pagină">Uită lista încărcată</button>
       </div>
       <p class="privacy" id="privacy-local">Totul rulează în acest browser. Documentele nu sunt trimise nicăieri și nu este folosit niciun serviciu AI.</p>
       <p class="privacy" id="privacy-claude" hidden>Citirea și verificarea rulează în browser. Un document ajunge la Claude (prin contul dumneavoastră) doar când apăsați „Citește cu Claude”. Verificarea finală se face tot aici, cu aceleași reguli de fiecare dată.</p>
@@ -160,6 +160,7 @@
 
 <script>/*PDFJS_MAIN*/</script>
 <script type="text/plain" id="pdf-worker-src">/*PDFJS_WORKER*/</script>
+<script type="text/plain" id="official-offices">/*OFFICES_CSV*/</script>
 <script type="application/json" id="example-json">/*EXAMPLE_JSON*/</script>
 <script>
 'use strict';
@@ -1356,13 +1357,13 @@ function parseOfficeRegistry(text) {
   }
   return map;
 }
-function setRegistry(map, info) {
+function setRegistry(map, info, official) {
   state.registry = map && map.size ? map : null;
   const status = document.getElementById('registry-status');
   status.textContent = state.registry
     ? `${state.registry.size} birouri vamale în listă${info ? ' (' + info + ')' : ''}`
     : 'Fără listă: se verifică doar formatul codurilor.';
-  document.getElementById('registry-forget').hidden = !state.registry;
+  document.getElementById('registry-forget').hidden = !state.registry || !!official;
 }
 function saveRegistry(map, info) {
   try {
@@ -1371,11 +1372,23 @@ function saveRegistry(map, info) {
     return true;
   } catch (e) { return false; }
 }
+// Lista oficială COL inclusă în pagină la construire (web/build.py); o listă încărcată de utilizator are prioritate.
+function officialRegistry() {
+  const csv = document.getElementById('official-offices').textContent;
+  const map = parseOfficeRegistry(csv);
+  const src = (csv.match(/sursa:\s*(\S+)/) || [])[1];
+  return { map, info: 'lista oficială COL inclusă' + (src ? ', ' + src : '') };
+}
+function useOfficialRegistry() {
+  const o = officialRegistry();
+  setRegistry(o.map, o.info, true);
+}
 (function restoreRegistry() {
   try {
     const saved = JSON.parse(localStorage.getItem(REGISTRY_KEY) || 'null');
-    if (saved && saved.csv) setRegistry(parseOfficeRegistry(saved.csv), saved.info);
-  } catch (e) { /* stocare indisponibilă: pagina merge și fără listă */ }
+    if (saved && saved.csv) { setRegistry(parseOfficeRegistry(saved.csv), saved.info); return; }
+  } catch (e) { /* stocare indisponibilă */ }
+  useOfficialRegistry();
 })();
 document.getElementById('registry-input').addEventListener('change', async e => {
   const file = e.target.files[0];
@@ -1389,7 +1402,7 @@ document.getElementById('registry-input').addEventListener('change', async e => 
 });
 document.getElementById('registry-forget').onclick = () => {
   try { localStorage.removeItem(REGISTRY_KEY); } catch (e) { /* ignorat */ }
-  setRegistry(null);
+  useOfficialRegistry();
 };
 document.getElementById('run').onclick = () => renderReport(runChecks());
 document.getElementById('save-json').onclick = () => download('dosar-vamal.json', JSON.stringify(exportShipment(), null, 2));

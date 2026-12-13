@@ -58,6 +58,7 @@ public class Main {
                         out.println("Atenție: niciun birou vamal găsit în " + args[i] + "; se verifică doar formatul codurilor.");
                     }
                 }
+                case "--fara-registru" -> registry = CustomsOfficeRegistry.empty();
                 case "-h", "--help" -> {
                     usage(out);
                     return;
@@ -90,8 +91,9 @@ public class Main {
                   --json              raport în format JSON
                   --toleranta <p>     toleranța procentuală la greutăți (implicit 0.5)
                   --toleranta-kg <k>  toleranța absolută la greutăți, kg (implicit 1)
-                  --registru <fișier> lista birouri vamale: XML-ul oficial EU COL sau CSV (cod;denumire).
-                                      Fără ea se verifică doar formatul codurilor, nu și existența.
+                  --registru <fișier> altă listă de birouri vamale: XML-ul oficial EU COL sau CSV (cod;denumire).
+                                      Implicit se folosește lista oficială COL inclusă în aplicație.
+                  --fara-registru     nu verifica existența birourilor, doar formatul codurilor
 
                 Conversie listă oficială în CSV compact:
                   java -jar agent-vamal.jar --converteste-registru <lista-COL.xml> <birouri.csv>

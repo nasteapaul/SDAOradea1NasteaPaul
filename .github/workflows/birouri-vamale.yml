@@ -1,7 +1,8 @@
 name: Actualizare listă birouri vamale (EU COL)
 
 # Descarcă lista oficială EU Customs Office List de pe portalul Comisiei Europene,
-# o convertește în CSV (cod;denumire) și o salvează în src/main/resources/birouri-vamale-col.csv.
+# o convertește în CSV (cod;denumire), o salvează în src/main/resources/birouri-vamale-col.csv
+# și regenerează pagina web (care include lista).
 on:
   workflow_dispatch:
   schedule:
@@ -45,6 +46,7 @@ jobs:
       - name: Convertește în CSV
         run: |
           set -euo pipefail
+          mkdir -p src/main/resources
           find /tmp/col -type f -iname '*.xml' -print0 | xargs -0 cat > /tmp/col-toate.xml
           java -jar target/agent-vamal.jar --converteste-registru /tmp/col-toate.xml /tmp/birouri.csv
           n=$(grep -vc '^#' /tmp/birouri.csv)
@@ -57,10 +59,12 @@ jobs:
             echo "# Descărcată automat de .github/workflows/birouri-vamale.yml. Nu editați manual."
             grep -v '^#' /tmp/birouri.csv; } > src/main/resources/birouri-vamale-col.csv
           grep -E '^RO' src/main/resources/birouri-vamale-col.csv | head -5
+      - name: Regenerează pagina web cu lista nouă
+        run: python3 web/build.py
       - name: Salvează în repo (dacă s-a schimbat)
         run: |
           f=src/main/resources/birouri-vamale-col.csv
-          git add "$f"
+          git add "$f" web/agent-vamal.html web/artifact/index.html
           if [ -z "$(git diff --cached -- "$f" | grep -E '^[+-][A-Z]{2}[A-Z0-9]{6};' | head -1)" ]; then
             echo "Lista nu s-a schimbat."; exit 0
           fi

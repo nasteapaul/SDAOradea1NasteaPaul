@@ -28,7 +28,8 @@ class CustomsAgentTest {
 
     @BeforeEach
     void setUp() {
-        agent = new CustomsAgent(CheckConfig.defaults());
+        // regulile se testează fără lista oficială, ca rezultatele să nu depindă de actualizarea ei
+        agent = new CustomsAgent(new CheckConfig(0.5, 1, 24_000, CustomsOfficeRegistry.empty()));
     }
 
     // ---------- exemplele din /examples ----------
@@ -181,10 +182,8 @@ class CustomsAgentTest {
     }
 
     @Test
-    void implicitNuSeFolosesteNiciunRegistru() {
-        assertTrue(CheckConfig.defaults().officeRegistry().isEmpty());
-        Report r = check(withDoc(DocumentType.EXPORT_DECLARATION, d -> offices(d, "RO999999", "RO000005", null, null)));
-        assertFalse(r.hasCode("BIROU_NECUNOSCUT"));
+    void implicitSeFolosesteListaOficialaInclusa() {
+        assertEquals(CustomsOfficeRegistry.bundled().size(), CheckConfig.defaults().officeRegistry().size());
     }
 
     private Report check(Shipment s) {
