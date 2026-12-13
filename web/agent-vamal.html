@@ -89,6 +89,23 @@
   .hint.claude { color: #4b2a8a; }
   .hint.unsure { color: var(--warn); font-weight: 600; }
   .claude-note { margin: 0; padding: 8px 14px; background: #f7f3fd; color: #3d2470; border-bottom: 1px solid var(--line); font-size: 13px; }
+  header nav { display: flex; gap: 6px; margin-left: auto; }
+  header nav button { background: transparent; color: #cfe0f1; border-color: #3d5f80; }
+  header nav button.active { background: #fff; color: #12324f; border-color: #fff; font-weight: 600; }
+  #ai-status { color: #d9c8ff; font-size: 12px; width: 100%; }
+  #progress { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin: 14px 0; }
+  #progress div { padding: 3px 0; }
+  #progress .done { color: var(--ok); }
+  #progress .wait { color: var(--muted); }
+  .agent { background: #f7f3fd; border: 1px solid #ddd0f5; border-radius: 10px; padding: 12px 16px; margin: 0 0 14px; }
+  .agent h3 { margin: 0 0 6px; font-size: 15px; color: #3d2470; }
+  .agent .txt { white-space: pre-wrap; }
+  .agent .small-note { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  #view-kb .box { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin-bottom: 14px; }
+  #view-kb h3 { margin: 0 0 6px; font-size: 15px; }
+  #view-kb textarea { width: 100%; min-height: 180px; font: inherit; padding: 8px; border: 1px solid var(--line); border-radius: 6px; }
+  #view-kb ul { margin: 8px 0 0; padding-left: 18px; }
+  #view-kb li { margin: 4px 0; }
   #notice { display: none; margin: 10px 0; padding: 10px 14px; border-radius: 8px; background: var(--warn-soft); color: var(--warn); }
   #notice.show { display: block; }
   @media (max-width: 860px) {
@@ -107,13 +124,16 @@
 <body>
 <header>
   <h1>Agent Vamal</h1>
-  <span>Verificarea concordanței documentelor de transport: greutăți, colete, vehicul, parteneri, birouri vamale, coduri HS</span>
+  <span>Verificarea documentelor de transport: greutăți, colete, vehicul, parteneri, birouri vamale, coduri HS</span>
+  <nav><button data-view="check" class="active">Verificare dosar</button><button data-view="kb">Cunoștințe agent</button></nav>
+  <span id="ai-status"></span>
 </header>
 <main>
+<section id="view-check">
   <section id="intro">
     <div id="drop">
-      <p class="big">Trageți aici documentele transportului</p>
-      <p class="muted">PDF-uri (facturi, packing list, declarații, CMR) și poze de la șoferi (JPG, PNG)</p>
+      <p class="big" id="drop-title">Trageți aici documentele transportului</p>
+      <p class="muted" id="drop-sub">PDF-uri (facturi, packing list, declarații, CMR) și poze de la șoferi (JPG, PNG)</p>
       <div class="toolbar">
         <label class="btn">Alege fișiere <input id="file-input" type="file" multiple accept=".pdf,image/*,.json" hidden></label>
         <button id="add-manual">+ Document completat manual</button>
@@ -127,11 +147,13 @@
         <span id="registry-status" class="muted"></span>
       </div>
       <p class="privacy" id="privacy-local">Totul rulează în acest browser. Documentele nu sunt trimise nicăieri și nu este folosit niciun serviciu AI.</p>
-      <p class="privacy" id="privacy-claude" hidden>Citirea și verificarea rulează în browser. Un document ajunge la Claude (prin contul dumneavoastră) doar când apăsați „Citește cu Claude”. Verificarea finală se face tot aici, cu aceleași reguli de fiecare dată.</p>
+      <p class="privacy" id="privacy-claude" hidden>Citirea și verificarea rulează în browser. Documentele adăugate aici sunt trimise agentului (Claude, prin contul dumneavoastră) împreună cu cunoștințele din fila „Cunoștințe agent” - nimic altceva din cont. Erorile din raport sunt calculate aici, cu aceleași reguli de fiecare dată.</p>
     </div>
   </section>
 
   <div id="notice" role="status"></div>
+  <section id="progress" hidden></section>
+  <section id="report"></section>
   <section id="docs-section">
     <h2 id="docs-title" hidden>Documente în dosar</h2>
     <div id="docs"></div>
@@ -145,7 +167,13 @@
     <span id="status" class="muted"></span>
   </section>
 
-  <section id="report"></section>
+</section>
+
+<section id="view-kb" hidden>
+  <h2>Cunoștințele agentului</h2>
+  <p class="muted" id="kb-intro">Aici este „proiectul” agentului: tot ce scrieți sau încărcați aici, plus corecturile pe care le faceți la verificări. Agentul citește și învață doar din aceste informații și din documentele dosarului verificat.</p>
+  <div id="kb-body"></div>
+</section>
 </main>
 
 <div id="modal">
@@ -400,9 +428,14 @@ if (window.claude && typeof window.claude.use === 'function') {
     AI.images = lim?.images ? lim.images.maxCount : 0;
     document.getElementById('privacy-local').hidden = true;
     document.getElementById('privacy-claude').hidden = false;
+    document.getElementById('drop-title').textContent = 'Adăugați toate documentele transportului';
+    document.getElementById('drop-sub').textContent = 'PDF-uri și poze de la șoferi. Agentul le citește, le verifică și vă dă raportul.';
+    document.getElementById('ai-status').textContent = '✦ Agent conectat la contul dumneavoastră Claude' + (AI.images ? '' : ' (pozele se completează manual în această vizualizare)');
     render();
+    renderKb();
   }).catch(() => {});
   claude.use('downloads').then(d => { AI.downloads = d; }).catch(() => {});
+  initKb();
 }
 function notify(msg) {
   const n = document.getElementById('notice');
@@ -926,7 +959,25 @@ stampsOk: doar la CMR - true dacă vezi ștampila/semnătura expeditorului (căs
 
 async function readWithClaude(docs) {
   docs = docs.filter(canClaude);
-  if (!docs.length || !AI.sample) return;
+  if (!docs.length || !AI.sample) return true;
+  // loturi: cel mult AI.images imagini și ~120 KB de text pe cerere
+  const batches = [];
+  let cur = [], imgs = 0, chars = 0;
+  for (const d of docs) {
+    const di = d.kind === 'pdf' ? 0 : Math.min(d.blobs.length, AI.images || 1);
+    const dc = d.kind === 'pdf' ? Math.min(15000, d.lines.join('\n').length) : 0;
+    if (cur.length && (imgs + di > AI.images || chars + dc > 120000)) { batches.push(cur); cur = []; imgs = 0; chars = 0; }
+    cur.push(d); imgs += di; chars += dc;
+  }
+  if (cur.length) batches.push(cur);
+  for (const b of batches) {
+    if (!AI.sample) return false;
+    if (!(await readBatch(b))) return false;
+  }
+  return true;
+}
+
+async function readBatch(docs) {
   const images = [];
   const parts = docs.map(d => {
     let src;
@@ -942,7 +993,7 @@ async function readWithClaude(docs) {
     return src ? `[document id=${d.id}] fișier „${d.fileName}”, ${src}` : null;
   });
   const sent = docs.filter((d, i) => parts[i]);
-  if (!sent.length) { notify('Prea multe imagini într-o singură cerere: folosiți butonul „Citește cu Claude” al fiecărui document.'); return; }
+  if (!sent.length) return true;
   const prompt = `Citești documente de transport rutier internațional (CMR, factură, packing list, declarație vamală de tranzit sau export) pentru verificarea lor înainte de vamă.
 Reguli stricte:
 - Scrie DOAR ce apare în document. Nu deduce și nu completa din alte documente.
@@ -950,6 +1001,7 @@ Reguli stricte:
 - Dacă un câmp apare dar e greu de citit (scris de mână neclar, ștampilă peste text, poză neclară): scrie varianta cea mai probabilă și pune numele câmpului în lista "unsure".
 - Numerele: fără separator de mii, cu punct zecimal (5.500,00 kg devine 5500).
 
+${knowledgeText(25000) ? 'Cunoștințele agentului (reguli ale firmei și corecturi anterioare; folosește-le ca să citești corect):\n' + knowledgeText(25000) + '\n' : ''}
 Câmpurile de extras:
 ${CLAUDE_FIELDS}
 
@@ -972,6 +1024,7 @@ Răspunde numai cu un array JSON, câte un obiect pentru fiecare document, de fo
       const d = sent.find(x => x.id === Number(r?.id)) || (sent.length === 1 ? sent[0] : null);
       if (d) applyClaude(d, r);
     }
+    return true;
   } catch (e) {
     const msg = {
       not_granted: 'Nu ați permis paginii să folosească Claude. Puteți completa în continuare manual.',
@@ -985,11 +1038,258 @@ Răspunde numai cu un array JSON, câte un obiect pentru fiecare document, de fo
     }[e?.code] || 'Citirea cu Claude nu a reușit. Încercați din nou sau completați manual.';
     notify(msg);
     if (['not_granted', 'sampling_disabled', 'not_declared', 'capability_disabled', 'capability_removed'].includes(e?.code)) AI.sample = null;
+    return false;
   } finally {
     sent.forEach(d => { d.claudeBusy = false; });
     render();
   }
 }
+
+/* ---------- Fluxul automat: adaugi documentele -> citire -> verificare -> interpretare ---------- */
+const PIPE = { busy: false };
+const STATE_REPORT = { last: null };
+
+function progress(steps) {
+  const el = document.getElementById('progress');
+  el.hidden = !steps;
+  if (!steps) return;
+  el.innerHTML = steps.map(([label, st]) => `<div class="${st === 'done' ? 'done' : st === 'wait' ? 'wait' : ''}">${st === 'done' ? '✓' : st === 'run' ? '<span class="spinner"></span>' : '·'} ${esc(label)}</div>`).join('');
+}
+
+async function addFiles(files) {
+  const before = new Set(state.docs.map(d => d.id));
+  if (AI.sample) progress([['Se deschid documentele', 'run'], ['Agentul citește documentele', 'wait'], ['Verificarea regulilor', 'wait'], ['Interpretarea agentului', 'wait']]);
+  await handleFiles(files);
+  if (!AI.sample) { progress(null); return; }
+  const fresh = state.docs.filter(d => !before.has(d.id));
+  await runPipeline(fresh);
+}
+
+async function runPipeline(fresh) {
+  if (PIPE.busy) return;
+  PIPE.busy = true;
+  render();
+  try {
+    const toRead = fresh.filter(canClaude);
+    progress([['Documentele sunt deschise', 'done'], [`Agentul citește ${toRead.length ? toRead.length + ' document(e)' : 'documentele'}`, toRead.length ? 'run' : 'done'], ['Verificarea regulilor', 'wait'], ['Interpretarea agentului', 'wait']]);
+    const ok = await readWithClaude(toRead);
+    progress([['Documentele sunt deschise', 'done'], ['Agentul a citit documentele', ok ? 'done' : 'wait'], ['Verificarea regulilor', 'run'], ['Interpretarea agentului', 'wait']]);
+    const rep = runChecks();
+    renderReport(rep);
+    if (AI.sample) {
+      progress([['Documentele sunt deschise', 'done'], ['Agentul a citit documentele', ok ? 'done' : 'wait'], ['Verificarea regulilor', 'done'], ['Interpretarea agentului', 'run']]);
+      await interpret(rep);
+    }
+  } finally {
+    PIPE.busy = false;
+    progress(null);
+    render();
+  }
+}
+
+function compactDoc(d) {
+  const o = { document: d.ref, citit: d.kind === 'pdf' ? 'din PDF' : d.kind === 'photo' ? 'din poză' : 'manual' };
+  for (const f of FIELDS) {
+    const v = state.docs.find(x => x.id === d.id)?.fields[f.key];
+    if (!isEmpty(v)) o[f.label] = v;
+  }
+  return o;
+}
+
+async function interpret(rep) {
+  const box = document.getElementById('agent-text');
+  if (!box || !AI.sample) return;
+  const findings = rep.findings.map(f => `- [${f.severity}] ${f.message}`).join('\n') || '- nicio problemă găsită de reguli';
+  const kb = knowledgeText(40000);
+  const prompt = `Ești Agentul Vamal al unei firme de transport din România. Verifici dosarul unui transport rutier internațional înainte de vamă. Răspunzi în română, concis, pentru un operator de birou.
+
+${kb ? 'CUNOȘTINȚELE AGENTULUI (regulile firmei, documente de referință, corecturi anterioare):\n' + kb + '\n\n' : ''}DATELE CITITE DIN DOCUMENTELE DOSARULUI:
+${JSON.stringify(rep.docs.map(compactDoc), null, 1).slice(0, 60000)}
+
+REZULTATUL VERIFICĂRII AUTOMATE (exact, calculat de reguli):
+${findings}
+
+Scrie raportul, în text simplu (fără tabele, fără markdown), cu aceste părți:
+1. Verdict într-o propoziție.
+2. Ce trebuie corectat: pentru fiecare problemă, care document pare greșit (de exemplu cel care diferă de toate celelalte) și ce valoare pare corectă, cu motivul. Nu inventa valori care nu apar în date.
+3. Alte observații, inclusiv cele care rezultă din cunoștințele agentului (reguli ale firmei), doar dacă există.
+4. Ce trebuie verificat de om pe documentele originale (valori citite din poze, câmpuri lipsă).
+Maximum 220 de cuvinte. Nu repeta datele inutil.`;
+  try {
+    await AI.sample(prompt, { onText: ({ text }) => { box.textContent = text; } });
+  } catch (e) {
+    box.textContent = e?.text || ({ rate_limited: 'Limita de utilizare a contului a fost atinsă; interpretarea nu a putut fi scrisă. Erorile de mai jos sunt complete.', not_granted: 'Nu ați permis agentului să folosească Claude. Erorile de mai jos sunt calculate local.' }[e?.code] || 'Interpretarea nu a putut fi scrisă acum. Erorile de mai jos sunt complete; apăsați „Reverifică dosarul” pentru a încerca din nou.');
+  }
+}
+
+/* ---------- Cunoștințele agentului (salvate în aplicație, în contul utilizatorului) ---------- */
+const KB = { db: null, loaded: false, error: null, notes: '', refs: [], lessons: [], registryName: null };
+
+async function initKb() {
+  let db = null;
+  try { db = await claude.use('db'); } catch (e) { db = null; }
+  if (!db) { renderKb(); return; }
+  KB.db = db;
+  const timer = setTimeout(() => { if (!KB.loaded) { KB.error = 'Cunoștințele nu pot fi încărcate deocamdată. Reîncercați mai târziu.'; renderKb(); } }, 10000);
+  try {
+    const [n, reg, refs, les] = await Promise.all([
+      db.doc('kb/notes').get(), db.doc('kb/registry').get(),
+      db.collection('kbdocs').orderBy('t', 'desc').limit(50).get(),
+      db.collection('lessons').orderBy('t', 'desc').limit(400).get(),
+    ]);
+    KB.notes = n.exists ? String(n.data().text || '') : '';
+    if (reg.exists && Array.isArray(reg.data().codes)) {
+      state.registry = new Set(reg.data().codes.map(c => normCode(String(c))).filter(c => OFFICE.test(c)));
+      KB.registryName = String(reg.data().name || 'registru');
+      document.getElementById('registry-status').textContent = `${state.registry.size} birouri vamale (din cunoștințele agentului)`;
+    }
+    KB.refs = refs.docs.map(x => ({ id: x.id, name: String(x.data().name || ''), text: String(x.data().text || ''), t: x.data().t }));
+    KB.lessons = les.docs.map(x => ({ id: x.id, ...x.data() }));
+    KB.loaded = true; KB.error = null;
+  } catch (e) {
+    KB.error = 'Cunoștințele nu au putut fi încărcate (' + (e?.code || 'eroare') + ').';
+  } finally {
+    clearTimeout(timer);
+    renderKb();
+  }
+}
+
+function knowledgeText(limit) {
+  let out = '';
+  if (KB.notes.trim()) out += 'Reguli și informații ale firmei:\n' + KB.notes.trim() + '\n\n';
+  for (const r of KB.refs) {
+    if (out.length > limit) break;
+    out += `Document de referință „${r.name}”:\n${r.text.slice(0, 20000)}\n\n`;
+  }
+  if (KB.lessons.length) {
+    out += 'Corecturi făcute anterior de utilizator (învață din ele; nu repeta aceste greșeli de citire):\n' +
+      KB.lessons.slice(0, 60).map(l => `- ${(TYPES[l.type] || l.type || '').split(' (')[0]}, ${FIELD[l.field]?.label || l.field}: citit „${l.wrong}”, corect „${l.right}”`).join('\n') + '\n';
+  }
+  return out.slice(0, limit);
+}
+
+async function kbWrite(fn, okMsg) {
+  if (!KB.db || !KB.loaded) { notify('Cunoștințele nu sunt încă încărcate; nu s-a salvat nimic.'); return false; }
+  try { await fn(KB.db); if (okMsg) kbStatus(okMsg); return true; }
+  catch (e) {
+    kbStatus(e?.code === 'quota_exceeded' ? 'Spațiul pentru cunoștințe este plin: ștergeți documente sau corecturi vechi.'
+      : e?.code === 'invalid_argument' ? 'Nu s-a putut salva (date prea mari sau fără drept de scriere).' : 'Nu s-a putut salva acum. Încercați din nou.');
+    return false;
+  }
+}
+function kbStatus(msg) { const el = document.getElementById('kb-status'); if (el) el.textContent = msg; }
+
+async function saveLesson(l) {
+  if (!KB.db || !KB.loaded) return;
+  const doc = { ...l, wrong: l.wrong.slice(0, 200), right: l.right.slice(0, 200), t: Date.now() };
+  await kbWrite(async db => {
+    const ref = await db.collection('lessons').add(doc);
+    KB.lessons.unshift({ id: ref.id, ...doc });
+    // păstrăm cele mai noi 300 de corecturi
+    for (const old of KB.lessons.splice(300)) await db.doc('lessons/' + old.id).delete();
+  });
+  renderKb();
+}
+
+async function saveRegistry(codes, name) {
+  if (!KB.db || !KB.loaded) return;
+  if (JSON.stringify(codes).length > 240000) { notify('Registrul este prea mare pentru a fi salvat în cunoștințe; este folosit doar în această sesiune.'); return; }
+  if (await kbWrite(db => db.doc('kb/registry').set({ codes, name, t: Date.now() }), 'Registrul de birouri vamale a fost salvat.')) KB.registryName = name;
+  renderKb();
+}
+
+function renderKb() {
+  const body = document.getElementById('kb-body');
+  if (!body) return;
+  if (!window.claude || (!KB.db && !AI.sample)) {
+    body.innerHTML = '<div class="box">Cunoștințele agentului sunt disponibile în versiunea aplicației deschisă din claude.ai. În această copie locală verificarea funcționează fără agent.</div>';
+    return;
+  }
+  if (!KB.db) { body.innerHTML = '<div class="box">Se conectează la cunoștințele agentului...</div>'; return; }
+  if (!KB.loaded) { body.innerHTML = `<div class="box">${esc(KB.error || 'Se încarcă cunoștințele...')}</div>`; return; }
+  body.innerHTML = `
+    <p id="kb-status" class="muted" role="status"></p>
+    <div class="box">
+      <h3>Reguli și informații pentru agent</h3>
+      <p class="muted">Ex.: proceduri ale firmei, clienți și particularitățile lor, rute și birouri vamale folosite des, ce trebuie semnalat întotdeauna.</p>
+      <textarea id="kb-notes" placeholder="Ex.: Pentru exporturile în Serbia biroul de ieșire este de obicei cel de la frontieră folosit de firmă. Clientul X trece greutatea în tone pe CMR.">${esc(KB.notes)}</textarea>
+      <div style="margin-top:8px"><button id="kb-save-notes" class="primary" style="font-size:14px;padding:7px 16px">Salvează regulile</button></div>
+    </div>
+    <div class="box">
+      <h3>Documente de referință</h3>
+      <p class="muted">PDF sau text: proceduri, liste, instrucțiuni. Agentul le citește la fiecare verificare (primele ~20.000 de caractere din fiecare).</p>
+      <label class="btn">Adaugă document de referință <input id="kb-add-ref" type="file" accept=".pdf,.txt,.csv,.md" multiple hidden></label>
+      <ul>${KB.refs.map(r => `<li>${esc(r.name)} <span class="muted">(${Math.round(r.text.length / 1000)}k caractere)</span> <button class="small" data-delref="${esc(r.id)}">Șterge</button></li>`).join('') || '<li class="muted">Niciun document încă.</li>'}</ul>
+    </div>
+    <div class="box">
+      <h3>Registrul birourilor vamale</h3>
+      <p class="muted">Fișier CSV cu lista oficială (cod;denumire). Folosit de reguli pentru a semnala codurile necunoscute.</p>
+      <p>${state.registry ? `${state.registry.size} coduri${KB.registryName ? ' din „' + esc(KB.registryName) + '”' : ''}` : 'Niciun registru salvat.'}</p>
+      <label class="btn">Încarcă registrul (.csv) <input id="kb-registry" type="file" accept=".csv,.txt" hidden></label>
+    </div>
+    <div class="box">
+      <h3>Ce a învățat agentul din corecturile dumneavoastră (${KB.lessons.length})</h3>
+      <p class="muted">Când corectați o valoare citită de agent, corectura se salvează aici și este folosită la citirile următoare.</p>
+      <ul>${KB.lessons.slice(0, 50).map(l => `<li>${esc((TYPES[l.type] || l.type || '').split(' (')[0])} · ${esc(FIELD[l.field]?.label || l.field)}: citit „${esc(l.wrong)}” → corect „${esc(l.right)}” <button class="small" data-dellesson="${esc(l.id)}">Șterge</button></li>`).join('') || '<li class="muted">Nicio corectură încă.</li>'}</ul>
+    </div>`;
+}
+
+document.getElementById('kb-body').addEventListener('click', async e => {
+  const t = e.target;
+  if (t.id === 'kb-save-notes') {
+    const text = document.getElementById('kb-notes').value;
+    if (text.length > 200000) { kbStatus('Textul este prea lung (maxim ~200.000 de caractere).'); return; }
+    t.disabled = true;
+    if (await kbWrite(db => db.doc('kb/notes').set({ text, t: Date.now() }), 'Regulile au fost salvate. Agentul le va folosi de la următoarea verificare.')) KB.notes = text;
+    t.disabled = false;
+  } else if (t.dataset.delref) {
+    const id = t.dataset.delref;
+    if (await kbWrite(db => db.doc('kbdocs/' + id).delete(), 'Documentul a fost șters.')) { KB.refs = KB.refs.filter(r => r.id !== id); renderKb(); }
+  } else if (t.dataset.dellesson) {
+    const id = t.dataset.dellesson;
+    if (await kbWrite(db => db.doc('lessons/' + id).delete(), 'Corectura a fost ștearsă.')) { KB.lessons = KB.lessons.filter(l => l.id !== id); renderKb(); }
+  }
+});
+document.getElementById('kb-body').addEventListener('change', async e => {
+  const t = e.target;
+  if (t.id === 'kb-add-ref') {
+    for (const file of [...t.files]) {
+      let text = '';
+      try {
+        if (/\.pdf$/i.test(file.name)) {
+          await ensurePdfWorker();
+          const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+          for (let p = 1; p <= Math.min(pdf.numPages, 40); p++) text += textLines(await (await pdf.getPage(p)).getTextContent()).join('\n') + '\n';
+        } else text = await file.text();
+      } catch (err) { kbStatus(`„${file.name}” nu a putut fi citit.`); continue; }
+      text = text.trim().slice(0, 100000);
+      if (!text) { kbStatus(`„${file.name}” nu conține text (poate fi un scan).`); continue; }
+      const doc = { name: file.name, text, t: Date.now() };
+      await kbWrite(async db => { const ref = await db.collection('kbdocs').add(doc); KB.refs.unshift({ id: ref.id, ...doc }); }, `„${file.name}” a fost adăugat.`);
+    }
+    renderKb();
+  } else if (t.id === 'kb-registry' && t.files[0]) {
+    const file = t.files[0];
+    const codes = new Set();
+    for (const line of (await file.text()).split(/\r?\n/)) {
+      const c = normCode(line.trim().split(/[;,\t]/)[0]);
+      if (OFFICE.test(c)) codes.add(c);
+    }
+    if (!codes.size) { kbStatus('Niciun cod valid găsit în fișier.'); return; }
+    state.registry = codes;
+    document.getElementById('registry-status').textContent = `${codes.size} birouri vamale încărcate`;
+    await saveRegistry([...codes], file.name);
+  }
+});
+
+document.querySelector('header nav').addEventListener('click', e => {
+  const b = e.target.closest('[data-view]');
+  if (!b) return;
+  document.querySelectorAll('header nav button').forEach(x => x.classList.toggle('active', x === b));
+  document.getElementById('view-check').hidden = b.dataset.view !== 'check';
+  document.getElementById('view-kb').hidden = b.dataset.view !== 'kb';
+  if (b.dataset.view === 'kb') renderKb();
+});
 
 function applyClaude(doc, r) {
   if (!r || typeof r !== 'object') return;
@@ -1395,11 +1695,12 @@ function render() {
   document.getElementById('actions').hidden = !has;
   document.getElementById('docs').innerHTML = state.docs.map(renderDoc).join('');
   const loading = state.docs.some(d => d.kind === 'loading');
-  document.getElementById('run').disabled = loading;
+  document.getElementById('run').disabled = loading || PIPE.busy;
+  document.getElementById('run').textContent = AI.sample ? 'Reverifică dosarul' : 'Verifică dosarul';
   const eligible = state.docs.filter(canClaude);
   const allBtn = document.getElementById('claude-all');
   allBtn.hidden = eligible.length < 2;
-  allBtn.disabled = state.docs.some(d => d.claudeBusy);
+  allBtn.disabled = state.docs.some(d => d.claudeBusy) || PIPE.busy;
   document.getElementById('status').textContent = loading ? 'Se citesc documentele...' : (has ? `${state.docs.length} document(e) în dosar` : '');
 }
 
@@ -1418,6 +1719,7 @@ function renderReport(rep) {
     <h2>Raport de verificare</h2>
     <div class="verdict ${cls}">${verdict}
       <small>${rep.docs.length} documente verificate · ${errs} erori · ${warns} avertismente · ${rep.date.toLocaleString('ro-RO')}</small></div>
+    ${AI.sample ? `<div class="agent"><h3>✦ Interpretarea agentului</h3><div class="txt" id="agent-text">Agentul analizează rezultatele...</div><div class="small-note">Text scris de Claude pe baza documentelor și a cunoștințelor agentului. Erorile și avertismentele de mai jos sunt calculate exact, de reguli.</div></div>` : ''}
     <div class="report-actions">${window.claude ? '' : '<button id="print">Printează / salvează PDF</button>'}<button id="dl-html">Descarcă raportul (.html)</button><button id="dl-report">Descarcă raportul (.json)</button></div>
     ${items || '<p>Toate verificările au trecut.</p>'}`;
   const pr = document.getElementById('print');
@@ -1427,6 +1729,7 @@ function renderReport(rep) {
     data: rep.date.toISOString(), verdict, documente: rep.docs.map(d => d.ref),
     constatari: rep.findings.map(f => ({ severitate: f.severity, categorie: f.category, cod: f.code, mesaj: f.message, documente: f.docs.map(d => d.ref) })),
   }, null, 2));
+  STATE_REPORT.last = rep;
   document.getElementById('report').scrollIntoView({ behavior: 'smooth' });
 }
 
@@ -1516,8 +1819,12 @@ function exportShipment() {
 const drop = document.getElementById('drop');
 ['dragenter', 'dragover'].forEach(e => document.addEventListener(e, ev => { ev.preventDefault(); drop.classList.add('over'); }));
 ['dragleave', 'drop'].forEach(e => document.addEventListener(e, ev => { ev.preventDefault(); if (e === 'drop' || ev.target === document.documentElement) drop.classList.remove('over'); }));
-document.addEventListener('drop', ev => { drop.classList.remove('over'); if (ev.dataTransfer?.files?.length) handleFiles(ev.dataTransfer.files); });
-document.getElementById('file-input').addEventListener('change', e => { handleFiles(e.target.files); e.target.value = ''; });
+document.addEventListener('drop', ev => {
+  drop.classList.remove('over');
+  if (document.getElementById('view-check').hidden) return;
+  if (ev.dataTransfer?.files?.length) addFiles(ev.dataTransfer.files);
+});
+document.getElementById('file-input').addEventListener('change', e => { addFiles([...e.target.files]); e.target.value = ''; });
 document.getElementById('json-input').addEventListener('change', e => { if (e.target.files[0]) importJson(e.target.files[0]); e.target.value = ''; });
 document.getElementById('add-manual').onclick = () => { newDoc({ fileName: 'Document fără fișier', type: 'CMR' }); render(); };
 document.getElementById('load-example').onclick = () => {
@@ -1537,8 +1844,9 @@ document.getElementById('registry-input').addEventListener('change', async e => 
   state.registry = codes.size ? codes : null;
   document.getElementById('registry-status').textContent = codes.size ? `${codes.size} birouri vamale încărcate` : 'Niciun cod valid găsit în fișier';
   e.target.value = '';
+  if (codes.size) await saveRegistry([...codes], file.name);
 });
-document.getElementById('run').onclick = () => renderReport(runChecks());
+document.getElementById('run').onclick = () => AI.sample ? runPipeline([]) : renderReport(runChecks());
 document.getElementById('save-json').onclick = () => download('dosar-vamal.json', JSON.stringify(exportShipment(), null, 2));
 let clearArmed = null;
 document.getElementById('clear').onclick = e => {
@@ -1560,6 +1868,10 @@ docsEl.addEventListener('change', e => {
   if (t.dataset.key) {
     const d = state.docs.find(x => x.id === +t.dataset.doc);
     const val = t.type === 'checkbox' ? t.checked : t.value.trim();
+    const prev = d.fields[t.dataset.key];
+    if (d.origin[t.dataset.key] === 'claude' && t.type !== 'checkbox' && !isEmpty(prev) && !isEmpty(val) && prev !== val) {
+      saveLesson({ type: d.type, field: t.dataset.key, wrong: String(prev), right: String(val), file: d.fileName });
+    }
     d.fields[t.dataset.key] = val;
     d.origin[t.dataset.key] = isEmpty(val) ? undefined : 'manual';
     render();
