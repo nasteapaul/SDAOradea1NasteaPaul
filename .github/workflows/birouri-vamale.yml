@@ -1,0 +1,74 @@
+name: Actualizare listă birouri vamale (EU COL)
+
+# Descarcă lista oficială EU Customs Office List de pe portalul Comisiei Europene,
+# o convertește în CSV (cod;denumire), o salvează în src/main/resources/birouri-vamale-col.csv
+# și regenerează pagina web (care include lista).
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 5 * * 1'   # luni dimineața
+  push:
+    paths:
+      - .github/workflows/birouri-vamale.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: birouri-vamale-${{ github.ref }}
+
+jobs:
+  actualizare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Construiește convertorul
+        run: mvn -B -q package -DskipTests
+      - name: Descarcă lista COL
+        run: |
+          set -euo pipefail
+          page=$(curl -fsSL --retry 3 'https://ec.europa.eu/taxation_customs/dds2/col/col_download_home.jsp?Lang=en')
+          rel=$(printf '%s' "$page" | grep -oE '[^"'"'"' ]*COL-Generic-[0-9]{8}\.zip' | head -1)
+          case "$rel" in
+            http*) url="$rel" ;;
+            *) url="https://ec.europa.eu/taxation_customs/dds2/rd/compressed_file/data_download/$(basename "$rel")" ;;
+          esac
+          echo "Fișier: $url"
+          curl -fsSL --retry 3 -o /tmp/col.zip "$url"
+          mkdir -p /tmp/col && unzip -o -q /tmp/col.zip -d /tmp/col
+          ls -laR /tmp/col
+          echo "SURSA=$(basename "$url")" >> "$GITHUB_ENV"
+      - name: Convertește în CSV
+        run: |
+          set -euo pipefail
+          mkdir -p src/main/resources
+          find /tmp/col -type f -iname '*.xml' -print0 | xargs -0 cat > /tmp/col-toate.xml
+          java -jar target/agent-vamal.jar --converteste-registru /tmp/col-toate.xml /tmp/birouri.csv
+          n=$(grep -vc '^#' /tmp/birouri.csv)
+          echo "Birouri: $n"
+          if [ "$n" -lt 1000 ]; then
+            echo "::error::Prea puține birouri ($n); formatul fișierului s-a schimbat?"
+            head -c 3000 /tmp/col-toate.xml; exit 1
+          fi
+          { echo "# Lista oficială EU Customs Office List (COL), sursa: $SURSA"
+            echo "# Descărcată automat de .github/workflows/birouri-vamale.yml. Nu editați manual."
+            grep -v '^#' /tmp/birouri.csv; } > src/main/resources/birouri-vamale-col.csv
+          grep -E '^RO' src/main/resources/birouri-vamale-col.csv | head -5
+      - name: Regenerează pagina web cu lista nouă
+        run: python3 web/build.py
+      - name: Salvează în repo (dacă s-a schimbat)
+        run: |
+          f=src/main/resources/birouri-vamale-col.csv
+          git add "$f" web/agent-vamal.html web/artifact/index.html
+          if [ -z "$(git diff --cached -- "$f" | grep -E '^[+-][A-Z]{2}[A-Z0-9]{6};' | head -1)" ]; then
+            echo "Lista nu s-a schimbat."; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Lista birouri vamale EU COL actualizată ($SURSA)"
+          git push

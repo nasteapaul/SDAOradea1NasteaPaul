@@ -1,0 +1,4284 @@
+# Lista oficială EU Customs Office List (COL), sursa: COL-Generic-20261213.zip
+# Descărcată automat de .github/workflows/birouri-vamale.yml. Nu editați manual.
+AD000001;CUSTOMS OFFICE SANT JULIÀ DE LÒRIA
+AD000002;DCNJ PORTA
+AD000003;CENTRAL CUSTOMS OFFICE
+AT010000;Zollamt Österreich
+AT010100;Dienststelle NORD
+AT010200;Dienststelle OST
+AT010300;Dienststelle SÜD
+AT010400;Dienststelle MITTE
+AT010500;Dienststelle WEST
+AT100000;Wien
+AT100003;Zollamt Österreich (ZVZ)
+AT100200;Hafen Wien
+AT100900;Wien/Post
+AT230000;St. Pölten
+AT230200;Mistelbach
+AT240000;Krems
+AT240100;Hafen Krems
+AT240200;Amstetten
+AT240400;Gmünd-Nagelberg
+AT240500;Hollabrunn
+AT250000;Wiener Neustadt
+AT250100;Wiener Neudorf
+AT250101;Wr. Neudorf Außenstelle Abfertigung
+AT320000;Eisenstadt
+AT320200;Eisenstadt/Strasse
+AT320300;Nickelsdorf
+AT320400;Heiligenkreuz
+AT320600;Oberwart
+AT330000;Flughafen Wien
+AT330100;Flughafen Wien Güterabfertigung
+AT330200;Flughafen Wien Reisendenabfertigung
+AT330300;Maria Lanzendorf
+AT330400;Flughafen Wien Cargo Center Nord
+AT420000;Klagenfurt
+AT420100;Klagenfurt Flughafen/Strasse
+AT430000;Villach
+AT430100;Bahnhof Villach Süd
+AT520000;Linz
+AT520100;Flughafen Linz
+AT520300;Hafen Enns
+AT530000;Wels
+AT530200;Suben
+AT530300;Schärding
+AT600000;Salzburg
+AT600002;Salzburg Außenstelle Schärding
+AT600200;Flughafen Salzburg
+AT600201;Flughafen Salzburg Reisendenabf.
+AT600300;Zollstelle Güterverkehr Straße
+AT600400;Liefering/Bahn
+AT700000;Graz
+AT700100;Flughafen Graz
+AT700200;Containerterminal Werndorf
+AT700300;Leoben
+AT700400;Spielfeld
+AT700500;Werndorf
+AT800000;Innsbruck
+AT800001;Innsbruck Außenstelle Landeck
+AT800200;Flughafen Innsbruck
+AT800300;Hall
+AT800600;Lienz
+AT800700;Kufstein
+AT800900;Martinsbruck
+AT801000;Pfunds Spiss
+AT920000;Feldkirch
+AT920002;Aussenstelle Feldkirch
+AT920100;Buchs/Bahnhof
+AT920400;Tisis
+AT920700;Meiningen
+AT920900;Mäder
+AT930000;Wolfurt
+AT930100;Wolfurt/Post
+AT930101;Wolfurt/Post Selbstverzollung
+AT930200;Hohenems
+AT930300;Lustenau
+AT930400;Schmitterbrücke
+AT930600;Höchst
+AT930800;Seehafen Bregenz
+AT930900;St. Margrethen
+BE000001;BRUSSEL - ZENTRAL DIREKTION
+BE000011;OPS - Composante centrale
+BE000033;Algemene Administratie D&A
+BE000034;Administration générale des D&A
+BE000100;Bureau Unique des Douanes & Accises
+BE100000;ANTWERPEN (REGIONALDIREKTION)
+BE100001;ABC Antwerpen
+BE100011;OPS - Vergunningen Antwerpen
+BE101000;ANTWERPEN DAE
+BE200000;BRUSSEL (REGIONALDIREKTION)
+BE200001;CAC Bruxelles
+BE200011;Equipe Autorisations Bruxelles
+BE204000;BRUXELLES DE
+BE212000;ZAVENTEM D
+BE300000;GENT (REGIONALDIREKTION)
+BE300001;ABC Gent
+BE300002;ABC Roeselare
+BE300011;OPS - VergunningenGent
+BE312000;GENT DAE
+BE343000;ZEEBRUGGE D
+BE400000;HASSELT (REGIONALDIREKTION)
+BE400001;ABC Hasselt
+BE400002;ABC Mechelen
+BE400003;ABC Turnhout
+BE400011;OPS - Vergunningen Hasselt
+BE408000;HASSELT DA
+BE424000;TIENEN DAE
+BE432000;GEEL DAE
+BE500000;LIEGE (REGIONALDIREKTION)
+BE500001;CAC Liège
+BE500002;CAC Luxembourg - Arlon
+BE500003;CAC Eupen
+BE500011;OPS - Autorisations Liège/Eynatten
+BE501000;ARLON DA
+BE514000;EYNATTEN (RAEREN) Z
+BE531000;LIEGE (MONSIN)
+BE532000;BIERSET (GRACE-HOLLOGNE) DE
+BE600000;MONS (REGIONALDIREKTION)
+BE600001;CAC Mons
+BE600002;CAC charleroi
+BE600003;CAC Namur
+BE600011;OPS - Autorisations Mons
+BE663000;SHAPE (CASTEAU)
+BE680000;GOSSELIES (CHARLEROI) DAE
+BE683000;CHIEVRES (C.A.B.)
+BE700001;ABC Leuven
+BE700011;OPS - Vergunningen Leuven
+BE800000;Enquête et Recherche
+BE800001;E&R Anvers
+BE800002;E&R Bruxelles
+BE800003;E&R Gand
+BE800004;E&R Liège
+BE800005;E&R Mons
+BG001000;ТУ на ТД Митница Бургас
+BG001002;МП Летище Бургас
+BG001003;МП М.Търново
+BG001005;МБ Нефтохимически комбинат
+BG001007;МП Пристанище Бургас център
+BG001008;МБ Свободна Зона
+BG001009;МБ Сливен
+BG001010;МБ Ямбол
+BG001011;МП Лесово
+BG001012;МП Царево
+BG001013;МП Нефтопристанище
+BG001014;МП Ж.П. Гара Свиленград
+BG001015;МП Капитан Андреево
+BG002000;ТД Митница Варна
+BG002002;МП Варна-Запад
+BG002003;МП Летище Варна
+BG002005;МП Пристанище Варна
+BG002006;МП Пристанище Леспорт
+BG002007;МП Варна-Ферибот
+BG002008;МБ Шумен
+BG002009;МБ Добрич
+BG002010;МП Балчик
+BG003000;ТД Митница Пловдив
+BG003001;МБ Казанлък
+BG003002;МП Летище Пловдив
+BG003004;МБ Пазарджик
+BG003005;МБ Свободна зона Пловдив
+BG003006;МБ Смолян
+BG003007;МБ Карлово
+BG003008;МБ Стара Загора
+BG003009;МБ Пловдив
+BG003010;МБ Свиленград
+BG003011;МБ Кърджали
+BG003012;МБ Хасково
+BG003013;МБ Интермодален терминал
+BG004000;ТД Митница Русе
+BG004002;МБ Разград
+BG004006;МП Пристанище
+BG004011;МБ Търговище
+BG004014;МП Силистра
+BG004201;МБ Враца
+BG004203;МП Оряхово
+BG004205;МП Пристанище Лом
+BG004210;МБ Монтана
+BG004211;МБ Видин
+BG004212;МП Брегово
+BG004213;МП Връшка чука
+BG004300;МП Пристанище Свищов
+BG004301;МБ Габрово
+BG004303;МП Летище Горна Оряховица
+BG004304;МБ Ловеч
+BG004306;МБ Плевен
+BG004307;МП Сомовит
+BG004309;МБ Севлиево
+BG004311;МБ Троян
+BG005100;МБ Летище София
+BG005106;МП Летище София-пътници
+BG005107;МП Аерогара София - товари
+BG005700;МБ Благоевград
+BG005701;МБ Гоце Делчев
+BG005702;МП Гюешево
+BG005703;МП Златарево
+BG005704;МБ Кулата
+BG005705;МБ Кюстендил
+BG005706;МП Логодаж
+BG005707;МП Олтоманци
+BG005800;ТД Митница София
+BG005801;МБ Ботевград
+BG005803;МБ Драгоман
+BG005804;МП Калотина
+BG005805;МБ Перник
+BG005807;МБ София-Запад
+BG005808;МБ София-Изток
+BG005809;МП Стрезимировци
+BG005810;МБ БРСЦ
+BG005811;МБ Слатина
+BG009999;Централно митническо управление
+CH001001;Zoll Nord - Zentralstelle gVV
+CH001004;Aufgabenvollzug Zoll Nord
+CH001141;Douane Centre - Boncourt/Delle-Auto
+CH001142;Douane Centre - Boncourt Intérieur
+CH001251;Zoll Nord - Basel Mitte
+CH001252;Zoll Nord - Basel Mitte Konv.
+CH001454;Zoll Nord - Basel Messe
+CH001471;Zoll Nord - Basel Rheinhäfen
+CH001501;Zoll Nord - Riehen
+CH001551;Zoll Nord - Grenzacherstrasse
+CH001571;Zoll Nord - Basel Umschlagbahnhof
+CH001591;Zoll Nord - Stein/Bad Säckingen
+CH001601;Zoll Nord - Laufenburg
+CH001631;Zoll Nord - Brugg
+CH001661;Zoll Mitte - Bern
+CH001671;Zoll Mitte - Bern Belp
+CH001711;Zoll Nord - Basel Flughafen Fracht
+CH001712;Zoll Nord - Basel Flughafen Kurier
+CH001731;Zoll Nord - Pratteln
+CH001801;Zoll Nord - Basel/Weil Rhein-Autoba
+CH001841;Zoll Nord - Basel/St.Louis Autobahn
+CH001921;Zoll Nord - Rheinfelden Autobahn
+CH002001;Zoll Nordost - Kompetenzzentrum gVV
+CH002003;Aufgabenvollzug Zoll Nordost
+CH002041;Zoll Nord - Koblenz
+CH002091;Zoll Nordost - Trasadingen
+CH002151;Zoll Nordost - Schleitheim
+CH002261;Zoll Nordost - Rafz-Solgen
+CH002291;Zoll Nordost - Neuhausen
+CH002311;Zoll Nordost - Bargen
+CH002411;Zoll Nordost - Ramsen
+CH002471;Zoll Nordost - Thayngen
+CH002621;Zoll Nordost - Kreuzlingen Autobahn
+CH002671;Zoll Nordost - Romanshorn
+CH002711;Zoll Nordost - Zürich
+CH002751;Zoll Nordost - Zürich 1
+CH002752;Zoll Nordost - Zürich 2
+CH002753;Zoll Nordost - Zürich 3
+CH002754;Zoll Nordost - Zürich Kurier
+CH002755;Zoll Nordost - Zürich Messe
+CH002756;Zoll Nordost - Mülligen
+CH002771;Zoll Nordost - Zürich-Flughafen
+CH003001;Douane Ouest - Centre recherche TC
+CH003011;Zoll Ost - St. Gallen
+CH003031;Zoll Ost - Wolfurt
+CH003041;Zoll Ost - Altenrhein-Flughafen
+CH003071;Zoll Ost - St. Margrethen Strasse
+CH003081;Zoll Ost - Au
+CH003091;Zoll Ost - St. Margrethen Freilager
+CH003121;Zoll Ost - Kriessern
+CH003140;Zoll Ost - Buchs
+CH003151;Zoll Ost - Oberriet
+CH003201;Zoll Ost - Schaanwald
+CH003261;Zoll Ost - Martina
+CH003301;Zoll Ost - Müstair
+CH003331;Zoll Ost - La Drossa
+CH003361;Zoll Ost - Campocologno
+CH003401;Zoll Ost - Castasegna
+CH003451;Zoll Ost - Diepoldsau
+CH004001;Dogana Sud - Centrale PTC
+CH004002;Sezione Tariffa e regimi D IV
+CH004011;Dogana Sud - Vedeggio
+CH004031;Dogana Sud - Gandria
+CH004101;Dogana Sud - Ponte Tresa
+CH004131;Dogana Sud - Aeroporto Agno
+CH004162;Dogana Sud - Mendrisio SDA DDA
+CH004163;Dogana Sud - Mendrisio Confine
+CH004164;Dogana Sud - Mendrisio DFD
+CH004181;Dogana Sud - Chiasso-Strada
+CH004182;Dogana Sud - Brogeda Autostrada
+CH004183;Dogana Sud - Chiasso Viaggiatori
+CH004421;Dogana Sud - Madonna di Ponte
+CH004471;Dogana Sud - Dirinella
+CH004491;Dogana Sud - Luino
+CH004581;Dogana Sud - Bissone
+CH005031;Douane Ouest - Chavornay
+CH005040;Zoll West - Domo 2
+CH005051;Zoll West - Gamsen
+CH005081;Zoll West - Gondo
+CH005121;Douane Ouest - St. Gingolph
+CH005441;Douane Ouest - Vallorbe
+CH005491;Douane Centre - Les Verrières
+CH005551;Douane Centre - Le Crêt-du-Locle
+CH005561;Douane Centre - Col France
+CH005691;Douane Ouest - Martigny
+CH005701;Douane Ouest - Gd-St-Bernard T Sud
+CH006002;Exécution des tâches Douane Ouest
+CH006021;Douane Ouest - Genève Port Franc
+CH006221;Douane Ouest - Thônex-Vallard
+CH006251;Douane Ouest - Bardonnex
+CH006252;Douane Ouest - Bardonnex Primeurs
+CH006451;Douane Ouest - Ferney-Voltaire
+CH006521;Douane Ouest - Genève-Aéroport Fret
+CH009002;Direktion BAZG
+CH009003;BAZG Abt. Finanzen
+CH009007;Direktion BAZG Ursprung
+CY000100;Αρχιτελωνείο
+CY000130;NICOSIA CUSTOMS
+CY000151;ΓΡΑΦΕΙΟ ΚΕΝΤΡΟΥ ΔΙΑΛΟΓΗΣ (ΚΕΔΑ)
+CY000311;AYIA NAPA MARINA
+CY000312;AYIA NAPA PORT
+CY000410;LARNACA PORT
+CY000412;VASILICO-ZYGI
+CY000431;LARNACA FREE ZONE
+CY000440;LARNACA AIRPORT
+CY000451;ΓΡΑΦΕΙΟ ΑΝΤΑΛΛΑΚΤΗΡΙΟΥ
+CY000510;LIMASSOL PORT
+CY000511;LIMASSOL ANCHORAGE
+CY000514;MONI
+CY000610;PAPHOS CUSTOMS
+CY000640;PAPHOS AIRPORT
+CZ100000;v Brně, Brno
+CZ110000;právní, Brno
+CZ111000;správních činností, Brno
+CZ111010;povolovacího řízení, Brno
+CZ111020;správních činností, Brno
+CZ120000;celní, Brno
+CZ120010;koordinace celního řízení, Brno
+CZ121000;celní, Střítež u Jihlavy
+CZ121010;celní I, Střítež
+CZ121020;celní - letiště, Brno
+CZ121030;celní Brno I, Brno
+CZ121040;celní Brno II, Brno
+CZ121050;celní Střítež, Střítež u Jihlavy
+CZ121060;celní Lanžhot, Lanžhot
+CZ130000;daňová, Brno
+CZ130010;daňových kontrol, Brno
+CZ130020;koordinace daňového řízení
+CZ131000;daňový, Brno
+CZ131010;daňové I, Břeclav
+CZ131020;daňové Brno I, Brno
+CZ131030;daňové Brno II, Brno
+CZ131040;daňové Břeclav, Břeclav
+CZ131050;daňové Znojmo, Znojmo
+CZ131060;daňové Střítež I, Střítež u Jihlavy
+CZ131070;daňové Střítež II
+CZ200000;v Liberci, Liberec
+CZ210000;právní, Ústí nad Labem
+CZ211000;správních činností, Ústí nad Labem
+CZ211010;povolovacího řízení, Hradec Králové
+CZ211020;správních činností, Pardubice
+CZ220000;celní, Liberec
+CZ221000;celní, Pardubice
+CZ221010;celní I, Pardubice
+CZ221020;celní - letiště, Pardubice
+CZ221030;celní Ústí n/L, Ústí nad Labem
+CZ221040;celní Liberec, Liberec
+CZ221050;celní Hradec Králové
+CZ221060;celní Pardubice, Pardubice
+CZ221061;celní Česká Třebová, Česká Třebová
+CZ230000;daňová, Pardubice
+CZ230010;koordinace daňového řízení, Liberec
+CZ231000;daňový, Hradec Králové
+CZ231010;daňové I, Liberec
+CZ231020;daňové Chomutov, Chomutov
+CZ231030;daňové Ústí n/L, Ústí nad Labem
+CZ231040;daňové Liberec, Liberec
+CZ231050;daňové Hradec Králové
+CZ231060;daňové Pardubice, Pardubice
+CZ300000;v Ostravě, Ostrava - Přívoz
+CZ310000;právní, Ostrava - Přívoz
+CZ311000;správních činností
+CZ311010;povolovacího řízení
+CZ311020;správních činností, Olomouc
+CZ320000;celní, Paskov
+CZ320010;koordinace celního řízení
+CZ321000;celní, Paskov
+CZ321010;celní I, Opava
+CZ321020;celní - letiště, Mošnov
+CZ321030;celní Mošnov, Mošnov
+CZ321040;celní Paskov, Paskov
+CZ321041;celní Opava, Opava
+CZ321050;celní Olomouc, Olomouc
+CZ321051;celní Šumperk, Šumperk
+CZ321060;celní Lípa, Lípa
+CZ321061;celní Uherské Hradiště
+CZ330000;daňová, Olomouc
+CZ330010;koordinace daňového řízení, Olomouc
+CZ331000;daňový, Zlín
+CZ331010;daňové I, Bohumín
+CZ331020;daňové Opava, Opava
+CZ331030;daňové Frýdek-Místek, Frýdek Místek
+CZ331040;daňové Olomouc, Olomouc
+CZ331041;daňový Šumperk, Šumperk
+CZ331050;daňové Přerov, Přerov
+CZ331060;daňové Zlín, Zlín
+CZ331070;daňové Uherské Hradiště
+CZ331080;daňové Bohumín, Bohumín
+CZ400000;v Plzni, Plzeň
+CZ410000;právní, Plzeň
+CZ411000;správních činností
+CZ411010;povolovacího řízení, Plzeň
+CZ411011;AEO, APEO, EORI, České Budějovice
+CZ411012;souborných jistot, České Budějovice
+CZ411020;správních činností, Karlovy Vary
+CZ420000;celní, Plzeň
+CZ421000;celní, Karlovy Vary
+CZ421010;celní I, České Budějovice
+CZ421020;celní - letiště, Karlovy Vary
+CZ421030;celní České Budějovice
+CZ421040;celní Plzeň, Plzeň
+CZ421041;celní Karlovy Vary, Karlovy Vary
+CZ430000;daňová, Plzeň
+CZ430010;daňových kontrol, Karlovy Vary
+CZ430011;daňových kontrol České Budějovice
+CZ430020;koordinace daňového řízení
+CZ431000;daňový, Plzeň
+CZ431010;daňové I, Plzeň
+CZ431020;daňové České Budějovice
+CZ431030;daňové Jindřichův Hradec
+CZ431040;daňové Plzeň, Plzeň
+CZ431050;daňové Domažlice, Domažlice
+CZ431060;daňové Karlovy Vary, Karlovy Vary
+CZ500000;v Praze, Praha 1
+CZ510000;právní, Praha 1
+CZ511000;správních činností, Praha 1
+CZ511010;povolovacího řízení, Praha 1
+CZ511011;povolovacího řízení SPD, Praha 1
+CZ511020;správních činností, Praha 1
+CZ520000;celní, Praha 10
+CZ521000;celní, Praha 6
+CZ521010;celní I, Praha 1
+CZ521020;celní - letiště, Praha 6
+CZ521030;celní Hostivař, Praha 10
+CZ521040;celní pošta Hostivař, Praha 10
+CZ521050;celní Uhříněves, Praha 10
+CZ521060;celní Ruzyně, Praha 6
+CZ530000;daňová, Praha 1
+CZ530010;daňových kontrol, Praha 1
+CZ530020;koordinace daňového řízení, Praha 1
+CZ530100;Právní, Brno-Slatina
+CZ530307;Daňové, Brno - Slatina
+CZ531000;daňový, Praha 1
+CZ531010;daňové I, Praha 1
+CZ531020;daňové Praha I, Praha 1
+CZ531030;daňové Praha II, Praha 1
+CZ531040;daňové Praha III, Kolín
+CZ560101;Právních a správních činností, Libe
+CZ600000;pro Středočeský kraj, Praha 1
+CZ610000;právní, Praha 1
+CZ611000;správních činností, Praha 1
+CZ611010;povolovacího řízení, Praha 1
+CZ620000;celní, Zdiby
+CZ620010;koordinace celního řízení, Zdiby
+CZ621000;celní, Zdiby
+CZ621010;celní I, Mělník
+CZ621020;celní Mělník, Mělník
+CZ621021;celní Kosmonosy, Kosmonosy
+CZ621030;celní Kolín, Kolín
+CZ621031;celní Benešov, Benešov
+CZ621040;celní Rudná, Rudná
+CZ621050;celní Zdiby, Zdiby
+CZ621060;celní Kladno, Kladno
+CZ621070;celní Říčany, Říčany - Jažlovice
+CZ630000;daňová, Kladno
+CZ630010;daňových kontrol, Praha
+CZ630020;koordinace daňového řízení, Kladno
+CZ630200;Celní, Střítež u Jihlavy
+CZ630301;Daňové, Střítež u Jihlavy
+CZ630304;Daňové, Žďár nad Sázavou
+CZ631000;daňový, Kladno
+CZ631010;daňové I, Kutná Hora
+CZ631020;daňové Kladno, Kladno
+CZ631030;daňové Benešov, Benešov
+CZ631040;daňové Kutná Hora, Kutná Hora
+CZ631050;daňové Mělník, Mělník
+CZ631051;daňový Dobrovice, Dobrovice
+CZ631060;TNKP, Kutná Hora
+CZ900000;GENERÁLNÍ ŘEDITELSTVÍ CEL, Praha 4
+CZ920000;2 právní a výkonu služby, Praha
+CZ921000;21 - CELNÍ, Praha 4
+CZ922000;22 celní, Praha
+DE001482;Dienstsitz Hamburg
+DE001488;Verbrauchsteuer-Verbindungsbüro ELO
+DE001501;Gewerblicher Rechtsschutz
+DE001502;Berlin-Brandenburg
+DE001503;Dienstsitz Bremen
+DE001504;Dienstsitz Bremerhaven
+DE001505;Essen
+DE001508;Frankfurt am Main
+DE001509;Dienstsitz Kassel
+DE001510;Dienstsitz Freiburg i. Br.
+DE001512;Dienstsitz Radolfzell
+DE001513;Hamburg
+DE001514;Hannover
+DE001516;Dienstsitz Karlsruhe
+DE001518;Dienstsitz Kiel
+DE001522;Dienstsitz Kaiserslautern
+DE001524;Dienstsitz Köln
+DE001525;Dienstsitz Aachen
+DE001526;München
+DE001527;Dienstsitz Lindau
+DE001528;Dienstsitz Münster
+DE001529;Dienstsitz Bielefeld
+DE001531;Dienstsitz Nürnberg
+DE001534;Stuttgart
+DE001535;Dienstort Flughafen Düsseldorf
+DE001536;Dienstort Flughafengebäude
+DE001537;Dienstsitz Saarbrücken
+DE001541;Dienstsitz Nordhorn
+DE001542;Dienstsitz Kleve
+DE001546;Dienstort Flughafen Köln
+DE001549;Dienstort München-Flughafen
+DE001555;Dresden
+DE001556;Dienstsitz Leipzig
+DE001558;Dienstsitz Magdeburg
+DE001560;Dienstsitz Teltow
+DE001561;Dienstsitz Frankfurt (Oder)
+DE001562;Dienstsitz Rostock
+DE001565;Dienstsitz Görlitz
+DE001566;Dienstsitz Cottbus
+DE001570;Dienstsitz Weiden
+DE001578;Dienstsitz Pomellen
+DE001710;Generalzolldirektion
+DE001800;Bonn
+DE002101;Berlin-Marzahn
+DE002150;Berlin
+DE002151;Schöneberg
+DE002152;Berlin-Dreilinden
+DE002170;Dienstort Kufsteiner Straße
+DE002181;Berlin-Messe
+DE002300;Bremen
+DE002301;Flughafen Bremen
+DE002307;Kontrolleinheit Flughafen Bremen
+DE002312;Dienstort Südweststraße
+DE002325;Bremen
+DE002326;Dienstort Senator-Harmssen-Straße
+DE002452;Bremerhaven
+DE002457;Senator-Borttscheller-Straße 15/15a
+DE002458;DO Senator-Borttscheller-Straße 8
+DE002600;Düsseldorf
+DE002601;Flughafen Düsseldorf
+DE002604;Düsseldorf Nord
+DE002605;KE Flughafen Düsseldorf
+DE002607;Düsseldorf Reisholz
+DE002631;Düsseldorf Messe
+DE002650;Duisburg
+DE002651;Essen
+DE002656;Duisburg-Ruhrort
+DE002700;DO Emmerich am Rhein Parkring
+DE002701;Emmerich
+DE002702;Straelen-Autobahn
+DE002704;Kontrolleinheit Flughafen Weeze
+DE002705;Abfertigungsstelle Flughafen Weeze
+DE002900;Krefeld
+DE002901;Schwanenhaus
+DE002903;Uerdingen
+DE002904;Mönchengladbach
+DE002906;Neuss
+DE002921;FKS Krefeld
+DE002925;Dienstort Ruhrorter Straße
+DE002956;Wuppertal
+DE003000;Erfurt
+DE003002;Eisenach
+DE003003;Am Flughafen Erfurt
+DE003004;Jena
+DE003009;Kontrolleinheit Flughafen Erfurt
+DE003012;Zollservicepunkt Suhl
+DE003013;Zollservicepunkt Nordhausen
+DE003030;Abfertigungsstelle Luftverkehr
+DE003031;Dienstort Annaberg-Buchholz
+DE003073;Dienstort Plauen Europaratstraße 14
+DE003074;Dienstort Chemnitz
+DE003075;Dienstort Gera
+DE003076;Finanzkontrolle Schwarzarbeit Suhl
+DE003200;Darmstadt
+DE003201;Bensheim
+DE003202;Wiesbaden
+DE003206;FKS Darmstadt (Ahndung)
+DE003208;FKS Wiesbaden
+DE003209;Dienstort Frankfurt am Main
+DE003230;Darmstadt
+DE003300;Frankfurt am Main
+DE003302;Frankfurt am Main-Flughafen
+DE003305;Abfertigungsstelle IPZ
+DE003306;KEFR Frankfurt am Main
+DE003307;KEF/Ü Frankfurt am Main
+DE003310;Dienstort Flughafen
+DE003311;Abfertigungsstelle Messe
+DE003352;Hanau
+DE003354;Höchst
+DE003356;Oberursel
+DE003358;Frankfurt am Main-Osthafen
+DE003400;Dienstort Fulda
+DE003401;Bad Hersfeld
+DE003402;IPZ Niederaula
+DE003430;Fulda
+DE003450;Gießen
+DE003452;Marburg
+DE003453;Wetzlar
+DE003454;Kassel
+DE003456;Dienstort An der Kaserne
+DE003460;Dienstort Kassel Hasselweg
+DE003463;Dienstort Erdkauter Weg
+DE003473;Dienstort Kassel Lilienthalstraße
+DE003601;Finsterwalde
+DE003603;Forst
+DE003650;Frankfurt (Oder)
+DE003652;Frankfurt (Oder)-Autobahn
+DE003656;Fürstenwalde
+DE003669;DO Schwedt/Oder Karthausstraße
+DE003670;DO Cottbus Karl-Liebknecht-Straße
+DE003688;Zollservicepunkt Schwedt/Oder
+DE003700;Potsdam
+DE003701;Ludwigsfelde
+DE003702;Velten
+DE003703;Flughafen Berlin Brandenburg
+DE003704;KE Flughafen Berlin Brandenburg
+DE003730;Neuruppin
+DE003731;Perleberg
+DE003732;Brandenburg
+DE003752;Eberswalde
+DE003952;DO Freiburg Tennenbacher Straße
+DE003954;Freiburg
+DE003956;Appenweier
+DE003960;DO Freiburg i. Br. Sautierstraße 32
+DE004002;Konstanz-Industriegebiet
+DE004005;Konstanz-Autobahn (schweiz. Gebiet)
+DE004020;Dienstort Konstanz Kreuzlinger Tor
+DE004045;Waldshut-Tiengen Alfred-Nobel-Str.
+DE004050;Lörrach
+DE004051;Grenzacherhorn
+DE004053;Lörrach-Stetten
+DE004055;Weil am Rhein-Autobahn
+DE004058;Deutsches Zollamt Basel
+DE004062;Rheinfelden-Autobahn
+DE004073;Dienstort Wiesentalstraße
+DE004081;Weil am Rhein - Umschlagbahnhof
+DE004083;Weil am Rhein
+DE004085;Basler Häfen
+DE004086;Weil Rheinfelden/Rheinhafen
+DE004087;Rheinhafen
+DE004100;Singen
+DE004101;Bietingen
+DE004102;Neuhaus
+DE004103;Rielasingen
+DE004105;Singen-Bahnhof
+DE004106;Deißlingen
+DE004132;Dienstort Lottstetten
+DE004193;Gottmadingen Erwin-Dietrich-Straße
+DE004201;Erzingen
+DE004203;Jestetten (schweiz. Gebiet)
+DE004204;Laufenburg
+DE004205;Lottstetten
+DE004206;Stühlingen
+DE004208;Waldshut
+DE004209;Bad Säckingen
+DE004501;Cuxhaven
+DE004506;Helgoland
+DE004600;Hamburg
+DE004603;Dienstort Koreastraße
+DE004605;Dienstort Pinkertweg
+DE004701;Hamburg-Flughafen
+DE004851;Hamburg
+DE004863;Dienstort Indiastraße
+DE004900;Braunschweig
+DE004906;Wolfsburg
+DE004909;FKS Braunschweig
+DE004920;DO Helmstedt Schöninger Straße
+DE004930;Braunschweig- Broitzem
+DE004961;Helmstedt-Autobahn
+DE005004;Emden
+DE005008;Papenburg
+DE005050;Dienstort Göttingen
+DE005052;Goslar
+DE005053;Hameln
+DE005055;Hildesheim
+DE005056;Holzminden
+DE005071;FKS Hildesheim
+DE005080;Göttingen
+DE005100;Hannover
+DE005102;Hannover-Nord
+DE005103;Flughafen Hannover
+DE005104;KE Flughafen Hannover Langenhagen
+DE005110;Hannover Messe
+DE005111;Celle
+DE005202;Soltau
+DE005203;Stade
+DE005204;Verden
+DE005207;Zolltarif- und Ursprungsauskünfte
+DE005230;Lüneburg
+DE005300;Oldenburg
+DE005301;Brake
+DE005310;Wilhelmshaven
+DE005311;Dienstort Ozean-Pier
+DE005325;Dienstort Papenburg
+DE005327;Wilhelmshaven Dodoweg
+DE005330;Oldenburg-Kreyenbrück
+DE005350;Osnabrück
+DE005351;Schüttorf
+DE005355;Lohne
+DE005356;Lingen
+DE005371;Dienstort Nordhorn Stadtring
+DE005380;Fledder
+DE005502;Nossen
+DE005530;Chemnitz
+DE005550;Dresden
+DE005552;Flughafen Dresden
+DE005555;Kontrolleinheit Flughafen Dresden
+DE005557;Kontrolleinheit Flughafen Leipzig
+DE005560;Dienstort Görlitz Schützenstraße
+DE005565;Dienstort Hartmut-Dost-Straße
+DE005572;Dienstort Leipzig
+DE005574;Dienstort Pirna
+DE005580;Dresden
+DE005603;Taucha
+DE005604;Flughafen Leipzig
+DE005633;IFS Radefeld
+DE005687;Löbau
+DE005756;Reichenbach
+DE005850;Karlsruhe
+DE005852;Bruchsal
+DE005853;Baden-Baden
+DE005855;Kontrolleinheit Flughafen Karlsruhe
+DE005857;Nagold
+DE005858;Pforzheim
+DE005880;Karlsruhe
+DE005881;AbfSt Flugh. Karlsruhe/Baden-Baden
+DE005900;Dienstort Mannheim
+DE005901;Heidelberg
+DE005904;Mannheim
+DE005914;Zollservicepunkt Ludwigshafen a Rh.
+DE006133;Flensburg
+DE006150;Itzehoe
+DE006151;Brunsbüttel
+DE006155;Husum
+DE006156;Pinneberg
+DE006179;Dienstort Hamburg
+DE006183;Abfertigungsstelle Itzehoe
+DE006200;Kiel
+DE006206;Rendsburg
+DE006207;Kiel
+DE006231;Abfertigungsstelle Norwegenkai
+DE006302;Heiligenhafen
+DE006310;Mölln
+DE006332;Zollamt Lübeck
+DE006333;Lübeck
+DE006501;Kaiserslautern
+DE006502;Pirmasens
+DE006504;Mainz
+DE006550;Koblenz
+DE006551;Koblenz-Rheinhafen
+DE006554;Kontrolleinheiten Flughafen Hahn
+DE006560;Zollservicepunkt Hachenburg
+DE006653;Germersheim
+DE006681;AbfSt IFS Speyer
+DE006752;Idar-Oberstein
+DE006753;Ehrang
+DE006756;Hahn-Flughafen
+DE006757;Abfertigungsstelle Wittlich
+DE006758;Abfertigungsstelle Bingen
+DE007050;Aachen
+DE007053;Heinsberg
+DE007054;Charlottenburger Allee
+DE007064;Düren
+DE007150;Köln
+DE007152;Bonn
+DE007153;Gummersbach
+DE007154;Flughafen Köln/Bonn
+DE007157;Wahn
+DE007159;KE Flughafen Köln/Bonn
+DE007181;Köln-Messe
+DE007200;Dienstort Grüner Weg
+DE007202;Köln-West
+DE007350;Magdeburg
+DE007352;Aschersleben
+DE007359;Stendal
+DE007361;Dessau-Ost
+DE007362;Halle (Saale)
+DE007370;Dienstort Halle
+DE007380;Magdeburg-Rothensee
+DE007400;Augsburg
+DE007401;Göggingen
+DE007402;Donauwörth
+DE007403;Ingolstadt
+DE007423;Kontrolleinheit Flughafen Augsburg
+DE007424;KE Flughafen Memmingerberg
+DE007430;Abfertigungsstelle Flughafen
+DE007455;Altötting (Autobahn)
+DE007458;Bad Reichenhall-Autobahn
+DE007477;Dienstort Traunstein
+DE007478;Dienstort Altdorf
+DE007500;Landshut
+DE007501;Hallbergmoos
+DE007504;Plattling
+DE007522;Dienstort Passau Spitalhofstraße
+DE007525;Dienstort Plattling
+DE007533;Dienstort Siemensstraße
+DE007551;Hörbranz-Autobahn
+DE007553;Kempten
+DE007554;AbfSt Flughafen Memmingerberg
+DE007561;Memmingen
+DE007600;München
+DE007602;Garching-Hochbrück
+DE007611;Kontrolleinheiten Flughafen München
+DE007650;Flughafen München
+DE007679;Dienstort München-Flughafen
+DE007701;Suben-Autobahn (österr. Gebiet)
+DE007703;Passau
+DE007744;Dienstort Zwiesel
+DE007750;Rosenheim
+DE007751;Weilheim
+DE007755;Reischenhart
+DE007756;Dienstort München
+DE008000;Bielefeld
+DE008001;Bielefeld-Eckendorfer Straße
+DE008002;KE Flughafen Paderborn/Lippstadt
+DE008004;Lemgo
+DE008008;Lübbecke
+DE008027;Dienstort Anröchte
+DE008051;Bochum
+DE008052;Gelsenkirchen
+DE008100;Dortmund
+DE008101;Hagen
+DE008103;Dortmund-Ost
+DE008104;Lüdenscheid
+DE008106;Siegen
+DE008107;KE Flughafen Dortmund
+DE008131;Flughafen Dortmund
+DE008300;Münster
+DE008301;Kontrolleinheit Flughafen Münster
+DE008302;Bocholt
+DE008303;Coesfeld
+DE008304;Münster-Loddenheide
+DE008305;Rheine
+DE008306;Flughafen Münster-Osnabrück
+DE008322;Dienstort Coesfeld
+DE008350;Dienstort Paderborn Am Hoppenhof
+DE008351;Anröchte
+DE008352;Arnsberg
+DE008355;Paderborn
+DE008356;Beckum
+DE008380;Flughafen Paderborn
+DE008601;Bamberg
+DE008602;Bayreuth
+DE008605;Coburg
+DE008711;Dienstsitz Marktredwitz
+DE008715;Hof-Marktredwitz
+DE008750;Nürnberg
+DE008751;Ansbach-Weißenburg
+DE008752;Erlangen-Tennenlohe
+DE008755;Flughafen Nürnberg
+DE008756;Hafen
+DE008757;KE Flughafen Nürnberg
+DE008761;Dienstsitz Weißenburg
+DE008784;Nürnberg (Kontaktstelle AEO)
+DE008800;Regensburg
+DE008801;Oberpfalz
+DE008804;Regensburg-Furth im Wald
+DE008816;Dienstort Weiden
+DE008822;Dienstort Hof Köditzer Straße
+DE008833;Dienstort Furth im Wald Böhmerstr.
+DE008835;Dienstort Selb
+DE008840;Dienstort Wernberg-Köblitz
+DE008850;Schweinfurt
+DE008851;Aschaffenburg
+DE008853;Schweinfurt-Londonstraße
+DE008857;Dettelbach-Mainfrankenpark
+DE008864;Dienstort Londonstraße
+DE008894;Dienstort Bamberg Kirschäckerstraße
+DE008914;Dienstsitz Furth im Wald
+DE008942;Dienstort Waidhaus
+DE009004;Pomellen
+DE009030;Neubrandenburg
+DE009101;Ludwigslust
+DE009102;Laage
+DE009103;Wismar
+DE009104;Rostock
+DE009106;Kontrolleinheit Flughafen Rostock
+DE009150;Stralsund
+DE009152;Wolgast
+DE009154;Mukran
+DE009155;Dienstort Ramin
+DE009156;Dienstort Seebad Ahlbeck
+DE009172;Dienstort Rostock Pressentinstraße
+DE009180;Stralsund-Dänholm
+DE009300;Saarbrücken
+DE009303;Saarbrücken
+DE009304;Flughafen Saarbrücken
+DE009305;KE Flughafen Saarbrücken
+DE009344;Dienstort Kaiserslautern
+DE009404;Bodensee-Oberschwaben
+DE009420;Abfertigungsstelle Fähre
+DE009450;Heilbronn
+DE009452;Heilbronn
+DE009453;Ludwigsburg
+DE009456;Tauberbischofsheim
+DE009459;Untermünkheim
+DE009500;Dienstort Tübingen
+DE009501;Albstadt
+DE009550;Stuttgart
+DE009551;Böblingen
+DE009552;Stuttgart-Hafen
+DE009554;Stuttgart-Zuffenhausen
+DE009555;Flughafen Stuttgart
+DE009556;Winnenden
+DE009557;KE Flughafen Stuttgart
+DE009589;Abfertigungsstelle Landesmesse
+DE009650;Ulm
+DE009651;Aalen
+DE009652;Göppingen
+DE009653;KE Flughafen Friedrichshafen
+DE009656;Donautal
+DE009680;Metzingen
+DE012325;Bremen
+DE012452;Bremerhaven
+DE013302;Frankfurt am Main-Flughafen
+DE013703;Flughafen Berlin Brandenburg
+DE014002;Konstanz-Industriegebiet
+DE014105;Singen-Bahnhof
+DE014201;Erzingen
+DE014203;Jestetten (schweiz. Gebiet)
+DE014204;Laufenburg
+DE014205;Lottstetten
+DE014206;Stühlingen
+DE014208;Waldshut
+DE014209;Bad Säckingen
+DE014501;Cuxhaven
+DE014701;Hamburg-Flughafen
+DE014851;Hamburg
+DE015004;Emden
+DE015008;Papenburg
+DE015102;Hannover-Nord
+DE015203;Stade
+DE015301;Brake
+DE015310;Wilhelmshaven
+DE015633;IFS Radefeld
+DE016133;Flensburg
+DE016151;Brunsbüttel
+DE016155;Husum
+DE016206;Rendsburg
+DE016207;Kiel
+DE016302;Heiligenhafen
+DE016332;Zollamt Lübeck
+DE016756;Hahn-Flughafen
+DE017154;Flughafen Köln/Bonn
+DE017352;Aschersleben
+DE017650;Flughafen München
+DE019004;Pomellen
+DE019030;Neubrandenburg
+DE019101;Ludwigslust
+DE019102;Laage
+DE019103;Wismar
+DE019104;Rostock
+DE019152;Wolgast
+DE019154;Mukran
+DE019180;Stralsund-Dänholm
+DE019589;Abfertigungsstelle Landesmesse
+DK000010;Post
+DK000020;Bane
+DK000460;Toldstyrelsen (old)
+DK000461;Færgeterminalen ved DFDS (old)
+DK000462;Told Frihavnen (old)
+DK000463;Told Kystvejen (old)
+DK003100;Told Aalborg
+DK003101;Told Frederikshavn
+DK003102;Told Hirtshals
+DK003103;Hanstholm Toldekspedition
+DK003106;Post Danmark
+DK003761;Told Kvistgård (old)
+DK003762;Told Bornholm (old)
+DK003862;Told Billund Lufthavn (old)
+DK003863;Told Esbjerg (old)
+DK004700;Toldstyrelsen
+DK004701;Told Aarhus
+DK004702;Grenå Toldekspedition
+DK004706;Herning Toldekspedition
+DK005160;Told Køge (old)
+DK005162;Told Nørre Alslev (old)
+DK005600;Skattecenter Middelfart
+DK005601;Sydjyllands postcenter
+DK005602;Fredericia Toldekspedition
+DK005603;Kokholm Toldekspedition
+DK005604;Told Padborg
+DK005606;Told Billund Lufthavn
+DK005607;Told Esbjerg Havn
+DK005610;Odense Toldekspedition
+DK005612;Esbjerg Lufthavn
+DK006600;Told Køge
+DK006602;Told Nørre Alslev
+DK007900;Told Køge
+DK007901;Færgeterminalen ved DFDS
+DK007902;Told Frihavnen
+DK007903;Told Kystvejen
+DK007904;Told Københavns Lufthavn
+DK007906;København Internationalt Postcenter
+DK007908;Told Kvistgård
+DK007909;Told Bornholm
+DK008034;Skattestyrelsen Skive
+DK008040;Skattestyrelsen Grenaa
+DK008047;Skattestyrelsen Aarhus
+DK008056;Skattestyrelsen Middelfart
+DK008066;Skattecenter Køge (historisk)
+DK008079;Skattestyrelsen København
+DK008085;Skattestyrelsen Fredensborg
+DK009262;Centerhavn Toldekspedition
+DK009264;Told Padborg (old)
+DK009760;Told Aalborg
+DK009761;Told Frederikshavn (old)
+DK009762;Told Hirtshals (old)
+DK009860;Told Aarhus (old)
+EE0001EE;Maksu- ja Tolliamet
+EE1000EE;Tolliformaalsuste osakond
+EE1110EE;Kvaliteedi kontrolli üksus
+EE1111EE;Lennujaama kontroll
+EE1112EE;Uurimisosakond
+EE1113EE;Sadamate kontroll
+EE1114EE;Kaupade ja posti kontroll
+EE1115EE;Põhja II talitus
+EE1116EE;Kaupade kontroll
+EE1160EE;Paldiski piiripunkt
+EE1210EE;Muuga tollipunkt
+EE1241EE;Laevaliikluskeskus
+EE1310EE;Lennujaama tollipunkt
+EE3000EE;Klienditeeninduse osakond
+EE3300EE;Pärnu teenindusbüroo
+EE3310EE;Kuressaare teenindusbüroo
+EE3700EE;Lääne talitus
+EE4000EE;Aktsiiside osakond
+EE4100EE;Võru teenindusbüroo
+EE4110EE;Valga teenindusbüroo
+EE4120EE;Tartu teenindusbüroo
+EE4400EE;Lõuna talitus
+EE4600EE;Luhamaa tollipunkt
+EE4700EE;Luhamaa piiripunkt
+EE4800EE;Koidula maantee piiripunkt
+EE4810EE;Koidula raudtee piiripunkt
+EE5100EE;Narva teenindusbüroo
+EE5110EE;Rakvere teenindusbüroo
+EE5130EE;Sillamäe tollipunkt
+EE5131EE;Sillamäe vabatsoon
+EE5500EE;Narva raudtee piiripunkt
+EE5600EE;Narva tollipunkt
+EE5800EE;Ida talitus
+EE7000EE;Tollikorralduse osakond
+EE8888EE;Saadetiste tolliteenindus
+EE9000EE;Tollikontrolli osakond
+ES0000DA;SERVICIO CENTRAL OEA
+ES000101;ADUANA AEROPUERTO VITORIA-FORONDA
+ES000141;ADUANA DE VITORIA - CARRETERA
+ES000150;ADUANA DE VITORIA DOMICILIACIÓN
+ES000241;ADUANA DE ALBACETE DOMICILIACIÓN
+ES000301;ADUANA AEROPUERTO ALICANTE-ELCHE
+ES000311;ADUANA DE ALICANTE - MARÍTIMA
+ES000321;ADUANA DE TORREVIEJA
+ES000401;ADUANA AEROPUERTO DE ALMERÍA
+ES000411;ADUANA DE ALMERIA-MARÍTIMA
+ES000412;ADUANA DE PUERTO DE GARRUCHA
+ES000415;ALMERÍA-MARÍTIMA CARBONERAS
+ES000441;ADUANA DE ALMERIA-CARRETERA
+ES000641;ADUANA DE BADAJOZ-CARRETERA.
+ES000671;ADUANA DE BADAJOZ-FERROCARRIL
+ES000701;ADUANA AEROPUERTO PALMA MALLORCA
+ES000707;ADUANA AEROPUERTO DE IBIZA
+ES000708;ADUANA AEROPUERTO DE MAHÓN
+ES000711;ADUANA DE PALMA DE MALLORCA
+ES000717;ADUANA DE ALCUDIA
+ES000721;ADUANA DE IBIZA MARITIMA
+ES000725;ADUANA DE FORMENTERA-LA SAVINA
+ES000731;ADUANA DE MAHON - MARITIMA
+ES000801;ADUANA AEROPUERTO BARCELONA EL PRAT
+ES000811;ADUANA DE BARCELONA - MARÍTIMA
+ES000812;ADUANA DE BARCELONA-MARÍTIMA EXPORT
+ES000821;ADUANA DE BARCELONA-ZONA FRANCA
+ES000841;ADUANA DE BARCELONA - CARRETERA
+ES000851;ADUANA DE BARCELONA FERIA MUESTRAS
+ES000855;ADUANA DE BARCELONA CENTRALIZADORA
+ES000860;ADUANA DE BARCELONA-DOMICILIACIÓN
+ES000881;ADUANA DE BARCELONA-FFCC.- MORROT
+ES000941;ADUANA DE BURGOS CARRETERA
+ES001041;ADUANA DE CÁCERES-CARRETERA
+ES001101;ADUANA AEROPUERTO JEREZ DE LA FRONT
+ES001111;ADUANA DE CADIZ - PRINCIPAL
+ES001115;ADUANA DE CADIZ - ZONA FRANCA
+ES001130;ADUANA DE ALGECIRAS DOMICILIACIÓN
+ES001131;ADUANA DE ALGECIRAS MARÍTIMA
+ES001133;ADUANA DE ALGECIRAS- TARIFA
+ES001136;ADUANA DE ALGECIRAS HELIPUERTO
+ES001141;ADUANA DE CADIZ - CARRETERA
+ES001161;ADUANA DE LÍNEA DE CONCEPCIÓN-MAR
+ES001165;ADUANA DE LA LINEA DOMICILIACION
+ES001167;ADUANA DE LA LINEA DE LA CONCEPCIÓN
+ES001175;ADUANA DE ALGECIRAS CENTRALIZADORA
+ES001201;ADUANA DE CASTELLON AEROPUERTO
+ES001211;ADUANA DE CASTELLON DE LA PLANA
+ES001241;ADUANA DE CASTELLON - CARRETERA
+ES001301;ADUANA DE CIUDAD REAL AEROPUERTO
+ES001341;ADUANA DE CIUDAD REAL CARRETERA
+ES001441;ADUANA DE CORDOBA CARRETERA
+ES001501;ADUANA AEROPUERTO A CORUÑA-ALVEDRO
+ES001507;ADUANA AEROPUERTO SANTIAGO-LABACOLL
+ES001511;ADUANA DE A CORUÑA
+ES001517;ADUANA DE A CORUÑA-DEPOSITO FRANCO
+ES001521;ADUANA DE EL FERROL-MARITIMA
+ES001541;ADUANA DE A CORUÑA CARRETERA
+ES001551;ADUANA DE EL FERROL - CARRETERA
+ES001641;ADUANA DE CUENCA CARRETERA
+ES001701;ADUANA AEROPUERTO GIRONA-COSTA BRAV
+ES001711;ADUANA DE PALAMOS-MARITIMA
+ES001741;ADUANA DE LA JUNQUERA
+ES001755;ADUANA DE LA JUNQUERA-CENTRALIZADOR
+ES001761;ADUANA DE VILLAMALLA
+ES001771;ADUANA DE PORT BOU - FERROCARRIL
+ES001801;ADUANA DE GRANADA-AEROPUERTO
+ES001811;ADUANA DE MOTRIL
+ES001841;ADUANA DE MOTRIL-CARRETERA
+ES001941;ADUANA DE GUADALAJARA CARRETERA
+ES001950;ADUANA DE GUADALAJARA DOMICILIACIÓN
+ES002001;ADUANA AEROPUERTO IRÚN
+ES002011;ADUANA DE PASAJES - MARÍTIMA
+ES002045;ADUANA DE IRUN-ZAISA
+ES002051;ADUANA DE PASAJES CARRETERA
+ES002071;ADUANA DE IRÚN FERROCARRIL
+ES002111;ADUANA DE HUELVA - PRINCIPAL
+ES002141;ADUANA DE HUELVA - CARRETERA
+ES002341;ADUANA DE JAÉN DOMICILIACIÓN
+ES002441;ADUANA DE LEÓN CARRETERA
+ES002541;ADUANA DE LA FARGA DE MOLES
+ES002561;ADUANA DE LLEIDA CARRETERA
+ES002641;ADUANA DE LOGROÑO
+ES002642;ADUANA AEROPUERTO DE LA RIOJA
+ES002711;ADUANA DE RIBADEO
+ES002800;ADUANA DE MADRID-CENTRAL
+ES002801;ADUANA AEROPUERTO MADRID-BARAJAS
+ES002803;ADUANA POSTAL DE MADRID
+ES002861;ADUANA DE MADRID-DOMICILIACIÓN
+ES002901;ADUANA AEROPUERTO MÁLAGA
+ES002911;ADUANA DE MALAGA-PRINCIPAL
+ES002915;ADUANA DE MALAGA- DOMICILIACIÓN
+ES002941;ADUANA DE MALAGA-CARRETERA
+ES003001;ADUANA DE MURCIA AEROPUERTO INTERNA
+ES003011;ADUANA DE CARTAGENA - PRINCIPAL
+ES003051;ADUANA DE MURCIA - CARRETERA
+ES003161;ADUANA DE PAMPLONA - IMARCOAÍN
+ES003171;ADUANA DE PAMPLONA - NOAÍN FERROC.
+ES003241;ADUANA DE OURENSE CARRETERA
+ES003301;ADUANA AEROPUERTO DE ASTURIAS
+ES003311;ADUANA DE GIJON -MARITIMA
+ES003331;ADUANA DE AVILÉS MARÍTIMA
+ES003341;ADUANA DE GIJÓN CARRETERA
+ES003351;ADUANA DE AVILES CARRETERA
+ES003371;ADUANA DE GIJON - FERROCARRIL
+ES003441;ADUANA DE PALENCIA-CARRETERA
+ES003541;ADUANA DE FUERTEVENTURA-MAR. (T1)
+ES003551;ADUANA AEROPUERTO FUERTEVENTURA
+ES003561;ADUANA DE LANZAROTE-MARITIMA (T1)
+ES003571;ADUANA AEROPUERTO LANZAROTE
+ES003581;ADUANA AEROPUERTO GRAN CANARIA
+ES003591;ADUANA DE LAS PALMAS MARÍTIMA (T1)
+ES003593;ADUANA DE GRAN CANARIA POSTAL
+ES003601;ADUANA AEROPUERTO VIGO
+ES003611;ADUANA DE VIGO-PRINCIPAL
+ES003621;ADUANA DE MARIN
+ES003631;ADUANA DE VILAGARCIA DE AROUSA-MAR.
+ES003641;ADUANA DE VIGO CARRETERA
+ES003651;ADUANA DE VILAGARCIA DE AROUSA CAR.
+ES003681;ADUANA DE VIGO-ZONA FRANCA
+ES003691;ADUANA DE VIGO DOMICILIACIÓN
+ES003741;ADUANA DE SALAMANCA-CARRETERA
+ES003861;ADUANA DE STA CRUZ DE PALMA-MAR.T1
+ES003871;ADUANA AEROPUERTO LA PALMA
+ES003881;ADUANA AEROPUERTO TENERIFE SUR
+ES003883;ADUANA AEROPUERTO TENERIFE NORTE
+ES003891;ADUANA DE TENERIFE-MARÍTIMA
+ES003893;ADUANA DE TENERIFE POSTALES
+ES003901;ADUANA AEROPUERTO SANTANDER
+ES003911;ADUANA DE SANTANDER-MARITIMA
+ES003921;ADUANA DE SANTANDER ZONA FRANCA
+ES003941;ADUANA DE SANTANDER CARRETERA
+ES003955;ADUANA DE SANTANDER-CENTRALIZADORA
+ES004101;ADUANA AEROPUERTO SEVILLA
+ES004111;ADUANA DE SEVILLA-PRINCIPAL
+ES004115;SEVILLA-ZONA FRANCA
+ES004141;ADUANA DE SEVILLA CARRETERA
+ES004241;ADUANA DE SORIA-CARRETERA
+ES004301;ADUANA TARRAGONA AEROPUERTO (REUS)
+ES004311;ADUANA DE TARRAGONA-MARITIMA
+ES004321;ADUANA DE SAN CARLOS DE LA RÁPITA
+ES004341;ADUANA DE TARRAGONA-CARRETERA
+ES004350;ADUANA DE TARRAGONA-DOMICIL. Y DEP.
+ES004371;ADUANA DE TARRAGONA-FEROCARRIL
+ES004541;ADUANA DE TOLEDO DOMICILIACIÓN
+ES004601;ADUANA AEROPUERTO VALENCIA
+ES004611;ADUANA DE VALENCIA MARÍTIMA
+ES004621;ADUANA DE SAGUNTO-MARITIMA
+ES004631;ADUANA DE GANDIA-MARITIMA
+ES004641;ADUANA DE VALENCIA CARRETERA
+ES004647;ADUANA DE SILLA-CARRETERA
+ES004650;ADUANA DE VALENCIA-DOMICILIACIÓN
+ES004741;ADUANA DE VALLADOLID
+ES004801;ADUANA AEROPUERTO BILBAO
+ES004811;ADUANA DE BILBAO-MARITIMA
+ES004825;ADUANA DE BILBAO-ZAL
+ES004842;ADUANA DE BILBAO - CARRETERA
+ES004850;ADUANA DE BILBAO DOMICILIACIÓN
+ES005001;ADUANA AEROPUERTO ZARAGOZA
+ES005005;ADUANA DE ZARAGOZA - CENTRALIZADORA
+ES005041;ADUANA DE ZARAGOZA CARRETERA/TIR
+ES005060;ADUANA DE ZARAGOZA-DOMICILIACION
+ES006000;ADUANA DESPACHO PENÍNSULA-BALEARES
+ESC17200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESC53200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESD01200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESD01600;SEDE DESCONCENTRADA ÁLAVA
+ESD02200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESD02600;SEDE DESCONCENTRADA ALBACETE
+ESD03200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESD03600;SEDE DESCONCENTRADA ALICANTE
+ESD04200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESD04600;SEDE DESCONCENTRADA ALMERÍA
+ESD05200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESD05500;SEDE DESCONCENTRADA CEUTA
+ESD05600;SEDE DESCONCENTRADA ÁVILA
+ESD06200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESD06600;DEP.REG.EXTREMADURA
+ESD07200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESD07600;DEP.REG.ISLAS BALEARES
+ESD08200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESD08600;DEP.REG.CATALUÑA
+ESD09200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESD09600;SEDE DESCONCENTRADA BURGOS
+ESD10200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESD10600;SEDE DESCONCENTRADA CÁCERES
+ESD11200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESD11600;SEDE DESCONCENTRADA CÁDIZ
+ESD11601;SEDE DESCONCENTRADA ALGECIRAS
+ESD12200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESD12600;SEDE DESCONCENTRADA CASTELLÓN
+ESD13200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESD13600;SEDE DESCONCENTRADA CIUDAD REAL
+ESD14200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESD14600;SEDE DESCONCENTRADA CÓRDOBA
+ESD15200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESD15600;DEP.REG.GALICIA
+ESD16200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESD16600;SEDE DESCONCENTRADA CUENCA
+ESD17200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESD17600;SEDE DESCONCENTRADA GIRONA
+ESD18200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESD18600;SEDE DESCONCENTRADA GRANADA
+ESD19200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESD19600;SEDE DESCONCENTRADA GUADALAJARA
+ESD20200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESD20600;SEDE DESCONCENTRADA GIPUZCOA
+ESD21200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESD21600;SEDE DESCONCENTRADA HUELVA
+ESD22200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESD22600;SEDE DESCONCENTRADA HUESCA
+ESD23200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESD23600;SEDE DESCONCENTRADA JAÉN
+ESD24200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESD24600;SEDE DESCONCENTRADA LEÓN
+ESD25200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESD25600;SEDE DESCONCENTRADA LLEIDA
+ESD26200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESD26600;DEP.REG.LA RIOJA
+ESD27200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESD27600;SEDE DESCONCENTRADA LUGO
+ESD28200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESD28600;DEP.REG.MADRID
+ESD28920;S.G. II.EE. - DPTO. ADUANAS E IIEE
+ESD28976;ONGAIE
+ESD29200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESD29600;SEDE DESCONCENTRADA MÁLAGA
+ESD30200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESD30600;DEP.REG.MURCIA
+ESD31200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESD31600;DEP.REG.NAVARRA
+ESD32200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESD32600;SEDE DESCONCENTRADA OURENSE
+ESD33200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESD33600;DEP.REG.ASTURIAS
+ESD34200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESD34600;SEDE DESCONCENTRADA PALENCIA
+ESD35600;DEP.REG.ISLAS CANARIAS
+ESD36200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESD36600;SEDE DESCONCENTRADA PONTEVEDRA
+ESD37200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESD37600;SEDE DESCONCENTRADA SALAMANCA
+ESD38600;SEDE DESCONCENTRADA TENERIFE
+ESD39200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESD39600;DEP.REG.CANTABRIA
+ESD40200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESD40600;SEDE DESCONCENTRADA SEGOVIA
+ESD41200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESD41600;DEP.REG.ANDALUCÍA,CEUTA Y MELILLA
+ESD42200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESD42600;SEDE DESCONCENTRADA SORIA
+ESD43200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESD43600;SEDE DESCONCENTRADA TARRAGONA
+ESD44200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESD44600;SEDE DESCONCENTRADA TERUEL
+ESD45200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESD45600;DEP.REG.CASTILLA LA MANCHA
+ESD46200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESD46600;DEP.REG.VALENCIA
+ESD47200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESD47600;DEP.REG.CASTILLA LEÓN
+ESD48200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESD48600;DEP.REG.PAIS VASCO
+ESD49200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESD49600;SEDE DESCONCENTRADA ZAMORA
+ESD50200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESD50600;DEP.REG.ARAGON
+ESD51200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESD51600;SEDE DESCONCENTRADA DE CARTAGENA
+ESD52200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESD52600;SEDE DESCONCENTRADA GIJÓN
+ESD53200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESD53600;SEDE DESCONCENTRADA JEREZ FRONTERA
+ESD54200;OF. GESTORA DE IMPUESTOS ESPECIALES
+ESD54600;SEDE DESCONCENTRADA VIGO
+ESD56600;SEDE DESCONCENTRADA MELILLA
+ESD57960;DEPARTAMENTO DE ADUANAS E II.EE.
+FI001000;Tulli, Valvontaosasto Rajoitukset
+FI001200;Tulli Hallinto
+FI001210;Ulkomaankauppa- ja verotus Tulli
+FI001400;Meritulli Olympiaterminaali
+FI001602;HELSINKI Katajanokka K7 Tulli
+FI001604;Helsinki Tulli KatajanokkaK9
+FI001802;Helsinki Tulli Länsisatama L5
+FI002000;Tulliselvityskeskus
+FI002001;Tulliselvityskeskus, TRA
+FI002003;Johtokeskus
+FI002006;Tulliselvityskeskus, TRA
+FI005000;Helsinki Tulli
+FI009801;Meritulli Vuosaari satama V6
+FI009802;Meritulli Vuosaari Hansaterminaali
+FI015300;Lentotulli Helsinki-Vantaa Rahti
+FI015302;Lentotulli Hki-Vantaa Matkustaja
+FI077099;Verohallinto
+FI079000;Loviisa Satama Tulli
+FI109000;Hanko Tulli
+FI201000;Turku Tulli
+FI201003;Turku Tulli
+FI203600;Turku Lentotulli
+FI211000;Naantalin satama Tulli
+FI221001;Mariehamn Tull Hamnterminal
+FI222700;Eckerö Tulli
+FI226300;Långnäs Tulli
+FI235000;Uusikaupunki satama Tulli
+FI261000;Rauma Tulli
+FI288800;PoriTulli
+FI339000;Tampere Tulli
+FI403200;Jyväskylä Tulli
+FI482000;Kotka Hietasen satama Tulli
+FI483100;Kotka Tulli
+FI494600;Hamina Tulli
+FI499300;Vaalimaa Tulli
+FI542300;Nuijamaa Tulli
+FI542700;Vainikkala Tulli
+FI556100;Imatra Tulli
+FI642600;Kaskisen satama Tulli
+FI651700;Vaasa Tulli
+FI651704;Vaasa Lupakeskus
+FI671000;Kokkola Tulli
+FI686000;Pietarsaaren satama Tulli
+FI826750;Niirala Tulli
+FI889300;Vartius Tulli
+FI904000;Oulu Tulli
+FI904001;OULU LENTOTULLI
+FI904006;Oulu, Lupakeskus
+FI939990;Kuusamo Tulli
+FI941000;Kemin Satama Tulli
+FI954000;Tornio Hallinto Tulli
+FI954001;Tornio Tulli
+FI989200;Salla Tulli
+FI994400;Kivilompolo Tulli
+FI994900;Kilpisjärvi Tulli
+FI998001;Raja-Jooseppi Tulli
+FI998002;Näätämö tulli
+FI999500;Karigasniemi Tulli
+FI999800;Utsjoki Tulli
+FI999801;Polmak Tulli
+FR000040;Ajaccio port
+FR000100;Amiens bureau
+FR000120;Angers bureau
+FR000130;Angouleme bureau
+FR000140;Annecy bureau
+FR000170;Dunkerque energies bureau
+FR000270;Avignon bureau
+FR000340;Bale mulhouse aero bureau
+FR000380;Bastia port
+FR000390;Bayonne bureau
+FR000460;Besancon bureau
+FR000600;Bordeaux merignac bureau
+FR000610;Bordeaux bassens pt bureau
+FR000630;Boulogne bureau
+FR000690;Brest bureau
+FR000720;Caen bureau
+FR000740;Calais bureau
+FR000800;Cannes bureau
+FR000870;Chambery bureau
+FR000910;Chateauroux bureau
+FR000950;Cherbourg bureau
+FR000980;Clermont bureau
+FR001010;Colmar viti - CI
+FR001140;Delle bureau
+FR001170;Dijon bureau
+FR001200;Donges raffinerie
+FR001260;Dunkerque port bureau
+FR001280;Ennery bureau
+FR001290;Epinal bureau
+FR001400;Ferney voltaire bureau
+FR001560;Gonfreville raffinerie
+FR001610;Grenoble bureau
+FR00201S;Ferriere sous jougne
+FR002030;L'isle d'abeau bureau
+FR002090;La rochelle pallice bureau
+FR002270;Le Havre Produits Pétroliers
+FR002300;Le Havre Port bureau
+FR002340;Le mans bureau
+FR002430;Les sables d'olonne bureau
+FR002510;Porta bureau
+FR002540;Limoges bureau
+FR002600;Lorient bureau
+FR002630;Lyon ville bureau
+FR002650;Lyon St Exupery bureau
+FR002710;Marignane aero bureau
+FR002730;Marseille port bureau
+FR002860;Monaco bureau
+FR002970;Morteau bureau
+FR00297S;COL FRANCE BC
+FR002990;Mulhouse bureau
+FR003000;Nancy bureau
+FR003030;Nantes atlant. bureau
+FR003040;Nantes viti ci
+FR003080;Nice aero bureau
+FR003100;Nice port bureau
+FR003120;Nimes bureau
+FR003160;Orleans bureau
+FR003230;Paris C.I.
+FR003260;Paris principal bureau
+FR003370;Orly aero bureau
+FR003410;Gennevilliers bureau
+FR003420;Dnred recette
+FR003440;Pau bureau
+FR003480;Perpignan bureau
+FR003540;Poitiers bureau
+FR003550;Pontarlier bureau
+FR003620;Port de Bouc Energies
+FR003630;Port jerome raffinerie
+FR003680;Fos port st louis pt bureau
+FR003690;Port Vendres port bureau
+FR003790;Reims bureau
+FR003800;Rennes bureau
+FR003920;Rouen port bureau
+FR003930;Rouen fiscalités - CI
+FR003940;Saint Avold bureau
+FR003970;St Etienne bureau
+FR004020;St julien bardon. bureau
+FR004050;St louis autoroute
+FR004060;St malo bureau
+FR004080;St nazaire montoir bureau
+FR004250;Sete bureau
+FR004310;STRASBOURG-ENTZHEIM BUREAU
+FR004320;Strasbourg energies grand est
+FR00439A;SAINT-GINGOLPH BC
+FR004430;Toulon la seyne bureau
+FR004440;Toulouse blagnac aero bureau
+FR004450;Toulouse Portet viti - CI
+FR004490;Tours bureau
+FR004520;Troyes bureau
+FR004550;Valence bureau
+FR004560;Valenciennes bureau
+FR004850;Lyon energies inter
+FR004870;Lille fiscalités - CI
+FR004960;Brive bureau
+FR004990;Compiegne bureau
+FR005000;Laval bureau
+FR005040;St quentin bureau
+FR005061;Vatry bureau
+FR005070;Niort bureau
+FR005130;Agen bureau
+FR005190;Grandpuits raffinerie
+FR005260;Lons le saunier bureau
+FR005340;Aulnay-sous-Bois bureau
+FR005350;Lesquin bureau
+FR005400;CSMR - Pôle RTC
+FR005440;Corbeil evry bureau
+FR005470;Cahors bureau
+FR005480;Rodez bureau
+FR005580;Haguenau bureau
+FR005590;Trappes bureau
+FR005600;Propriete intellectuelle, contrefac
+FR005620;Arras bureau
+FR005680;Montauban viti - CI
+FR005800;Albi bureau
+FR005810;Auch viti - CI
+FR005830;Gap bureau
+FR005850;Mont de marsan bureau
+FR006130;Rungis bureau
+FR00617C;Roissy France handling bureau
+FR00619C;Roissy Fedex bureau
+FR006240;La roche sur yon bureau
+FR006270;Marne la vallee bureau
+FR006320;Pointe a pitre port
+FR006330;Le raizet bureau
+FR006340;Fort de france port bureau
+FR006370;Degrad d cannes port bureau
+FR006380;Cayenne aero bureau
+FR006390;St laurent maroni bureau
+FR006420;Le port bureau
+FR006430;Saint Pierre bureau
+FR006440;Le lamentin aero bureau
+FR006460;St denis aero
+FR006500;Fort de france mess. bureau
+FR006530;Cayenne CDP
+FR006610;La pointe-jarry port
+FR006660;Foix bureau
+FR006670;Vallard thonex bureau
+FR006710;Montpellier Mediterranee aero bur
+FR006750;St georges de l'oyapok bureau
+FR00677A;Roissy prise en charge
+FR006790;Wissous BDP
+FR006800;Longoni port bureau
+FR006810;Pamandzi bureau
+FR007730;Paris recette interregionale
+FR007740;Tresorerie generale douane (TGD)
+FR007830;Roissy recette interregionale
+FR008010;Dunkerque recette interregionale
+FR008380;Metz recette interregionale
+FR008620;Dijon recette interregionale
+FR008650;Lyon recette interregionale
+FR008980;Marseille recette interregionale
+FR009030;Montpellier recette interregionale
+FR009270;Bordeaux recette interregionale
+FR009410;Nantes recette interregionale
+FR009620;Le havre recette interregionale
+FR009710;Guadeloupe recette regionale
+FR009720;Martinique recette regionale
+FR009730;Guyane recette regionale
+FR009740;Reunion recette regionale
+FR009760;Mayotte recette regionale
+FR009990;Cid Bureau fictif
+FR038201;Bastia viti
+FR060001;Nice PAE
+FR130002;Marseille PAE
+FR130003;Provence PAE
+FR140001;Caen PAE
+FR200001;Corse PAE
+FR210002;Dijon PAE
+FR250001;Besancon PAE
+FR310001;Toulouse PAE
+FR330002;Bordeaux PAE
+FR340002;Montpellier mediterranee bur dedoua
+FR340003;Montpellier PAE
+FR350001;Bretagne PAE
+FR440002;Nantes PAE
+FR450001;Centre PAE
+FR510001;Reims PAE
+FR540001;Lorraine PAE
+FR590001;DI Hauts -de-France
+FR590002;Dunkerque ferry bureau
+FR590003;Dunkerque PAE
+FR590004;Lille PAE
+FR620001;Calais port tunnel bureau
+FR630001;Auvergne PAE
+FR640001;Bayonne PAE
+FR660001;Perpignan PAE
+FR670001;Strasbourg PAE
+FR680001;Mulhouse PAE
+FR690002;Lyon PAE
+FR730001;Chambery PAE
+FR740001;Leman PAE
+FR750001;Service grands comptes (SGC)
+FR750004;Paris PAE
+FR750681;DG-COMINT1-STATUT DES OPERATEURS
+FR750771;Fiscalite des carburants
+FR760001;DI Normandie
+FR760002;Le havre.port logist
+FR760003;Rouen PAE
+FR770001;Paris Est PAE
+FR772001;DR Paris
+FR776001;DR Orly
+FR777001;DR Paris Est
+FR780001;Paris Ouest PAE
+FR782001;DR Roissy Fret
+FR787001;DR Paris Ouest
+FR792001;DR Centre - Val de Loire
+FR792201;Tours viti
+FR792211;Blois viti - CI
+FR792221;Bourges viti - CI
+FR800001;DR Dunkerque
+FR800002;Picardie PAE
+FR817001;DR Amiens
+FR823001;DR Champagne Ardenne
+FR823201;Epernay viti
+FR823221;Bar sur Seine viti
+FR830001;DR Nancy
+FR843001;DR Strasbourg
+FR848001;DR Mulhouse
+FR853001;DR Besancon
+FR859001;DR Dijon
+FR859201;Macon viti - CI
+FR859211;Chalon s-saone viti - CI
+FR859221;Dijon viti - CI
+FR859231;Auxerre viti - CI
+FR859241;Beaune viti
+FR860001;Poitiers PAE
+FR864001;DR Lyon
+FR864201;Villefranche viti ci
+FR864221;Privas viti ci
+FR864241;Tain l'hermitage viti ci
+FR864251;Valence viti ci
+FR869001;DR Clermont-Ferrand
+FR869211;Clermont viti
+FR873001;DR Leman
+FR873201;Bourg Bresse viti - CI
+FR874001;DR Chambery
+FR874201;Chambery viti
+FR874211;Grenoble viti
+FR880001;DR Nice
+FR885001;DR Corse
+FR885201;Ajaccio viti
+FR889001;DR Aix-en-Provence
+FR889201;Avignon viti
+FR889211;Draguignan viti
+FR889251;Aix en provence viti CI
+FR897001;DR Marseille
+FR902001;DR Montpellier
+FR902211;Beziers viti ci
+FR902261;Bagnols s/ceze viti ci
+FR907001;DR Perpignan
+FR907201;Perpignan viti ci
+FR907211;Narbonne viti ci
+FR907221;Carcassonne viti ci
+FR912001;DR Toulouse
+FR912261;Gaillac viti
+FR912701;Eauze c.v.a
+FR919001;DR Bayonne
+FR920001;Service du Reseau des oleoducs
+FR926001;DR Bordeaux
+FR926211;Langon viti
+FR926221;Libourne - St Emilion viti
+FR926241;Bergerac viti
+FR926251;Blaye viti
+FR926261;Pauillac viti
+FR930004;Entrepots douaniers
+FR930005;Dest. part. - dedoua. vehic. - SIV
+FR930007;Valeur
+FR930009;DG-COMINT1-TRANSIT
+FR930010;Plan ctrl expost, FEAGA, POSEI, suc
+FR930011;Proc. simpl.
+FR930012;Garantie et contributions indirecte
+FR930013;DG-COMINT1-AVANT DEDOUANEMENT
+FR930014;DG-COMINT1-E-COMMERCE
+FR930015;DG-COMINT1-PROCESSUS EXPORT
+FR930016;DG-COMINT1-PROCESSUS IMPORT
+FR930018;DG-COMINT1-REGIMES PARTICULIERS
+FR932001;DR Poitiers
+FR932221;Jonzac viti
+FR932231;Saintes viti
+FR936701;Cognac viti
+FR940001;DR Pays de la Loire
+FR940002;BCRE
+FR940003;DNRED
+FR940004;Orly PAE
+FR940211;La roche s-yon centre viti
+FR940221;Angers centre viti
+FR940321;Saumur centre viti
+FR945001;DR Bretagne
+FR950001;DR Basse Normandie
+FR950003;Roissy PAE
+FR950161;Caen CI et fiscalites
+FR956001;DR Rouen
+FR960001;Le Havre PAE
+FR961001;DR Le Havre
+FR970001;Guadeloupe PAE
+FR970002;Guyane PAE
+FR970003;Martinique PAE
+FR970004;Mayotte PAE
+FR970005;Reunion PAE
+FR971011;DR Guadeloupe
+FR972021;DR Martinique
+FR973011;DR Guyane
+FR974011;DR Reunion
+FR985001;DR Mayotte
+FR986001;DR Lille
+FRA02300;Le Havre Port - Visite Ocean
+FRA0617B;Roissy Sogaris bureau
+FRA0617D;Roissy CDP bureau
+FRA0619A;Roissy Air France bureau
+FRA0619B;Roissy Cargo centre bureau
+FRB02300;Le Havre Port Visite Europe Atlan.
+FRB0617A;Roissy Sodexi bureau
+FRB0617D;Roissy Chronopost bureau
+FRB0617E;Roissy Cargo 7 bureau
+FRB0619A;Roissy Banale bureau
+FRB0677B;Roissy avitaillement
+FRC02300;Le Havre Port Magasins Entrepots
+FRC0619A;Roissy Nord Gestion des procedures
+FRD02300;Le Havre Port - CREPS
+FRD0619A;Roissy OPCO Aerogares
+GB000001;Central Community Transit Office
+GB000003;HMRC
+GB000004;National Transit Movements
+GB000011;Birmingham Airport
+GB000029;UKBF, Bristol International Airport
+GB000047;Ramsgate
+GB000051;Felixstowe
+GB000052;Harwich
+GB000053;Cairnryan
+GB000054;Glasgow Airport
+GB000055;Aberdeen + Highlands & Island Ports
+GB000058;Edinburgh Airport
+GB000059;Grangemouth
+GB000060;Dover/Folkestone Eurotunnel Freight
+GB000072;Hull
+GB000074;Immingham
+GB000080;Liverpool
+GB000081;UK North Auth Consignor/nees
+GB000084;London Heathrow Cargo
+GB000085;London Gatwick Airport Cargo Dist.
+GB000087;Leeds Bradford
+GB000093;Tilbury
+GB000102;Luton Airport FCT
+GB000120;London Heathrow Airport (Baggage)
+GB000121;Stansted Airport FCT
+GB000122;Cardiff Airport (including Barry)
+GB000124;HOLYHEAD
+GB000126;PEMBROKE DOCK
+GB000149;Purfleet Thames Terminal
+GB000150;Thamesport
+GB000170;London Gateway Port
+GB000191;Manchester
+GB000218;Border Force, Port of Tyne
+GB000219;Teesport
+GB000245;UKBA East Midlands Airport
+GB000246;UK South Auth Consignor/nees
+GB000290;Southampton
+GB000291;Poole Ferry Terminal
+GB000292;Portsmouth
+GB000328;Cardiff
+GB000450;Isle of Man Customs & Excise
+GB000461;Guernsey Customs & Excise
+GB000465;Jersey Customs & Immigration
+GB003050;Plymouth Docks
+GB003250;Newhaven
+GB004098;GLASGOW
+GB005170;Killingholme - Appointment only
+GB005200;Fishguard
+GB005210;Heysham
+GEBCP001;BCP "Tbilisi Airport"
+GEBCP002;სგპ „წითელი ხიდი“
+GEBCP003;სგპ „სადახლო-საავტომობილო“
+GEBCP004;BCP “Sadakhlo – Railway”
+GEBCP005;BCP “Guguti”
+GEBCP009;სგპ „გარდაბანი“
+GEBCP010;BCP “Lagodekhi”
+GEBCP101;BCP “Kazbegi”
+GEBCP301;BCP “Vale”
+GEBCP302;BCP “Ninotsminda”
+GEBCP309;სგპ „კარწახი-ახალქალაქი სარკინიგზო
+GEBCP320;BCP “Kartsakhi”
+GEBCP401;სგპ "ქუთაისის აეროპორტი"
+GEBCP501;სგპ „ფოთის პორტი"
+GEBCP502;BCP “Kulevi Sea Port"
+GEBCP504;BCP new sea port of Poti
+GEBCP601;BCP “Sarpi”
+GEBCP603;სგპ „ბათუმის აეროპორტი“
+GEBCP604;სგპ „ბათუმის პორტი“
+GECCD014;რუსთავის გაფორმების განყოფილება
+GECCD017;თელავის გაფორმების განყოფილება
+GECCD300;ახალციხის გაფორმების განყოფილება
+GECCD400;CCD Kutaisi
+GECCZ111;CCZ Tbilisi
+GECCZ112;გეზი ბათუმი
+GECCZ113;გეზი ფოთი
+GECCZ114;CCZ Airport
+GECCZ115;CCZ Tbilisi 2
+GECCZ116;გეზი თბილისი 2
+GECCZ117;CCZ E-GEZ
+GEDEP001;Customs Department
+GEFIZ110;FIZ "Tbilisi Technology Park "
+GEFIZ403;FIZ KUTAISI
+GEFIZ404;FIZ hualing Kutaisi
+GEFIZ503;თიზ ფოთი
+GR000102;ΑΘΗΝΩΝ
+GR000232;ΑΣΤΑΚΟΥ
+GR000234;ΜΕΣΟΛΟΓΓΙΟΥ
+GR000303;ΛΑΥΡΙΟΥ
+GR000304;ΤΕΛΩΝΕΊΟ ΑΝΑΤΟΛΙΚΗΣ ΑΤΤΙΚΗΣ
+GR000331;ΡΑΦΗΝΑΣ
+GR000402;ΝΑΥΠΛΙΟΥ
+GR000631;ΑΡΤΑΣ
+GR000700;ΤΕΛΩΝΕΙΑΚΗ ΠΕΡΙΦΕΡΕΙΑ ΑΧΑΪΑΣ
+GR000701;ΠΑΤΡΩΝ
+GR000731;ΑΙΓΙΟΥ
+GR000831;ΑΝΤΙΚΥΡΑΣ
+GR000832;ΟΙΝΟΗΣ
+GR001002;ΔΡΑΜΑΣ
+GR001102;ΔΥΤΙΚΗΣ ΑΤΤΙΚΗΣ
+GR001202;ΡΟΔΟΥ
+GR001232;ΚΑΛΥΜΝΟΥ
+GR001233;ΚΑΡΠΑΘΟΥ
+GR001234;ΛΕΡΟΥ
+GR001235;ΚΩ
+GR001236;ΠΑΤΜΟΥ
+GR001237;ΣΥΜΗΣ
+GR001272;ΜΕΓΙΣΤΗΣ
+GR001302;ΑΛΕΞΑΝΔΡΟΥΠΟΛΗΣ
+GR001331;ΝΕΑΣ ΟΡΕΣΤΙΑΔΑΣ
+GR001332;ΚΗΠΩΝ
+GR001336;ΚΑΣΤΑΝΕΩΝ
+GR001402;ΧΑΛΚΙΔΑΣ
+GR001431;ΩΡΕΩΝ
+GR001631;ΖΑΚΥΝΘΟΥ
+GR001732;ΚΥΛΛΗΝΗΣ
+GR001802;ΒΕΡΟΙΑΣ
+GR001902;ΗΡΑΚΛΕΙΟΥ
+GR002001;1ο ΘΕΣΣΑΛΟΝΙΚΗΣ
+GR002005;2ο ΘΕΣΣΑΛΟΝΙΚΗΣ
+GR002006;3o ΘΕΣΣΑΛΟΝΙΚΗΣ
+GR002015;ΤΕΛΩΝΕΙΑΚΗ ΠΕΡΙΦΕΡΕΙΑ ΘΕΣΣΑΛΟΝΙΚΗΣ
+GR002051;ΣΤΑΥΡΟΥ
+GR002102;ΗΓΟΥΜΕΝΙΤΣΑΣ
+GR002132;ΜΑΥΡΟΜΑΤΙΟΥ
+GR002202;ΙΩΑΝΝΙΝΩΝ
+GR002203;ΚΑΚΑΒΙΑΣ
+GR002233;ΜΕΡΤΖΑΝΗΣ
+GR002302;ΚΑΒΑΛΑΣ
+GR002501;ΚΑΣΤΟΡΙΑΣ
+GR002602;ΚΕΡΚΥΡΑΣ
+GR002731;ΑΡΓΟΣΤΟΛΙΟΥ
+GR002802;ΕΥΖΩΝΩΝ
+GR002803;ΔΟΙΡΑΝΗΣ
+GR002805;ΚΙΛΚΙΣ
+GR002931;ΠΤΟΛΕΜΑΪΔΑΣ
+GR003002;ΚΟΡΙΝΘΟΥ
+GR003102;ΣΥΡΟΥ
+GR003131;ΜΗΛΟΥ
+GR003132;ΠΑΡΟΥ
+GR003133;ΜΥΚΟΝΟΥ
+GR003134;ΝΑΞΟΥ
+GR003135;ΘΗΡΑΣ
+GR003201;ΓΥΘΕΙΟΥ
+GR003232;ΝΕΑΠΟΛΗΣ ΒΟΙΩΝ
+GR003302;ΛΑΡΙΣΑΣ
+GR003431;ΑΓΙΟΥ ΝΙΚΟΛΑΟΥ
+GR003433;ΣΗΤΕΙΑΣ
+GR003502;ΜΥΤΙΛΗΝΗΣ
+GR003532;ΜΥΡΙΝΑΣ
+GR003575;ΠΛΩΜΑΡΙΟΥ
+GR003631;ΛΕΥΚΑΔΑΣ
+GR003702;ΒΟΛΟΥ
+GR003751;ΣΚΙΑΘΟΥ
+GR003802;ΚΑΛΑΜΑΤΑΣ
+GR003931;ΞΑΝΘΗΣ
+GR004001;1ο ΠΕΙΡΑΙΑ
+GR004005;3ο ΠΕΙΡΑΙΑ
+GR004006;2ο ΠΕΙΡΑΙΑ
+GR004007;4ο ΠΕΙΡΑΙΑ
+GR004019;ΤΕΛΩΝΕΙΑΚΗ ΠΕΡΙΦΕΡΕΙΑ ΑΤΤΙΚΗΣ
+GR004076;ΚΥΘΗΡΩΝ
+GR004101;ΣΚΥΔΡΑΣ
+GR004201;ΚΑΤΕΡΙΝΗΣ
+GR004302;ΠΡΕΒΕΖΑΣ
+GR004431;ΡΕΘΥΜΝΟΥ
+GR004531;ΚΟΜΟΤΗΝΗΣ
+GR004631;ΣΑΜΟΥ
+GR004671;ΑΓΙΟΥ ΚΗΡΥΚΟΥ
+GR004701;ΣΕΡΡΩΝ
+GR004831;ΤΡΙΚΑΛΩΝ
+GR004902;ΣΤΥΛΙΔΑΣ
+GR005001;ΚΡΥΣΤΑΛΛΟΠΗΓΗΣ
+GR005031;ΦΛΩΡΙΝΑΣ
+GR005032;ΝΙΚΗΣ
+GR005131;ΙΤΕΑΣ
+GR005201;ΔΑΦΝΗΣ
+GR005233;ΙΕΡΙΣΣΟΥ
+GR005234;ΝΕΩΝ ΜΟΥΔΑΝΙΩΝ
+GR005302;ΧΑΝΙΩΝ
+GR005401;ΧΙΟΥ
+GR009101;Τ.Ε.Κ. ΑΤΤΙΚΗΣ
+GR009901;ΓΔΤΕΦΚ-ΔΤΔ
+GR009917;ΔΙΕΥΘΥΝΣΗ ΔΑΣΜΟΛΟΓΙΚΩΝ ΘΕΜΑΤΩΝ
+GR009919;ΔΙΕΥΘΥΝΣΗ ΤΕΛΩΝΕΙΑΚΩΝ ΔΙΑΔΙΚΑΣΙΩΝ
+GR009925;ΔΙΕΠΙΔΙ/Β’
+GR009930;ΔΑΤΕ
+GR009934;ΔΙΕΥΘΥΝΣΗ ΕΙΔΙΚΩΝ ΦΟΡΩΝ ΚΑΤΑΝΑΛΩΣΗΣ
+GR009991;ΕΛ.Υ.Τ. Αττικής
+GR009992;ΕΛ.Υ.Τ. Θεσσαλονίκης
+GR009999;ΛΟΙΠΕΣ ΥΠΗΡΕΣΙΕΣ
+HR011002;CARINSKA UPRAVA RH SREDIŠNJI URED
+HR012351;ODJEL ZA POTRAGE I ZAKLJ. POSTUPAKA
+HR017701;SLUŽBA - TROŠARINSKI URED ZA VEZU
+HR030007;PODRUČNI CARINSKI URED ZAGREB
+HR030147;CARINSKI URED ZAGREB
+HR030171;SLUŽBA ZA RGP JANKOMIR I SL.ZONA
+HR030228;SLUŽBA ZA RGP ŽITNJAK
+HR030236;RGP ZRAČNA LUKA ZAGREB
+HR030244;RGP POŠTA
+HR030252;CARINSKI URED KRAPINA
+HR030287;SLUŽBA ZA RGP KRAPINA I SL.ZONA
+HR030295;CARINSKI URED VARAŽDIN
+HR030325;SLUŽBA ZA RGP VARAŽDIN I SL.ZONA
+HR030333;SLUŽBA ZA RGP ČAKOVEC
+HR030341;CARINSKI URED KOPRIVNICA
+HR030376;SLUŽBA ZA RGP KOPRIVNICA
+HR030384;SLUŽBA ZA RGP BJELOVAR
+HR030392;CARINSKI URED SISAK
+HR030422;SLUŽBA ZA RGP SISAK
+HR030430;KONTROLNO MJESTO KUTINA
+HR030449;KONTROLNO MJESTO CRNAC
+HR030457;CARINSKI URED KARLOVAC
+HR030481;SLUŽBA ZA RGP KARLOVAC
+HR030503;RGP JASENOVAC
+HR030511;KONTRLNO MJESTO HRVATSKA DUBICA
+HR030538;KONTROLNO MJESTO VOLINJA
+HR030546;KONTROLNO MJESTO HRV. KOSTAJNICA
+HR030562;SLUŽBA ZA RGP ZAPADNI KOLODVOR
+HR030597;GCU JASENOVAC
+HR030600;RGP DVOR
+HR030660;KONTROLNO MJESTO MACELJ
+HR030686;GCU ZRAČNA LUKA I POŠTA
+HR030724;KM I (RHEA-UPS)
+HR030732;KM II (IN TIME-FEDEX I TNT)
+HR030740;KM III (DHL)
+HR030759;KM IV (LAGERMAX - DPD)
+HR030767;KONTROLNO MJESTO KOTORIBA
+HR060003;PODRUČNI CARINSKI URED RIJEKA
+HR060143;CARINSKI URED RIJEKA
+HR060178;SLUŽBA ZA RGP LUKA RIJEKA
+HR060186;KONTROLNO MJESTO ZRAČNA LUKA RIJEKA
+HR060208;KONTROLNO MJESTO OMIŠALJ
+HR060216;KONTROLNO MJESTO MALI LOŠINJ
+HR060224;SLUŽBA ZA RGP ŠKRLJEVO
+HR060232;CARINSKI URED PULA - POLA
+HR060267;SLUŽBA ZA RGP LUKA PULA - POLA
+HR060275;KONTROLNO MJESTO LABIN
+HR060283;KONTOLNO MJESTO ZRAČNA LUKA PULA
+HR060291;KONTROLNO MJESTO BUJE
+HR060305;KONTROLNO MJESTO BRŠICA
+HR060313;KONTROLNO MJESTO UMAG
+HR060356;SLUŽBA ZA RGP PAZIN
+HR060364;CARINSKI URED GOSPIĆ
+HR060399;SLUŽBA ZA RGP GOSPIĆ
+HR060402;GCU LIČKO PETROVO SELO
+HR060410;RGP LIČKO PETROVO SELO
+HR060461;RGP MALJEVAC
+HR070009;PODRUČNI CARINSKI URED OSIJEK
+HR070149;CARINSKI URED OSIJEK
+HR070173;SLUŽBA ZA RGP OSIJEK I SL. ZONA
+HR070181;KONTROLNO MJESTO ZRAČNA LUKA OSIJEK
+HR070203;SLUŽBA ZA RGP VINKOVCI
+HR070211;CARINSKI URED SLAVONSKI BROD
+HR070246;SLUŽBA ZA RGP SL. BROD I SL. ZONA
+HR070254;SLUŽBA ZA RGP POŽEGA
+HR070262;CARINSKI URED VIROVITICA
+HR070297;SLUŽBA ZA RGP VIROVITICA
+HR070300;GCU BAJAKOVO
+HR070319;RGP BAJAKOVO
+HR070327;RGP TOVARNIK
+HR070343;SLUŽBA ZA RGP VUKOVAR I SL ZONA
+HR070378;RGP BATINA
+HR070386;RGP ILOK
+HR070394;KONTROLNO MJESTO PRINCIPOVAC I
+HR070408;KONTROLNO MJESTO PRINCIPOVAC II
+HR070416;KONTROLNO MJESTO ILOK I
+HR070432;GCU ŽUPANJA
+HR070440;RGP ŽUPANJA MOST
+HR070467;RGP GUNJA
+HR070483;KONTROLNO MJESTO Ž. KOL. DRENOVCI
+HR070491;RGP SL. ŠAMAC I ŽELJ.KOL. SL. ŠAMAC
+HR070513;GCU STARA GRADIŠKA
+HR070521;RGP STARA GRADIŠKA
+HR070530;CARINSKI URED VUKOVAR
+HR070548;RGP SLAVONSKI BROD I LUKA SL.BROD
+HR070556;RGP SVILAJ
+HR070572;KONTROLNO MJESTO LUKA DRAVA
+HR070599;RGP ERDUT I Ž.KOLODVOR
+HR070637;RGP GORNJI VAROŠ
+HR070661;SLUŽBA ZA RGP ŽUPANJA
+HR070688;GCU ERDUT
+HR070696;GCU ILOK
+HR070700;GCU SLAVONSKI BROD
+HR070726;KM TOVARNIK ŽELJEZNIČKI KOLODVOR
+HR080004;PODRUČNI CARINSKI URED SPLIT
+HR080144;CARINSKI URED SPLIT
+HR080179;SLUŽBA ZA RGP SPLIT
+HR080209;SLUŽBA ZA RGP ZRAČNA LUKA SPLIT
+HR080225;CARINSKI URED ŠIBENIK
+HR080284;CARINSKI URED ZADAR
+HR080314;SLUŽBA ZA RGP ZADAR
+HR080322;KONTROLNO MJESTO ZRAČNA LUKA ZADAR
+HR080357;CARINSKI URED PLOČE
+HR080381;SLUŽBA ZA RGP LUKA PLOČE
+HR080438;KONTROLNO MJESTO LUKA DUBROVNIK
+HR080446;SLUŽBA ZA RGP KORČULA
+HR080454;KONTROLNO MJESTO VELA LUKA
+HR080470;KONT. MJESTO ZRAČNA LUKA DUBROVNIK
+HR080497;GCU KAMENSKO
+HR080500;RGP KAMENSKO
+HR080551;RGP STRMICA
+HR080586;GCU VINJANI DONJI
+HR080594;RGP VINJANI DONJI
+HR080632;RGP VINJANI GORNJI
+HR080640;GCU METKOVIĆ
+HR080659;RGP METKOVIĆ - NOVA SELA
+HR080683;RGP Ž. KOLODVOR I LUKA METKOVIĆ
+HR080756;RGP KLEK
+HR080772;GCU KARASOVIĆI
+HR080780;RGP KARASOVIĆI
+HR080802;KM GORNJI BRGAT
+HR080810;RGP ZATON DOLI
+HR080853;KONTROLNO MJESTO STARI GRAD
+HR080896;SLUŽBA ZA RGP ŠIBENIK
+HR080918;SLUŽBA ZA RGP DUBROVNIK
+HR080950;CARINSKI URED DUBROVNIK
+HU001100;NAV Központi Irányítás Vám Főo
+HU002900;NAV Közp.Irányítás Ellenőrzési Főo.
+HU003900;NAV KI Közp.Jöv.Kapcs.Hiv-CELO HU
+HU013000;NAV KI Kock.elem. és Adattud. Főo.
+HU015000;NAV Informatikai Intézet
+HU050000;NAV Fellebbviteli Igazgatósága
+HU101000;NAV Dél-Budapesti AVI
+HU101150;NAV Dél-budapesti AVI Metrans Sz.h.
+HU101220;NAV Dél-budapesti AVI Bilk Log. SZH
+HU101280;NAV Dél-budapesti AVI BSZL Zrt. SZH
+HU102000;NAV KAVIG
+HU106200;NAV PM AVI Masped Rt. SzH
+HU121000;NAV Repülőtéri Igazgatósága
+HU160000;NAV Kelet-Budapesti AVI
+HU170000;NAV Észak-Budapesti AVI
+HU190000;NAV Szakértői Intézete
+HU211000;NAV Baranya Megyei AVI
+HU213000;NAV BAVM AVI Mohácsi Hk.
+HU221000;NAV Somogy Megyei AVI
+HU231000;NAV Tolna Megyei AVI
+HU311040;NAV BKKM AVI Royal Sped Zrt. SzH
+HU311500;NAV Bács-Kiskun Vármegyei AVI
+HU315000;NAV BKKM AVI Hercegszántói Hk.
+HU316000;NAV BKKM AVI Kelebia SzH
+HU317000;NAV BKKM AVI Tompai Hk.
+HU321000;NAV JászNagykunSzolnok Megyei AVI
+HU321010;NAV JNSZM AVI MB2001 Kft. SzH
+HU331000;NAV BKKM AVI Bajai SzH. I.
+HU331010;NAV BKKM AVI ÁTI DEPO Zrt. SzH.
+HU332000;NAV BKKM AVI Kiskőrösi SzH.
+HU411000;NAV BorsodAbaújZemplénMegyei AVI
+HU411020;NAV BAZVM AVI ÁTI Depó SzH.
+HU421000;NAV Heves Megyei AVI
+HU422000;NAV HEM AVI Gyöngyös SzH
+HU511000;NAV Csongrád-Csanád Megyei AVI
+HU511010;NAV CSCSVM AVI Zoll-Platz Kft. SzH
+HU515000;NAV CSCSM AVI Röszke Hk
+HU515030;NAV CSCSM AVI Röszke Hk Vasúti SzH
+HU517000;NAV CSCSM AVI Tiszaszigeti SzH
+HU521000;NAV Békés Megyei AVI
+HU521050;NAV BÉM AVI Pintér Vám SzH
+HU611000;NAV Győr-Moson-Sopron Megyei AVI
+HU611040;NAVGYMSAVI QuehenbergerLogisticsKft
+HU618000;NAV GYMSM AVI Soproni SzH
+HU618010;NAV GYMSM AVI Gysev Cargo SzH
+HU621000;NAV Komárom-Esztergom Megyei AVI
+HU621030;NAV KEM AVI ZEBRA NEO2014 SzH
+HU624000;NAV KEM AVI Esztergomi SzH
+HU624100;NAV KEM AVI Weskamp Bt. SzH
+HU631000;NAV Veszprém Megyei AVI
+HU634000;NAV VEM AVI Pápai SzH
+HU634100;NAV VEM AVI Pápa Repülőtér
+HU711000;NAV Hajdú-Bihar Megyei AVI
+HU711030;NAV Hajdú-Bihar Megyei AVI e-Ker
+HU711070;NAV Hajdú-Bihar M-i AVI Repülőtér
+HU721000;NAV Szabolcs-Szatmár-Bereg M AVI
+HU721070;NAV SzabolcsSzatmárBereg MAVI-EWG
+HU724000;NAV SZSZBM AVI Záhonyi Hk.
+HU724010;NAV SZSZBM AVI Eperjeskei SzH
+HU726020;NAV SZSZBM AVI Barabás SzH
+HU726030;NAV SZSZBM AVI Lónyai SzH
+HU726040;NAV SZSZBM AVI Beregsurányi Hk.
+HU727000;NAV SZSZBM AVI Tiszabecsi SzH
+HU727010;NAV SZSZBM AVI Nagyhódosi SzH.
+HU811000;NAV Pest Megyei AVI
+HU811010;NAV PM AVI Depo-Zoll Kft. SzH
+HU811020;NAV PM AVI Schenker Kft.SzH
+HU811030;NAV PM AVI CECZ Kft. Szh.
+HU811190;NAV DBP AVI Trimex Kft. Sz. Hely
+HU811500;NAV Pest Megyei AVI e-Ker
+HU821000;NAV Fejér Megyei AVI
+HU821060;NAV FEM AVI LOGALBA Kft. SzH
+HU831000;NAV Nógrád Megyei AVI
+HU911000;NAV Vas Megyei AVI
+HU911010;NAV VAM AVI VÁMCO SzH
+HU921000;NAV Zala Megyei AVI
+HU921060;NAV ZAM AVI Sármelléki Repülőtér
+HU922000;NAV ZAM AVI Nagykanizsai SzH
+HU922050;NAV ZAM AVI Nagykanizsa VSZ Zrt.Sz
+IE003151;Central Transit Office,
+IEARK100;ARKLOW
+IEASH900;Customs Drug Enforcement & IBD
+IEATH200;ACE/ACR ATHLONE
+IEATH800;Athlone
+IEATH900;Athlone Mail Centre
+IEATY200;ACE/ACR Athy
+IEATY604;Aldi Stores Ltd
+IEATY800;Athy
+IEAUU000;NAVAN
+IEBLM401;Masterlink Solutions Ltd
+IEBTP100;Burtonport
+IEBYT100;BANTRY, CORK
+IECAV100;lMD CUSTOMS HUB
+IECAV800;Cavan
+IECAW800;Carlow
+IECBP100;Castletownbere Port
+IECKC900;Cork Cast
+IECKM900;CORK MARITIME UNIT
+IECKR900;CORK RAET
+IECLB800;Castlebar
+IECLL800;Clonmel
+IEDDK100;DUNDALK
+IEDDK800;Dundalk Excise
+IEDDK899;CLO (EXCISE)
+IEDLG100;DUN LAOGHAIRE QUAYSIDE(CO DUBLIN)
+IEDON100;LETTERKENNY
+IEDON800;Donegal
+IEDPE900;NEW CUSTOMS HOUSE ENFORCEMENT
+IEDPL900;NEW CUSTOM HSE LANDING STATION
+IEDRO100;DROGHEDA PORT
+IEDRO800;Drogheda Excise
+IEDUB100;DUBLIN PORT
+IEDUB200;ACE/ACR DUBLIN
+IEDUB400;DUBLIN AIRPORT
+IEDUB413;RYANAIR DAC
+IEDUB416;Gilmac Ltd
+IEDUB500;DUBLIN MAIL CENTRE
+IEDUB600;Dublin Mail Centre 2
+IEDUB700;LCD
+IEDUB800;Oil Wharf Dublin
+IEDUB801;Dublin South County
+IEDUB802;Fingal
+IEDUB803;Dublin South City
+IEDUB804;Dun Laoghaire-Rathdown
+IEDUB805;Dublin City Centre
+IEDUB806;LCD (DTM) TALLAGHT
+IEDUB807;LCD (DTM) SETANTA CENTRE
+IEDUB808;LCD (HIM) SETANTA CENTRE,
+IEDUB809;DUBLIN NORTH CITY DISTRICT
+IEDUB900;Dublin Mail Centre
+IEENI800;Clare
+IEFEN100;FENIT CUSTOMS AND EXCISE
+IEFOV100;FOYNES
+IEFOV200;ACE/ACR FOYNES
+IEGCP100;Greencastle Port
+IEGRN100;GREENORE PORT, GOVT BLDGS,
+IEGRN800;Greenore Excise
+IEGWY100;GALWAY
+IEGWY200;ACE/ACR GALWAY
+IEGWY800;Galway County
+IEGWY801;Galway Roscommon
+IEHWP100;HOWTH PORT
+IEKBS100;KILLYBEGS
+IEKIL800;KILDARE DISTRICT-MOUNT ST
+IEKIL801;KILDARE DISTRICT - NAAS
+IEKLK100;KILKENNY
+IEKLK800;LCD (DTM) Kilkenny
+IEKMW900;KMW ENFORCEMENT
+IEKRY400;KERRY AIRPORT
+IELIF300;Lifford C & E & VRO,
+IELMK100;Limerick Docks,
+IELMK200;ACE/ACR LIMERICK
+IELMK800;LCD (FOOD INDUSTRY) LIMERICK
+IELMK801;LIMERICK EXCISE
+IELTR300;LETTERKENNY
+IEMON300;Monaghan Station
+IENEN001;AEO
+IENEN002;Origin Unit
+IENEN003;Customs Decisions
+IENEN004;Classification Unit (BTI)
+IENEN101;ECS/NCTS/ICS Project Team
+IENRS100;New Ross
+IEORK400;CORK AIRPORT
+IEORK800;CORK NORTH WEST DISTRICT
+IEORK801;LCD (DTMM) CORK
+IEORK802;CORK SOUTH WEST DISTRICT
+IEORK803;TRADE FACILITATION & CASH OFFICE
+IEORK804;CORK EAST DISTRICT
+IEPOR200;ACE/ACR PORTARLINGTON
+IEPTL500;PORTLAOISE MAIL CENTRE
+IERIN100;RINGASKIDDY
+IERMP100;Rathmullen Port
+IERON800;ROSCOMMON
+IEROS100;Rosslare Harbour
+IEROS200;ACE/ACR Rosslare
+IERSP100;Rosamhil Port
+IESCI100;Supervising Customs Office Import
+IESCO100;Supervising Customs Office Export
+IESLI100;Sligo
+IESNN400;Shannon Airport
+IETHR800;THURLES
+IETIV100;TIVOLI
+IETIV200;ACE/ACR Tvoli Cork
+IETLR301;Comlucht Iascaireactha Fanad Teo
+IETRA100;Tralee Government Buildings
+IEWAT100;Waterford Government Buildings
+IEWAT101;Belview, Waterford
+IEWAT200;ACE/ACR Waterford
+IEWEX800;WEXFORD
+IEWEX900;Wexford
+IEWHI100;Whitegate
+IEWIC100;Wicklow
+IEWSE100;Ireland West East
+IEWSE200;ACE/ACR Ireland West East
+IS000100;Reykjavik toll
+IT014000;PUGLIA 2 FOGGIA
+IT014100;PUGLIA 2 FOGGIA
+IT014101;MANFREDONIA
+IT014199;PUGLIA 2 FOGGIA
+IT015000;PUGLIA 3 BRINDISI
+IT015100;PUGLIA 3 BRINDISI
+IT015101;AEREOPORTO BRINDISI
+IT015102;COSTA MORENA
+IT015199;PUGLIA 3 BRINDISI
+IT016000;PUGLIA 4 LECCE
+IT016100;PUGLIA 4 LECCE
+IT016101;GALLIPOLI
+IT016102;OTRANTO
+IT016199;PUGLIA 4 LECCE
+IT017000;PUGLIA 5 TARANTO
+IT017100;PUGLIA 5 TARANTO
+IT017199;PUGLIA 5 TARANTO
+IT018000;PUGLIA 1 BARI
+IT018100;PUGLIA 1 BARI
+IT018101;AEROPORTO BARI
+IT018102;BARLETTA
+IT018105;MONOPOLI
+IT018199;PUGLIA 1 BARI
+IT019000;BASILICATA - POTENZA
+IT019100;BASILICATA - POTENZA
+IT019102;MATERA
+IT019199;BASILICATA - POTENZA
+IT022999;REGGIO EMILIA
+IT024000;FORLI'-CESENA
+IT025000;MODENA
+IT026000;RIMINI
+IT027000;FERRARA
+IT028000;EMILIA 3 PARMA
+IT028100;EMILIA 3 PARMA
+IT028199;EMILIA 3 PARMA
+IT029000;EMILIA 2 PIACENZA
+IT029100;EMILIA 2 PIACENZA
+IT029199;EMILIA 2 PIACENZA
+IT034000;BOLZANO
+IT034100;BOLZANO
+IT034101;RESIA
+IT034102;AEROPORTO BOLZANO
+IT034103;MAGAZZINI GENERALI BOLZANO
+IT034104;BRESSANONE
+IT034105;BRUNICO
+IT034106;CAMPO DI TRENS
+IT034107;MERANO
+IT034108;TUBRE
+IT034199;BOLZANO
+IT035000;TRENTO
+IT035100;TRENTO
+IT035101;INTERPORTO
+IT035199;TRENTO
+IT043000;SARDEGNA 2 SASSARI
+IT043100;SARDEGNA 2 SASSARI
+IT043101;PORTO TORRES
+IT043102;PORTO ALGHERO
+IT043103;LA MADDALENA
+IT043104;PORTO OLBIA
+IT043199;SARDEGNA 2 SASSARI
+IT044000;SARDEGNA 1 CAGLIARI
+IT044100;SARDEGNA 1 CAGLIARI
+IT044101;AEROPORTO DI CAGLIARI
+IT044103;ORISTANO
+IT044106;PORTO CANALE
+IT044107;NUORO
+IT044199;SARDEGNA 1 CAGLIARI
+IT051999;AREZZO
+IT054000;TOSCANA 3 PISA
+IT054100;TOSCANA 3 PISA
+IT054101;AEROPORTO PISA
+IT054104;MASSA CARRARA
+IT054105;LUCCA - VIAREGGIO
+IT054199;TOSCANA 3 PISA
+IT055000;TOSCANA 2 LIVORNO
+IT055100;TOSCANA 2 LIVORNO
+IT055103;GROSSETO
+IT055104;PIOMBINO - PORTOFERRAIO
+IT055199;TOSCANA 2 LIVORNO
+IT056000;TOSCANA 4 PRATO
+IT056100;TOSCANA 4 PRATO
+IT056199;TOSCANA 4 PRATO
+IT057000;FIRENZE
+IT058000;TERNI
+IT066000;SAVONA
+IT067000;IMPERIA
+IT068000;LIGURIA 2 LA SPEZIA
+IT068100;LIGURIA 2 LA SPEZIA
+IT068199;LIGURIA 2 LA SPEZIA
+IT079000;MANTOVA
+IT084000;CAMPANIA 2 SALERNO
+IT084100;CAMPANIA 2 SALERNO
+IT084199;CAMPANIA 2 SALERNO
+IT085000;CALABRIA 2 CATANZARO
+IT085100;CALABRIA 2 CATANZARO
+IT085101;AEREOPORTO LAMEZIA TERME
+IT085102;COSENZA
+IT085103;CROTONE
+IT085104;PORTO CORIGLIANO
+IT085199;CALABRIA 2 CATANZARO
+IT086000;GIOIA TAURO
+IT087000;REGGIO CALABRIA
+IT088000;CAMPANIA 3 CASERTA
+IT088100;CAMPANIA 3 CASERTA
+IT088199;CAMPANIA 3 CASERTA
+IT089000;BENEVENTO
+IT096000;SICILIA 6 PORTO EMPEDOCLE
+IT096100;SICILIA 6 PORTO EMPEDOCLE
+IT096101;GELA
+IT096102;SCIACCA
+IT096103;LICATA
+IT096105;CALTANISSETTA
+IT096106;ENNA
+IT096199;SICILIA 6 PORTO EMPEDOCLE
+IT097000;TRAPANI
+IT098000;SICILIA 4 MESSINA
+IT098100;SICILIA 4 MESSINA
+IT098101;MILAZZO
+IT098103;LIPARI
+IT098104;S. AGATA DI MILITELLO
+IT098199;SICILIA 4 MESSINA
+IT099000;SICILIA 3 SIRACUSA
+IT099100;SICILIA 3 SIRACUSA
+IT099101;PORTO AUGUSTA
+IT099102;POZZALLO
+IT099103;RAGUSA
+IT099199;SICILIA 3 SIRACUSA
+IT105999;GAETA
+IT107000;PERUGIA
+IT116000;BIELLA
+IT117000;VERCELLI
+IT118000;VALLE D'AOSTA
+IT118100;VALLE D'AOSTA
+IT118101;TRAFORO GRAN S. BERNARDO
+IT118199;VALLE D'AOSTA
+IT119000;PIEMONTE 5 DOMODOSSOLA
+IT119100;PIEMONTE 5 DOMODOSSOLA
+IT119101;PIAGGIO VALMARA
+IT119102;ISELLE TRASQUERA
+IT119199;PIEMONTE 5 DOMODOSSOLA
+IT126000;PORDENONE
+IT127000;FRIULI-VENEZIA GIULIA 3 GORIZIA
+IT127100;FRIULI-VENEZIA GIULIA 3 GORIZIA
+IT127101;PORTO MONFALCONE
+IT127102;AER. GIULIANO RONCHI DEI LEGIONARI
+IT127199;FRIULI-VENEZIA GIULIA 3 GORIZIA
+IT128000;UDINE
+IT129000;TRIESTE
+IT134000;VENETO 4 TREVISO
+IT134100;VENETO 4 TREVISO
+IT134101;AEROPORTO DI TREVISO
+IT134102;SEDICO
+IT134199;VENETO 4 TREVISO
+IT135000;VENETO 3 VICENZA
+IT135100;VENETO 3 VICENZA
+IT135199;VENETO 3 VICENZA
+IT136000;VENETO 2 VERONA
+IT136100;VENETO 2 VERONA
+IT136101;AEROPORTO DI VERONA
+IT136102;MM. GG DI VERONA
+IT136199;VENETO 2 VERONA
+IT137000;VENETO 1 VENEZIA
+IT137100;VENETO 1 VENEZIA
+IT137101;AEROPORTO DI VENEZIA
+IT137102;CHIOGGIA
+IT137103;INTERPORTO DI MARGHERA
+IT137104;PORTOGRUARO
+IT137105;STAZIONE MARITTIMA DI VENEZIA
+IT137199;VENETO 1 VENEZIA
+IT138000;VENETO 5 PADOVA
+IT138100;VENETO 5 PADOVA
+IT138101;ROVIGO
+IT138102;ADRIA
+IT138199;VENETO 5 PADOVA
+IT171000;ROCCELLA JONICA
+IT172000;CALABRIA 1 GIOIA TAURO
+IT172100;CALABRIA 1 GIOIA TAURO
+IT172101;PORTO DI VIBO VALENTIA
+IT172199;CALABRIA 1 GIOIA TAURO
+IT173000;CALABRIA 3 REGGIO CALABRIA
+IT173100;CALABRIA 3 REGGIO CALABRIA
+IT173101;AEROPORTO REGGIO CALABRIA
+IT173102;ROCCELLA JONICA
+IT173199;CALABRIA 3 REGGIO CALABRIA
+IT181000;AVELLINO
+IT182000;NAPOLI
+IT182100;NAPOLI
+IT182101;AEROPORTO DI NAPOLI
+IT182102;INTERPORTO DI NOLA
+IT182199;NAPOLI
+IT183000;CAMPANIA 1 NAPOLI
+IT183100;CAMPANIA 1 NAPOLI
+IT183101;T. ANNUNZIATA - C.MARE DI STABIA
+IT183199;CAMPANIA 1 NAPOLI
+IT184000;CAMPANIA 4 BENEVENTO
+IT184100;CAMPANIA 4 BENEVENTO
+IT184101;AVELLINO
+IT184199;CAMPANIA 4 BENEVENTO
+IT201000;TOSCANA 1 FIRENZE
+IT201100;TOSCANA 1 FIRENZE
+IT201101;AEROPORTO FIRENZE
+IT201102;AREZZO
+IT201103;SIENA
+IT201199;TOSCANA 1 FIRENZE
+IT202000;UMBRIA - PERUGIA
+IT202100;UMBRIA - PERUGIA
+IT202101;AEROPORTO PERUGIA
+IT202102;TERNI
+IT202199;UMBRIA - PERUGIA
+IT211000;GENOVA
+IT211100;GENOVA
+IT211101;PORTO GENOVA PASSO NUOVO
+IT211102;PORTO GENOVA PRA
+IT211199;GENOVA
+IT212000;LIGURIA 1 GENOVA
+IT212100;LIGURIA 1 GENOVA
+IT212101;AEROPORTO GENOVA
+IT212199;LIGURIA 1 GENOVA
+IT213000;LIGURIA 3 SAVONA
+IT213100;LIGURIA 3 SAVONA
+IT213101;VADO LIGURE
+IT213102;IMPERIA
+IT213103;SANREMO
+IT213199;LIGURIA 3 SAVONA
+IT221000;ROMAGNA 1 RAVENNA
+IT221100;ROMAGNA 1 RAVENNA
+IT221199;ROMAGNA 1 RAVENNA
+IT222000;BOLOGNA
+IT223000;EMILIA 1 BOLOGNA
+IT223100;EMILIA 1 BOLOGNA
+IT223101;AEROPORTO DI BOLOGNA
+IT223102;INTERPORTO DI BOLOGNA
+IT223103;FERRARA
+IT223199;EMILIA 1 BOLOGNA
+IT224000;EMILIA 4 MODENA
+IT224100;EMILIA 4 MODENA
+IT224101;REGGIO EMILIA
+IT224199;EMILIA 4 MODENA
+IT225000;ROMAGNA 2 RIMINI
+IT225100;ROMAGNA 2 RIMINI
+IT225101;FORLI'-CESENA
+IT225199;ROMAGNA 2 RIMINI
+IT231000;PIEMONTE 2 ALESSANDRIA
+IT231100;PIEMONTE 2 ALESSANDRIA
+IT231101;ASTI
+IT231102;RIVALTA SCRIVIA
+IT231103;POZZOLO FORMIGARO
+IT231199;PIEMONTE 2 ALESSANDRIA
+IT232000;PIEMONTE 3 NOVARA
+IT232100;PIEMONTE 3 NOVARA
+IT232101;VERCELLI
+IT232102;MAGAZZINI GENERALI DEI TRAFORI
+IT232103;BIELLA
+IT232199;PIEMONTE 3 NOVARA
+IT261000;GENOVA 1
+IT262000;GENOVA 2
+IT263000;RIVALTA SCRIVIA - RETROPORTO GENOVA
+IT271000;PAVIA
+IT272000;LOMBARDIA 9 TIRANO
+IT272100;LOMBARDIA 9 TIRANO
+IT272101;PASSO DEL FOSCAGNO
+IT272102;SONDRIO
+IT272103;VILLA DI CHIAVENNA
+IT272199;LOMBARDIA 9 TIRANO
+IT273000;LOMBARDIA 4 VARESE
+IT273100;LOMBARDIA 4 VARESE
+IT273101;BUSTO ARSIZIO
+IT273102;GAGGIOLO
+IT273104;LUINO
+IT273105;PONTE TRESA
+IT273199;LOMBARDIA 4 VARESE
+IT274000;BRESCIA
+IT275000;LOMBARDIA 8 COMO
+IT275100;LOMBARDIA 8 COMO
+IT275102;LECCO
+IT275103;MONTANO LUCINO
+IT275104;ORIA VALSOLDA
+IT275105;PONTE CHIASSO
+IT275106;CAMPIONE D'ITALIA
+IT275199;LOMBARDIA 8 COMO
+IT276000;LOMBARDIA 6 BERGAMO
+IT276100;LOMBARDIA 6 BERGAMO
+IT276101;AEROPORTO BERGAMO
+IT276199;LOMBARDIA 6 BERGAMO
+IT277000;MILANO
+IT277100;MILANO
+IT277102;O.N.T. MAGAZZINI GENERALI
+IT277199;MILANO
+IT278000;MILANO 2
+IT279000;LOMBARDIA 3 MALPENSA
+IT279100;LOMBARDIA 3 MALPENSA
+IT279199;LOMBARDIA 3 MALPENSA
+IT281000;NAPOLI 1
+IT282000;NAPOLI 2
+IT291000;SICILIA 2 CATANIA
+IT291100;SICILIA 2 CATANIA
+IT291101;AEROPORTO CATANIA
+IT291102;RIPOSTO
+IT291199;SICILIA 2 CATANIA
+IT292000;SICILIA 1 PALERMO
+IT292100;SICILIA 1 PALERMO
+IT292101;AEROPORTO PALERMO
+IT292102;PORTO TERMINI IMERESE
+IT292199;SICILIA 1 PALERMO
+IT293000;CANALE DI SICILIA
+IT294000;SICILIA 5 TRAPANI
+IT294100;SICILIA 5 TRAPANI
+IT294101;MARSALA
+IT294102;MAZARA DEL VALLO
+IT294103;PANTELLERIA
+IT294199;SICILIA 5 TRAPANI
+IT295000;LAMPEDUSA
+IT295100;LAMPEDUSA
+IT295199;LAMPEDUSA
+IT301000;CIVITAVECCHIA
+IT302000;FROSINONE
+IT303000;MOLISE - CAMPOBASSO
+IT303100;MOLISE - CAMPOBASSO
+IT303101;TERMOLI
+IT303102;ISERNIA
+IT303199;MOLISE - CAMPOBASSO
+IT304000;PESCARA
+IT305000;MARCHE 1 ANCONA
+IT305100;MARCHE 1 ANCONA
+IT305101;AEROPORTO DI ANCONA
+IT305103;FABRIANO
+IT305106;PESARO-FANO
+IT305199;MARCHE 1 ANCONA
+IT306000;ROMA 1
+IT307000;ROMA 2
+IT308000;MARCHE 2 CIVITANOVA MARCHE
+IT308100;MARCHE 2 CIVITANOVA MARCHE
+IT308101;SAN BENEDETTO DEL TRONTO
+IT308199;MARCHE 2 CIVITANOVA MARCHE
+IT309000;L'AQUILA
+IT311000;PIEMONTE 4 CUNEO
+IT311100;PIEMONTE 4 CUNEO
+IT311101;ALBA
+IT311199;PIEMONTE 4 CUNEO
+IT312000;NOVARA
+IT313000;ALESSANDRIA
+IT314000;PIEMONTE 1 TORINO
+IT314100;PIEMONTE 1 TORINO
+IT314101;AEROPORTO TORINO
+IT314102;INTERPORTO ORBASSANO
+IT314199;PIEMONTE 1 TORINO
+IT321000;FERNETTI - RETROPORTO DI TRIESTE
+IT322000;FRIULI-VENEZIA GIULIA 1 TRIESTE
+IT322100;FRIULI-VENEZIA GIULIA 1 TRIESTE
+IT322101;PORTO INDUSTRIALE DI TRIESTE
+IT322102;PORTO FRANCO NUOVO DI TRIESTE
+IT322103;PORTO FRANCO VECCHIO DI TRIESTE
+IT322104;INTERPORTO DI FERNETTI
+IT322105;PROSECCO
+IT322199;FRIULI-VENEZIA GIULIA 1 TRIESTE
+IT323000;FRIULI-VENEZIA GIULIA 2 UDINE
+IT323100;FRIULI-VENEZIA GIULIA 2 UDINE
+IT323101;PONTEBBA
+IT323102;PORTO NOGARO
+IT323103;Z.A.U.
+IT323104;PORDENONE
+IT323199;FRIULI-VENEZIA GIULIA 2 UDINE
+IT371000;LOMBARDIA 2 LINATE
+IT371100;LOMBARDIA 2 LINATE
+IT371101;MELZO
+IT371199;LOMBARDIA 2 LINATE
+IT372000;LOMBARDIA 1 MILANO
+IT372100;LOMBARDIA 1 MILANO
+IT372101;CONCOREZZO
+IT372102;FIERA RHO
+IT372103;Vittuone-Turbigo
+IT372104;PAVIA
+IT372105;SANNAZZARO DE' BURGONDI
+IT372106;VIGEVANO
+IT372107;VOGHERA
+IT372199;LOMBARDIA 1 MILANO
+IT373000;LOMBARDIA 5 MANTOVA
+IT373100;LOMBARDIA 5 MANTOVA
+IT373101;CREMONA
+IT373199;LOMBARDIA 5 MANTOVA
+IT374000;LOMBARDIA 7 BRESCIA
+IT374100;LOMBARDIA 7 BRESCIA
+IT374101;AEROPORTO BRESCIA
+IT374199;LOMBARDIA 7 BRESCIA
+IT401000;VITERBO
+IT402000;LAZIO 1 ROMA
+IT402100;LAZIO 1 ROMA
+IT402101;AEROPORTO CIAMPINO
+IT402102;POMEZIA - ANZIO
+IT402103;GUIDONIA
+IT402199;LAZIO 1 ROMA
+IT403000;LAZIO 2 FIUMICINO
+IT403100;LAZIO 2 FIUMICINO
+IT403101;AEROPORTO FIUMICINO
+IT403199;LAZIO 2 FIUMICINO
+IT404000;LAZIO 3 CIVITAVECCHIA
+IT404100;LAZIO 3 CIVITAVECCHIA
+IT404101;VITERBO
+IT404102;RIETI
+IT404199;LAZIO 3 CIVITAVECCHIA
+IT405000;LAZIO 4 GAETA
+IT405100;LAZIO 4 GAETA
+IT405101;APRILIA
+IT405102;LATINA
+IT405103;FROSINONE
+IT405199;LAZIO 4 GAETA
+IT406000;ABRUZZO - PESCARA
+IT406100;ABRUZZO - PESCARA
+IT406101;AEREOPORTO PESCARA
+IT406102;GIULIANOVA
+IT406103;ORTONA
+IT406104;VASTO
+IT406105;L'AQUILA
+IT406106;AVEZZANO
+IT406199;ABRUZZO - PESCARA
+IT444444;MONOPOLI DI STATO
+IT922007;DC ANTIFRODE E CONTROLLI
+IT922008;DC ANTIFRODE E CONTROLLI
+IT922103;DIREZIONE DOGANE
+IT922104;DIREZIONE DOGANE
+IT922105;DIREZIONE DOGANE
+IT922106;DIREZIONE DOGANE
+IT923209;DIREZIONE DOGANE
+ITP00001;DT PUGLIA MOLISE E BASILICATA
+ITP00002;DT Emilia Romagna e Marche
+ITP00007;DT LOMBARDIA
+ITP00009;DT SICILIA
+ITP00010;DT LAZIO E ABRUZZO
+ITP00017;DT CALABRIA
+ITP00018;DT CAMPANIA
+ITP00019;DT SARDEGNA
+ITP00020;DT TOSCANA E UMBRIA
+ITP00021;DT LIGURIA
+ITP00023;DT PIEMONTE E VALLE D'AOSTA
+ITP00024;DT TRENTINO-ALTO ADIGE
+ITP00033;DT VENETO
+ITP00034;DT FRIULI VENEZIA GIULIA
+LT00E001;VMI Akcizų administravimo skyrius
+LT00E059;Vilniaus AVMI Akcizų admin. skyrius
+LT00E060;Kauno AVMI Akcizų admin. skyrius
+LT00E061;Klaipėdos AVMI Akcizų admin. skyr.
+LT00E062;Panevėžio AVMI Akcizų admin. sk.
+LT00E063;Šiaulių AVMI Akcizų admin. skyrius
+LT00E064;Alytaus AVMI Akcizų admin. skyrius
+LT00E065;Marijampolės AVMI Akcizų admin. sk.
+LT00E066;Mažeikių AVMI Akcizų admin. skyrius
+LT00E067;Utenos AVMI Akcizų admin. skyrius
+LT00E068;Tauragės AVMI Akcizų admin. skyrius
+LTAM0000;Muitinės kriminalinė tarnyba
+LTKA1000;Kauno oro uosto postas
+LTKC0100;Kauno krovinių postas Centras
+LTKG3000;Kybartų geležinkelio postas
+LTKK2000;Kybartų kelio postas
+LTKK3000;Ramoniškių kelio postas
+LTKM0000;Kauno teritorinė muitinė
+LTKMB100;Mobiliųjų grupių postas
+LTKR2000;Kauno krovinių postas
+LTKR2004;MTV KIT
+LTKR2006;MTV Lavisa
+LTKR2008;MTV Lavisos LEZ
+LTKR2009;MTV Jovarai
+LTKR5000;Marijampolės krovinių postas
+LTLA1000;Palangos oro uosto postas
+LTLA1001;MTV Būtingė
+LTLC0100;Klaipėdos krovinių postas Centras
+LTLG3000;Pagėgių geležinkelio postas
+LTLK1000;Nidos kelio postas
+LTLK4000;Panemunės kelio postas
+LTLM0000;Klaipėdos teritorinė muitinė
+LTLMB100;Mobiliųjų grupių postas
+LTLR1006;MTV Gollner Spedition
+LTLU4000;Nidos upių uosto postas
+LTLU9000;Malkų įlankos jūrų uosto postas
+LTLUA000;Molo jūrų uosto postas
+LTLUA001;MTV Burės
+LTLUB000;Pilies jūrų uosto postas
+LTLUC000;Nemuno upių uosto postas
+LTLUD000;Rusnės upių uosto postas
+LTMM0000;Muitinės departamentas
+LTMM00G0;Garantijos įstaiga
+LTPR2000;Panevėžio krovinių postas
+LTSA1000;Šiaulių oro uosto postas
+LTSG3000;Radviliškio geležinkelio postas
+LTSG3001;MTV Aloyzo Grigaliūno transportas
+LTSG4000;Bugenių geležinkelio postas
+LTSG4001;MTV Plungės kooperatinė prekyba
+LTSR1000;Šiaulių krovinių postas
+LTSR1001;MTV Šiaulių tiekimo bazė
+LTVA1000;Vilniaus oro uosto postas
+LTVC0100;Vilniaus krovinių postas Centras
+LTVG1000;Kenos geležinkelio postas
+LTVG2000;Vaidotų geležinkelio postas
+LTVG3000;Stasylų geležinkelio postas
+LTVK1000;Lavoriškių kelio postas
+LTVK2000;Medininkų kelio postas
+LTVK3000;Šalčininkų kelio postas
+LTVK8000;Raigardo kelio postas
+LTVKB000;Šumsko kelio postas
+LTVKB100;Tverečiaus kelio postas
+LTVM0000;Vilniaus teritorinė muitinė
+LTVMB100;Mobiliųjų grupių postas
+LTVP1000;Vilniaus pašto postas
+LTVR1000;Krovinių postas Savanoriai
+LTVR3000;Krovinių postas Kirtimai
+LTVR4000;Krovinių postas Žirmūnai
+LTVR5000;Krovinių postas Paneriai
+LTVU0100;Švendubrės upių uosto postas
+LU700000;Direction des douanes et accises
+LU701000;Road/Rail
+LU704000;Accises
+LU708000;Nord
+LU711000;Caisse Centrale
+LU715000;Airport
+LV000097;VID Akcīzes preču aprites daļa
+LV000207;ŠĶIROTAVAS MKP
+LV000210;RĪGAS BRĪVOSTAS MKP
+LV000240;LIDOSTAS MKP
+LV000311;VENTSPILS OSTAS MKP
+LV000411;LIEPĀJAS OSTAS MKP
+LV000712;VIENTUĻU MKP
+LV000721;GREBŅEVAS MKP
+LV000722;TEREHOVAS MKP
+LV000723;ZILUPES MKP
+LV000724;KĀRSAVAS MKP
+LV000731;PĀTERNIEKU MKP
+LV000742;RĒZEKNES 2 MKP
+LV000816;DAUGAVPILS PREČU STACIJAS MKP
+LV000817;INDRAS MKP
+LV001514;VID Nodokļu pārvaldes CIAD
+LV002200;VID MP RĪGAS MKP DAĻA
+LV002400;VID MP KURZEMES MKP DAĻA
+LV002600;VID MP LATGALES MKP DAĻA
+LV009999;VID MUITAS PĀRVALDE
+MD000000;Serviciul Vamal al R. Moldova
+MD100000;Biroul Vamal NORD
+MD101000;COSTESTI
+MD102000;LIPCANI
+MD103000;CRIVA 1
+MD107000;BRICENI
+MD109000;OCNITA 1
+MD110000;OCNITA 2
+MD111000;VOLCINET
+MD112000;OTACI
+MD115000;SOROCA
+MD115100;SOROCA
+MD116000;BRICENI
+MD117000;BALTI
+MD117100;ZCV DROCHIA, BALTI
+MD119000;ZEL BALTI
+MD119100;ZCV ALBINETUL VECHI
+MD120000;AEROPORT MARCULESTI
+MD200000;Biroul Vamal CENTRU
+MD201000;SCULENI
+MD202000;UNGHENI
+MD202100;ZCV UNGHENI
+MD203000;LEUSENI
+MD204000;PALANCA
+MD205000;TUDORA
+MD207000;CHIȘINĂU 1
+MD207100;ZCV CALEA FERATA, CHIȘINĂU 1
+MD208000;CHIȘINĂU 2
+MD209100;ZCV IALOVENI, CHIȘINĂU 3
+MD209200;ZCV HINCESTI, CHIȘINĂU 3
+MD209300;ZCV HINCESTI 1 (UNGHENI-BUSINESS)
+MD210000;CHIȘINĂU4 POSTA
+MD210100;GARA FEROVIARA CHIȘINĂU 4
+MD211000;SUBZONA "SUD-EST"
+MD211100;CHISINAU Subzona 11 ZEL BĂLȚI
+MD212000;STRASENI (SUBZONA 4,5 ZEL BALTI)
+MD213000;ORHEI (SUBZONA 6 ZEL BALTI)
+MD213100;ORHEI SUBZONA 6 ZEL BALTI
+MD214000;Ungheni Free Economic Zone
+MD214100;ZCV CALARASI, ZEL UNGHENI
+MD215000;CAUSENI
+MD217000;BULBOACA
+MD218000;BENDER 2
+MD219000;REZINA
+MD220000;RIBNITA
+MD222000;REZINA POD
+MD224000;CRIULENI (14,18)
+MD224100;ZCV CRIULENI (Criuleni 14,18)
+MD227000;HIRBOVAT
+MD228000;HAGIMUS
+MD230000;AEROPORT INTERNATIONAL CHIȘINĂU
+MD232000;CUCIURGAN
+MD234000;PLATONOVO
+MD235000;STEFAN VODA (ZEL BALTI)
+MD236000;NOVOSAVITCAIA
+MD300000;Biroul Vamal SUD
+MD301000;CAHUL
+MD302000;GIURGIULESTI 1
+MD303000;GIURGIULESTI 2
+MD304000;PIL GIURGIULESTI
+MD304100;ZCV GIURGIULESTI PIL GIURGIULESTI
+MD304200;GIURGIULESTI PORT
+MD304300;PIL GIURGIULESTI TRANZIT
+MD305000;BASARABEASCA
+MD307000;CEADIR-LUNGA 2
+MD308000;MIRNOE
+MD309000;VULCANESTI
+MD310000;ETULIA
+MD311000;CISMICHIOI
+MD312000;CAHUL
+MD313000;COMRAT
+MD313100;ZCV CEADIR-LUNGA, COMRAT
+MD314000;ZAL TARACLIA
+MD315000;ZAL VALCANES
+MD316000;ZAL TVARDITA
+MD317000;CAHUL (SUBZONA NR. 7 ZEL BALTI)
+MD318000;SUBZONA COMRAT (ZAL VALCANES)
+MD319000;BASARABEASCA 1
+ME030007;Uprava carina
+ME030015;Odsjek za tranzit
+ME030023;Odsj. za praćenje/naplatu prihoda
+ME035009;Carinarnica Podgorica
+ME035025;CI Terminal Podgorica
+ME035037;CI Željeznička stanica Podgorica
+ME035041;CI Božaj
+ME035050;CI Danilovgrad
+ME035076;CI Nikšić
+ME035084;CI Cetinje
+ME035092;CI Aerodrom Podgorica
+ME035106;CI Pošta Podgorica
+ME035149;CI Željeznička stanica Tuzi
+ME035173;CI Šćepan Polje
+ME035181;CI Vraćenovići
+ME035203;CI Ilino Brdo
+ME036005;Carinarnica Bar
+ME036021;CI Bar
+ME036072;CI Slobodna zona Bar
+ME036080;CF Budva
+ME036094;CF Putnički terminal
+ME037001;Carinarnica Kotor
+ME037010;CI Aerodrom Tivat
+ME037028;CI Bijela
+ME037044;CI Zelenika
+ME037052;CI Terminal Kotor
+ME037095;CI Debeli Brijeg
+ME037207;CI Luka Tivat
+ME037255;CI Luka Kotor
+ME037303;CF Kumbor
+ME038008;Carinarnica Bijelo Polje
+ME038016;CI Bijelo Polje
+ME038059;CI Željeznička stanica B. Polje
+ME038075;CI Dobrakovo
+ME038121;Carinska ispostava Pljevlja
+ME038156;Carinska ispostava Metaljka
+ME038164;Carinska ispostava Ranče
+ME038300;Carinska ispostava Berane
+ME038334;Carinska ispostava Rožaje
+ME038350;Carinska ispostava Kula
+ME038385;Carinska ispostava Dračenovac
+MK001000;Carinarnica Skopje
+MK001010;Skopje 1
+MK001013;Skopje 3
+MK001014;Skopje 4
+MK001015;Skopje 2
+MK001020;Slobodna zona Bunardzik
+MK001025;Carinska ispostava Posta
+MK001050;CI Aerodrom Skopje stokovo
+MK001051;CI Aerodrom Skopje Patnicki
+MK001071;CI Blace patnicki
+MK001075;CI Blace stokovo
+MK001080;CI Tetovo
+MK001091;CI Jazince
+MK002000;Carinarnica Kumanovo
+MK002010;CI Kumanovo
+MK002021;CI Zeleznicka stanicaTabanovci
+MK002030;CI Tabanovce stokovo
+MK002031;CI Tabanovce patnicki
+MK002050;CI Deve Bair stokovo
+MK002051;CI Deve Bair- Patnicki
+MK003000;Carinarnica Stip
+MK003010;CI Stip
+MK003030;CI Delcevo stokovo
+MK003031;CI Delcevo patnicki
+MK003050;CI Veles
+MK004000;Carinarnica Gevgelija
+MK004010;CI Bogorodica patnicki
+MK004015;CI Bogorodica stokovo
+MK004020;CI Gevgelija
+MK004021;CI Zeleznicka stanica Gevgelija
+MK004031;CI Dojran
+MK004040;CI Kavadarci
+MK004050;CI Ctrumica
+MK004060;CI Novo Selo stokovo
+MK004061;CI Novo Selo patnicki
+MK005000;Carinarnica Bitola
+MK005010;CI Bitola
+MK005020;CI Medzitlija stokovo
+MK005021;CI Medzitlija patnicki
+MK005030;CI Prilep
+MK005040;CI Ohrid
+MK005042;CI Aerodrom Ohrid
+MK005051;CI Sveti Naum
+MK005060;CI Struga
+MK005070;CI Kafasan stokovo
+MK005071;CI Kafasan patnicki
+MK005081;CI Stenje
+MK005091;CI Blato
+MK009000;Centralna uprava
+MT000100;ORIGIN OFFICE
+MT000102;Airfreight
+MT000103;Grand Harbour Seaport
+MT000104;MIA Arrivals
+MT000107;Deep Water Quay
+MT000108;Energy Products Control Unit
+MT000109;Laboratory Wharf
+MT000112;Msida Yacht Marina
+MT000113;Malta Freeport Main Gate
+MT000114;Parcel Post Office - Malta
+MT000117;Customs Express Freight Office
+MT000118;Export Supervision Unit
+MT000120;Tobacco Section
+MT000121;Non-Harmonised Excise Goods Unit
+MT000122;Alcohol Products Unit
+MT000123;MIA Departures
+MT000124;Special Procedures Unit
+MT000369;Authorised Banana Weigher
+MT000400;Pre-Arrival Control Section
+MT000600;Containers & Groupage Section
+MT000702;Customs Warehousing Unit
+MT000900;Customs Debt Unit
+MT000910;Central Transit Office
+MT000920;EOS and Databases Unit
+MT000930;Binding Tariff Information Unit
+MT000940;Taric & Quotas Office
+MT000950;Temporary Storage Monitoring Unit
+MT000960;Simplifications Unit
+NL000074;Douane/Landelijk kantoor
+NL000100;Nationale Helpdesk Douane
+NL000120;Douane Breda / LTT
+NL000144;Koeriers simplified proc.
+NL000155;Koeriers Normal proc.
+NL000158;Kantoor Eindhoven Airport
+NL000184;Kantoor Groningen (TIR)
+NL000187;JFC HQ Brunssum
+NL000204;Maastricht Aachen Airport
+NL000205;Kantoor Venlo
+NL000210;Landelijk Oorsprong Team (LOT)
+NL000282;Kantoor Eemshaven
+NL000396;Rotterdam Maasvlakte
+NL000432;Schiphol Cargo
+NL000476;Kantoor Groningen Airport
+NL000510;Reeweg simplified proc.
+NL000511;Reeweg normal proc.
+NL000563;Groningen
+NL000566;Breda
+NL000567;Schiphol Cargo
+NL000568;Eindhoven
+NL000702;Rotterdam Haven
+NL000703;Amsterdam
+NL000705;Schiphol passagiers
+NL000707;Arnhem
+NL000851;Kantoor De Lutte
+NL000853;Kantoor Rotterdam The Hague Airport
+NL000854;Kantoor Amsterdam
+NL000855;Kantoor Moerdijk
+NL000856;Kantoor Vlissingen
+NL563415;Kantoor Groningen/Arnhem
+NL566379;Rotterdam Haven
+NL566383;Dutch Centre of AEO
+NL567452;Schiphol Cargo
+NL568067;DOUANE NEDERLAND
+NL568355;Kantoor Eindhoven
+NO321001;Tromsø GNTR
+NO321002;Kilpisjärvi GNKI
+NO321003;Tromsø Lufthavn, Simpl. Proc.
+NO322001;Hammerfest GNVF
+NO322002;Alta, Simpl. Proc.
+NO323001;Neiden GNNE
+NO324001;Storskog GNST
+NO324002;Kirkenes simpl. procedure GNST
+NO325001;Polmak GNPO
+NO329901;Karigasniemi tulli GDN
+NO329902;Kivilompolo GDN
+NO329903;Utsjok tulli GDN
+NO331001;Bjørnfjell GMBJ
+NO331002;Narvik Simplified proc. GMBJ
+NO331003;Evenes, Simpl. Proc.
+NO332001;Junkerdal GMHS
+NO332002;Bodø GMHS
+NO332003;Mo GMHS
+NO332004;Bodø Lufthavn, Simpl. Proc.
+NO333001;Værnes GDM
+NO333002;Trondheim GDM
+NO334001;Vauldalen GMRØ
+NO334002;Røros Lufthavn, Simpl. Proc.
+NO339901;Storlien tullexpedisjon GMD
+NO339902;Tärnaby tullexpedition GMD
+NO341001;Ålesund GVÅL
+NO341002;Ålesund Lufthavn Vigra, Simpl. Proc
+NO341003;Molde Lufthavn Årø, Simpl. Proc.
+NO341004;Kristiansund Lufthavn, Simpl. Proc.
+NO342001;Bergen GVMI Maritim innsatsseksjon
+NO343001;Bergen Lufthavn Flesland Simp. Proc
+NO344001;Haugesund GVHA
+NO344002;Haugesund Lufthavn, Simpl. Proc.
+NO345001;Tananger GVSO
+NO345002;Stavanger Lufthavn Sola, Simpl Proc
+NO351001;Oslo Gardermoen GDG
+NO351003;Eggemoen flyplass, Simpl. Proc.
+NO355001;Oslo Lufthavn, Post, Simpl. Proc.
+NO361001;Kristiansand GDO
+NO361002;Kristiansand lufthavn Kjevik, Simpl
+NO362001;Grenland GDO
+NO362002;Langesund Simpl. Proc. GDO
+NO363001;Torp Sandefjord Lufthavn, Simpl Pro
+NO364001;Sandefjord GDO
+NO364002;Larvik Simpl. Proc. GDO
+NO365001;Oslo Helsfyr Simpl. proc. GDO
+NO365002;Oslo Utstikker 2 GDO
+NO365003;Oslo-Hjortnes GDO
+NO365004;Oslo ALNABRU Simpl. procedure GDO
+NO368001;Drammen Simpl. Proc. GDO
+NO371001;Svinesund GDØ
+NO371002;Moss Simpl. Proc. GDØ
+NO372001;Ørje GDØ
+NO373001;Kongsvinger GDØ
+NO373002;Åsnes GDØ
+NO374001;Østby GØTR
+NO379901;Svinesund tullexpedition GDØ
+NO379902;Hån tullexpedition GDØ
+NO379903;Eda tullexpedition GDØ
+NO379904;Idre tullexpedition GDØ
+NO950TOD;Tolletaten
+PL021045;US w Legnicy
+PL022245;US w Wałbrzychu
+PL022845;US Wrocław-Śródmieście
+PL040643;Trzeci US w Bydgoszczy
+PL041743;Drugi US w Toruniu
+PL060230;US w Białej Podlaskiej
+PL061030;Pierwszy US w Lublinie
+PL062030;US w Zamościu
+PL080241;US w Gorzowie Wielkopolskim
+PL080841;Pierwszy US w Zielonej Górze
+PL100936;Drugi US Łódź-Bałuty
+PL101036;Pierwszy US Łódź-Górna
+PL101736;US w Piotrkowie Trybunalskim
+PL120935;US Kraków-Nowa Huta
+PL140344;US w Ciechanowie
+PL142144;US w Pruszkowie
+PL142444;Pierwszy US w Radomiu
+PL142644;US w Siedlcach
+PL143444;US Warszawa-Praga
+PL143844;US Warszawa-Ursynów
+PL144944;Trzeci US Warszawa-Śródmieście
+PL161038;Drugi US w Opolu
+PL180740;US w Krośnie
+PL181340;US w Przemyślu
+PL181640;Pierwszy US w Rzeszowie
+PL200331;Pierwszy US w Białymstoku
+PL200831;US w Łomży
+PL201231;US w Suwałkach
+PL220532;Pierwszy US w Gdańsku
+PL220932;Drugi US w Gdyni
+PL221632;US w Słupsku
+PL240433;Drugi US w Bielsku-Białej
+PL240933;Pierwszy US w Częstochowie
+PL241733;Drugi US w Katowicach
+PL242733;US w Rybniku
+PL260534;Drugi US w Kielcach
+PL280537;US w Elblągu
+PL281337;US w Olsztynie
+PL300000;IAS w Lublinie
+PL300839;Drugi US w Kaliszu
+PL301000;Delegatura UCS w Białej Podlaskiej
+PL301010;BIAŁA PODLASKA OC
+PL301020;MALASZEWICZE OC
+PL301040;KOROSZCZYN OC
+PL301050;TERESPOL OC
+PL301060;TERESPOL OC DROGOWY
+PL301070;SŁAWATYCZE OC
+PL301439;US w Lesznie
+PL301939;US w Pile
+PL302000;Delegatura UCS w Lublinie
+PL302010;LUBLIN OC
+PL302040;CHEŁM OC
+PL302050;DOROHUSK OC
+PL302060;DOROHUSK OC DROGOWY
+PL302070;OC PORT LOTNICZY LUBLIN-ŚWIDNIK
+PL302080;Lublin OC Pocztowy
+PL302239;US Poznań-Nowe Miasto
+PL303000;Delegatura UCS w Zamościu
+PL303010;ZAMOŚĆ OC
+PL303020;HREBENNE OC
+PL303030;HRUBIESZÓW OC
+PL303040;ZOSIN OC
+PL303080;TOMASZÓW LUBELSKI OC
+PL303091;DOŁHOBYCZÓW OC
+PL308000;Lubelski UCS w Białej Podlaskiej
+PL310000;IAS w Białymstoku
+PL311000;Delegatura UCS w Białymstoku
+PL311010;BIAŁYSTOK OC
+PL311020;KUŹNICA OC KOLEJOWY
+PL311030;KUŹNICA OC DROGOWY
+PL311050;SIEMIANÓWKA OC
+PL311060;POŁOWCE OC
+PL311070;BOBROWNIKI OC
+PL312000;Delegatura UCS w Łomży
+PL312010;ŁOMŻA OC
+PL313000;Delegatura UCS w Suwałkach
+PL313010;SUWAŁKI OC
+PL313020;AUGUSTÓW OC
+PL318000;Podlaski UCS w Białymstoku
+PL320000;IAS w Gdańsku
+PL321000;Delegatura UCS w Gdyni
+PL321010;GDYNIA OC BASEN V
+PL321030;GDYNIA OC BAZA KONTENEROWA
+PL321050;GDYNIA OC BASEN IV
+PL321070;GDYNIA OC NABRZEŻE BUŁGARSKIE
+PL321142;Drugi US w Koszalinie
+PL321542;Pierwszy US w Szczecinie
+PL322000;Delegatura UCS w Gdańsku
+PL322010;GDAŃSK OC OPŁOTKI
+PL322030;OC PORT GDAŃSK
+PL322050;GDAŃSK-RĘBIECHOWO OC PORT LOTNICZY
+PL322060;TCZEW OC
+PL322070;KWIDZYN OC
+PL322080;GDAŃSK OC TERMINAL KONTENEROWY
+PL322090;PRUSZCZ GDAŃSKI OC POCZTOWY
+PL323000;Delegatura UCS w Słupsku
+PL323010;SŁUPSK OC
+PL328000;Pomorski UCS w Gdyni
+PL330000;IAS w Katowicach
+PL330110;Krajowa Informacja Skarbowa
+PL331000;Delegatura UCS w Katowicach
+PL331020;TYCHY OC
+PL331030;SŁAWKÓW OC
+PL331040;OC TOWAROWY PORT LOTNICZY PYRZOWICE
+PL331050;OC OSOBOWY PORT LOTNICZY PYRZOWICE
+PL332000;Delegatura UCS w Rybniku
+PL332010;GLIWICE OC
+PL332040;ZABRZE OC POCZTOWY
+PL333000;Delegatura UCS w Częstochowie
+PL333010;CZĘSTOCHOWA OC
+PL335000;Delegatura UCS w Bielsku-Białej
+PL335010;CZECHOWICE-DZIEDZICE OC
+PL338000;Śląski UCS w Katowicach
+PL340000;IAS w Kielcach
+PL341000;Delegatura UCS w Kielcach
+PL341010;KIELCE OC
+PL341020;STARACHOWICE OC
+PL341030;SANDOMIERZ OC
+PL348000;Świętokrzyski UCS w Kielcach
+PL350000;IAS w Krakowie
+PL351000;Delegatura UCS w Krakowie
+PL351020;KRAKÓW OC II
+PL351030;KRAKÓW-BALICE OC PORT LOTNICZY
+PL351050;CHYŻNE OC
+PL351060;ANDRYCHÓW OC
+PL353000;Delegatura UCS w Nowym Sączu
+PL353010;NOWY SĄCZ OC
+PL353030;TARNÓW OC
+PL358000;Małopolski UCS w Krakowie
+PL360000;IAS w Łodzi
+PL360001;CENTRALNE BIURO TRANZYTU
+PL361000;Delegatura UCS I w Łodzi
+PL361010;ŁÓDŹ OC I
+PL361030;SIERADZ OC
+PL362000;Delegatura UCS II w Łodzi
+PL362010;ŁÓDŹ OC II
+PL362030;KUTNO OC
+PL362040;LUBLINEK - OC PORT LOTNICZY
+PL363000;Delegatura UCS w Piotrkowie Trybun.
+PL363010;PIOTRKÓW TRYBUNALSKI OC
+PL368000;Łódzki UCS w Łodzi
+PL370000;IAS w Olsztynie
+PL371000;Delegatura UCS w Olsztynie
+PL371010;OLSZTYN OC
+PL371020;KORSZE OC
+PL371030;BEZLEDY OC
+PL371040;BARTOSZYCE OC
+PL371050;EŁK OC
+PL371060;GOŁDAP OC
+PL372000;Delegatura UCS w Elblągu
+PL372010;ELBLĄG OC
+PL372020;BRANIEWO OC
+PL372030;GRONOWO OC
+PL372040;IŁAWA OC
+PL372050;GRZECHOTKI OC
+PL378000;Warmińsko-Mazurski UCS w Olsztynie
+PL380000;IAS w Opolu
+PL381000;Delegatura UCS w Opolu
+PL381010;OPOLE OC
+PL381040;NYSA OC
+PL388000;Opolski UCS w Opolu
+PL390000;IAS w Poznaniu
+PL391000;Delegatura UCS w Poznaniu
+PL391010;POZNAŃ OC
+PL391020;POZNAŃ OC MTP
+PL391030;POZNAŃ-ŁAWICA OC PORT LOTNICZY
+PL391040;GĄDKI OC
+PL392000;Delegatura UCS w Pile
+PL392010;PIŁA OC
+PL393000;Delegatura UCS w Lesznie
+PL393010;LESZNO OC
+PL393020;NOWY TOMYŚL OC
+PL394000;Delegatura UCS w Kaliszu
+PL394010;KALISZ OC
+PL394020;KONIN OC
+PL398000;Wielkopolski UCS w Poznaniu
+PL400000;IAS w Rzeszowie
+PL401000;Delegatura UCS w Przemyślu
+PL401010;PRZEMYŚL OC
+PL401030;MEDYKA OC
+PL401040;PRZEMYŚL-MEDYKA OC KOLEJOWY
+PL401050;JAROSŁAW OC
+PL401060;KORCZOWA OC
+PL401080;BUDOMIERZ OC
+PL401090;PRZEMYŚL OC POCZTOWY
+PL401091;Malhowice OC
+PL402000;Delegatura UCS w Rzeszowie
+PL402010;RZESZÓW OC
+PL402020;RZESZÓW-JASIONKA OC PORT LOTNICZY
+PL402040;DĘBICA OC
+PL402050;STALOWA WOLA OC
+PL402060;MIELEC OC
+PL404000;Delegatura UCS w Krośnie
+PL404010;KROSNO OC
+PL404030;KROŚCIENKO OC
+PL408000;Podkarpacki UCS w Przemyślu
+PL410000;IAS w Zielonej Górze
+PL411000;Delegatura UCS w Zielonej Górze
+PL411010;ZIELONA GÓRA OC
+PL411020;OLSZYNA OC
+PL412000;Delegatura UCS w Rzepinie
+PL412010;GORZÓW WIELKOPOLSKI OC
+PL412020;ŚWIECKO OC
+PL418000;Lubuski UCS w Gorzowie Wielkop.
+PL420000;IAS w Szczecinie
+PL421000;Delegatura UCS w Szczecinie
+PL421010;SZCZECIN OC
+PL421030;SZCZECIN OC NABRZEŻE ŁASZTOWNIA
+PL421050;SZCZECIN-GOLENIÓW OC PORT LOTNICZY
+PL421080;SWINOUJŚCIE OC
+PL422000;Delegatura UCS w Koszalinie
+PL422010;KOSZALIN OC
+PL422020;KOŁOBRZEG OC
+PL422030;SZCZECINEK OC
+PL428000;Zachodniopomorski UCS w Szczecinie
+PL430000;IAS w Bydgoszczy
+PL431000;Delegatura UCS w Bydgoszczy
+PL431020;BYDGOSZCZ OC II
+PL431030;INOWROCŁAW OC
+PL431040;OC Port Lotniczy Bydgoszcz
+PL432000;Delegatura UCS w Toruniu
+PL432010;TORUŃ OC
+PL432030;WŁOCŁAWEK OC
+PL432040;GRUDZIĄDZ OC
+PL438000;Kujawsko-Pomorski UCS w Toruniu
+PL440000;IAS w Warszawie
+PL441000;Delegatura UCS I w Warszawie
+PL441010;WARSZAWA OC I POCZTOWY
+PL442000;Delegatura UCS II w Warszawie
+PL442020;WARSZAWA OC VI
+PL443000;Deleg UCS III „P.Lotn” w Warszawie
+PL443010;WARSZAWA OC OSOBOWY
+PL443020;WARSZAWA OC TOWAROWY I
+PL443050;WARSZAWA OC PORT LOTNICZY MODLIN
+PL444000;Delegatura UCS w Radomiu
+PL444010;RADOM OC
+PL444020;GRÓJEC OC
+PL445000;Delegatura UCS w Pruszkowie
+PL445010;PRUSZKÓW OC I
+PL445050;PŁOCK OC
+PL446000;Delegatura UCS w Siedlcach
+PL446010;SIEDLCE OC
+PL447000;Delegatura UCS w Ciechanowie
+PL447010;CIECHANÓW OC
+PL448000;Mazowiecki UCS w Warszawie
+PL450000;IAS we Wrocławiu
+PL451000;Delegatura UCS we Wrocławiu
+PL451010;WROCŁAW OC I
+PL451030;WROCŁAW-STRACHOWICE OC TOWAROWY
+PL451040;WROCŁAW-STRACHOWICE OC OSOBOWY
+PL452000;Delegatura UCS w Legnicy
+PL452010;LEGNICA OC
+PL452020;POLKOWICE OC
+PL452030;ŻARSKA WIEŚ OC
+PL454000;Delegatura UCS w Wałbrzychu
+PL454010;WAŁBRZYCH OC
+PL458000;Dolnośląski UCS we Wrocławiu
+PT000005;Delegação Aduaneira Aeroporto Faro
+PT000006;Posto Aduaneiro Aeroporto de Beja
+PT000010;Delegação Adu. Aeroporto da Madeira
+PT000015;Alfândega do Aeroporto de Lisboa
+PT000018;Posto Ad. Aeródromo de Cascais
+PT000020;Alfândega do Aeroporto do Porto
+PT000025;Delegação Aduaneira de Porto Santo
+PT000029;Posto Aduaneiro Aeroporto P.Delgada
+PT000030;Delegação Ad. Aeroporto Santa Maria
+PT000040;Alfândega Marítima de Lisboa
+PT000045;Delegação Ad.Aerp. Humberto Delgado
+PT000070;Alfândega do Funchal
+PT000080;Alfândega de Ponta Delgada
+PT000088;Alfândega de Alverca
+PT000095;Delegação Adua. Angra do Heroísmo
+PT000098;Posto Aduaneiro da Bobadela
+PT000115;Alfândega de Aveiro
+PT000164;Alfândega de Braga
+PT000167;Delegação Aduaneira de Bragança
+PT000170;Delegação Aduaneira de Elvas
+PT000227;Delegação Aduaneira da Covilhã
+PT000236;Delegação Aduan. Encomendas Postais
+PT000265;Alfândega de Faro
+PT000275;Delegação Aduaneira Figueira da Foz
+PT000284;Alfândega do Freixieiro
+PT000295;Delegação Aduaneira da Horta
+PT000305;Alfândega do Jardim do Tabaco
+PT000340;Alfândega de Leixões
+PT000455;Alfândega de Peniche
+PT000459;Delegação Aduaneira Peso da Régua
+PT000461;Posto Aduaneiro de Riachos
+PT000500;Delegação Aduaneira de Portimão
+PT000510;Posto Aduaneiro Praia da Graciosa
+PT000560;Xabregas
+PT000574;Posto Aduaneiro Lajes das Flores
+PT000650;Posto Aduaneiro S. Roque do Pico
+PT000665;Alfândega de Setúbal
+PT000670;Delegação Aduaneira de Sines
+PT000745;Posto Aduaneiro Velas de S. Jorge
+PT000750;Alfândega de Viana do Castelo
+PT000830;Delegação Aduaneira Vilar Formoso
+PT000855;Delegação Ad. Zona Franca Madeira
+PT000900;Autoridade Tributária e Aduaneira
+PT000908;DS. de Tributação Aduaneira (AT)
+PT000909;DS de Regulação Aduaneira (AT)
+PT000910;DS Antifraude Aduaneira
+PT000930;DS Antifraude Adua- Div Informações
+RO010001;Excise Liaison Office
+ROANV001;AUTORITATEA VAMALA ROMANA
+ROANV002;CENTRAL TRANSIT OFFICE
+ROANV003;BIROUL GARANTII TRANZIT
+ROANV004;AUTORITATEA COMPETENTA AEO
+ROANV005;Biroul Garantii
+ROBU1030;OTOPENI CALATORI
+ROBU1040;BANEASA
+ROBU1200;ILFOV
+ROBU1380;BUCURESTI POSTA
+ROBU1400;BUCURESTI
+ROBU3910;GIURGIU
+ROBU3980;ZONA LIBERA GIURGIU
+ROBU7100;PRAHOVA
+ROBU8600;DAMBOVITA
+ROBV0300;ALBA IULIA
+ROBV0900;BRASOV
+ROBV0910;BRASOV AEROPORT
+ROBV5600;HARGHITA
+ROBV7820;COVASNA
+ROBV7900;SIBIU
+ROBV7910;SIBIU AEROPORT
+ROBV8800;MURES
+ROBV8820;TARGU-MURES AEROPORT
+ROCJ0400;BISTRITA NASAUD
+ROCJ0500;MARAMURES
+ROCJ1800;CLUJ
+ROCJ1810;CLUJ NAPOCA AEROPORT
+ROCJ4310;HALMEU
+ROCJ6570;BIHOR
+ROCJ6580;ORADEA AEROPORT
+ROCJ7810;SATU MARE
+ROCJ8000;SIGHETU MARMATIEI II
+ROCJ9700;SALAJ
+ROCR0310;TELEORMAN
+ROCR2100;DOLJ
+ROCR2110;CRAIOVA AEROPORT
+ROCR7000;ARGES
+ROCR7200;PORTILE DE FIER II
+ROCR7270;PORTILE DE FIER I
+ROCR7280;ORSOVA
+ROCR7700;RAMNICU VALCEA
+ROCR8210;OLT
+ROCR8810;GORJ
+ROCR9000;MEHEDINTI
+ROCT1710;CALARASI
+ROCT1900;CONSTANTA SUD
+ROCT1970;CONSTANTA
+ROCT5100;MIHAIL KOGALNICEANU
+ROCT5400;MANGALIA
+ROCT8220;IALOMITA
+ROCT8300;SULINA
+RODRVBU0;D.R.V. BUCURESTI
+RODRVBV0;Directia Regionala Vamala BRASOV
+RODRVCJ0;D.R.A.O.V. CLUJ
+RODRVCR0;D.R.V. CRAIOVA
+RODRVGL0;D.R.V. GALATI
+RODRVIS0;Directia Regionala Vamala IASI
+RODRVTM0;D.R.V. TIMISOARA
+ROGL0700;BRAILA
+ROGL1500;BUZAU
+ROGL3600;VRANCEA
+ROGL3610;OANCEA
+ROGL3800;GALATI
+ROGL3810;GALATI ZONA LIBERA
+ROGL3850;GALATI-GIURGIULESTI
+ROGL8900;TULCEA
+ROGL8920;ISACCEA
+ROIS0100;ALBITA
+ROIS0600;BACAU
+ROIS0620;BACAU AEROPORT
+ROIS1600;BOTOSANI
+ROIS1610;STANCA COSTESTI
+ROIS1620;RADAUTI PRUT
+ROIS1630;RACOVAT
+ROIS2700;DORNESTI
+ROIS4600;FĂLCIU
+ROIS4650;IASI
+ROIS4660;IASI AEROPORT
+ROIS4990;SCULENI
+ROIS7400;PIATRA NEAMT
+ROIS8200;SIRET
+ROIS8230;SUCEAVA
+ROIS8250;SUCEAVA AEROPORT
+ROIS9610;VASLUI
+ROIS9620;VICOVU DE SUS
+ROTM0200;ARAD
+ROTM5010;JIMBOLIA
+ROTM5510;MORAVITA
+ROTM6100;NAIDAS
+ROTM7600;CARAS-SEVERIN
+ROTM8100;HUNEDOARA
+ROTM8720;TIMIS
+ROTM8730;TIMISOARA AEROPORT
+RS011002;CARINARNICA BEOGRAD
+RS011029;CI LUKA BEOGRAD
+RS011037;CI PANČEVO
+RS011045;CI POŠTA BEOGRAD
+RS011096;CI RANŽIRNA ŽEL.STANICA MAKIŠ-BEOG
+RS011118;CI OSTRUŽNICA
+RS011126;CI TERMINAL II
+RS011134;CI SKLADIŠTA
+RS011207;CI ZA POSLOVE CAR. NADZORA-BEOGRAD
+RS011240;CR SAVSKO PRISTANIŠTE
+RS011274;CI AERODROM NIKOLA TESLA
+RS011282;CI ZA KURIRSKE POŠILJKE-DHL
+RS011347;CI BEOGRAD
+RS011410;CI AERODROM BEOGRAD
+RS011568;CI TERMINAL BEOGRAD
+RS011754;CR INTERMODALNI TERMINAL
+RS012009;CARINARNICA KLADOVO
+RS012033;CI MOKRANJE
+RS012041;CI PRAHOVO
+RS012068;CI VELIKO GRADIŠTE
+RS012084;CR ĐERDAP 2
+RS012092;CR MAJDANPEK
+RS012289;CI ĐERDAP
+RS012297;CR BOR
+RS012319;CI VRŠKA ČUKA
+RS012327;CR ZAJEČAR
+RS012343;CARINSKI REFERAT DONJI MILANOVAC
+RS013005;CARINARNICA DIMITROVGRAD
+RS013013;CI TERMINAL GRADINA
+RS013021;CI ŽELEZNIČKA STANICA DIMITROVGRAD
+RS013030;CI SLOBODNA ZONA PIROT
+RS013048;CR PIROT
+RS013277;CI GRADINA
+RS014001;CARINARNICA KRALJEVO
+RS014010;CR RAŠKA
+RS014052;CI KRALJEVO
+RS014060;CI ČAČAK
+RS014109;CI NOVI PAZAR
+RS014176;CI GORNJI MILANOVAC
+RS014320;CP RUDNICA
+RS014338;CI ŠPILJANI
+RS014346;CP BRNJAČKI MOST
+RS014460;CR TUTIN
+RS015008;CARINARNICA NIŠ
+RS015024;CI LESKOVAC
+RS015032;CR RIBARCI
+RS015040;CR STREZIMIROVCI
+RS015075;CR ŽELEZNIČKA STANICA NIŠ
+RS015083;CR POŠTA NIŠ
+RS015113;CR KNJAŽEVAC
+RS015121;CI VRANJE
+RS015156;CI TERMINAL NIŠ
+RS015172;CI PREŠEVO
+RS015288;CR ŽELEZNIČKA STANICA RISTOVAC
+RS015407;CI PROKUPLJE
+RS015423;CR DUVANSKA NIŠ
+RS015431;CR AERODROM KONSTANTIN VELIKI
+RS016040;UPRAVA CARINA - AEO
+RS016128;UPRAVA CARINA
+RS016268;SEKTOR ZA IKT
+RS016535;SEKTOR ZA IKT
+RS017000;CARINARNICA KRAGUJEVAC
+RS017019;CI KRAGUJEVAC
+RS017027;CR JAGODINA
+RS017035;CR SMEDEREVSKA PALANKA
+RS017043;CR ŽELEZNIČKA STANICA KRAGUJEVAC
+RS017078;CR LAPOVO
+RS017094;CARINSKI REFERAT VELIKA PLANA
+RS017108;CARINSKI REFERAT SVILAJNAC
+RS017256;CR ARANĐELOVAC
+RS017329;CR MLADENOVAC
+RS017337;CR POŽAREVAC
+RS017345;CI SMEDEREVO
+RS017353;CR ŽELEZARA SMEDEREVO
+RS017370;CR SLOBODNA ZONA KRAGUJEVAC
+RS017388;CR SLOBODNA ZONA SMEDEREVO
+RS021008;CARINARNICA NOVI SAD
+RS021016;CI LUKA I SKLADIŠTA NOVI SAD
+RS021024;CI BAČKA PALANKA
+RS021040;CR VRBAS
+RS021059;CR POŠTA NOVI SAD
+RS021067;CI RANŽIRNA ŽELEZ. STANICA NOVI SAD
+RS021083;CI ŽELEZNIČKA STANICA ŠID
+RS021091;CI BATROVCI
+RS021105;CI MOST BAČKA PALANKA
+RS021156;CR NEŠTIN
+RS021202;CR ZA POSLOVE CAR. NADZORA NOVI SAD
+RS021270;CR SOT
+RS021300;CR LJUBA
+RS021342;CI ŠID
+RS021369;CR BEČEJ
+RS021377;CR SLOBODNA ZONA NOVI SAD
+RS021385;CARINSKI REFERAT INĐIJA
+RS021440;CR ZA REČNI SAOBRAĆAJ NOVI SAD
+RS021458;CR NOVI SAD
+RS022004;CARINARNICA SOMBOR
+RS022012;CR APATIN
+RS022020;CI BAČKI BREG
+RS022039;CI BEZDAN-MOHAČ
+RS022047;CR SOMBOR
+RS022128;CI BOGOJEVO
+RS022144;CR BEZDAN
+RS022292;CR ŽELEZNIČKA STANICA BOGOJEVO
+RS023000;CARINARNICA VRŠAC
+RS023019;CI KALUĐEROVO
+RS023027;CI VATIN
+RS023035;CI ŽELEZNIČKA STANICA VRŠAC
+RS023043;CI HEMOFARM
+RS024007;CARINARNICA ZRENJANIN
+RS024015;CI KIKINDA
+RS024023;CI ZRENJANIN
+RS024031;CI SRPSKA CRNJA
+RS024287;CR SLOBODNA ZONA ZRENJANIN
+RS025003;CARINARNICA SUBOTICA
+RS025011;CI TERMINAL HORGOŠ
+RS025038;JAVNA SKLADIŠTA SUBOTICA
+RS025046;CI ŽELEZNIČKA STANICA SUBOTICA
+RS025054;CI TERMINAL KELEBIJA
+RS025062;CI SENTA
+RS025151;CI HORGOŠ
+RS025160;CI SLOBODNA ZONA SUBOTICA
+RS025267;CI KELEBIJA
+RS031003;CARINARNICA PRIŠTINA
+RS031305;CP MERDARE
+RS031321;CP DEPCE
+RS031330;CP KONČULJ
+RS042005;CARINARNICA ŠABAC
+RS042056;CI ŠABAC
+RS042072;CI SREMSKA MITROVICA
+RS042102;CI SREMSKA RAČA
+RS042145;CI VALJEVO
+RS042153;CI MALI ZVORNIK
+RS042188;CI BADOVINCI
+RS042196;CI TRBUŠNICA
+RS042200;CI LJUBOVIJA
+RS042277;CR SLOBODNA ZONA ŠABAC
+RS045004;CARINARNICA KRUŠEVAC
+RS045047;CI KRUŠEVAC
+RS045055;CR PARAĆIN
+RS045063;CR TRSTENIK
+RS045110;CR SLOBODNA ZONA KRUŠEVAC
+RS046000;CARINARNICA UŽICE
+RS046027;CI UŽICE
+RS046035;CR POŽEGA
+RS046043;CI PRIJEPOLJE
+RS046051;CR JABUKA
+RS046060;CR ŽELEZ. STAN. PRIJEPOLJE KOLOVRAT
+RS046078;CI GOSTUN
+RS046086;CR BAJINA BAŠTA
+RS046094;CI KOTROMAN
+RS046108;CI UVAC
+RS046124;CR SLOBODNA ZONA UŽICE
+RS046159;CR SLOBODNA ZONA PRIBOJ
+SE000050;MALMÖ TULLVERKET
+SE001033;HAPARANDA
+SE003033;ARLANDA TULLVERKET
+SE004134;NORRKÖPING TULLVERKET
+SE009251;Tullverket
+SE010332;TÄRNABY TULLVERKET
+SE010333;BJÖRNFJELL TOLLSTED
+SE010334;JUNKERDAL TOLLSTED
+SE020342;STORLIEN TULLVERKET
+SE020344;VAULDALEN TOLLSTED
+SE020423;IDRE
+SE060335;HÅN TULLVERKET
+SE060340;SVINESUND TOLLSTED
+SE060341;ÖRJE TOLLSTED
+SE092714;Stockholm-Arlanda Tullverket
+SE303400;STOCKHOLM TULLVERKET
+SE603303;GÖTEBORG TULLVERKET
+SE603340;Tullverket Svinesund
+SE603342;STRÖMSTAD TULLVERKET
+SE603360;EDA TULLVERKET
+SE603362;ÖSTBY TOLLSTED
+SE603363;ÅSNES TOLLSTED
+SE900001;SKATTEVERKET STORFÖRETAGSSKATTEKONT
+SEBGP203;Wallhamn
+SEGBG200;Göteborg
+SEGBP201;Halmstad
+SEGBP202;Kristinehamn
+SEGBP205;Vargön-Vänersborg
+SEGBP206;Vänersborg
+SEGBP207;Uddevalla
+SEMAO300;Malmö
+SEMAP301;Helsingborg
+SEMAP302;Trelleborg
+SEMAP303;Ystad
+SEMAP304;Simrishamn
+SEMAP305;Åhus
+SEMAP306;Karlshamn
+SEMAP307;Karlskrona
+SEMAP308;Kalmar
+SEMAP309;Oskarshamn
+SEMAP310;Sölvesborg
+SEMAP311;Västervik
+SESGP204;Varberg
+SESTH100;Stockholm
+SESTP012;Kapellskär
+SESTP101;Norrköping
+SESTP102;Kappelskär
+SESTP103;Södertälje
+SESTP104;Nynäshamn
+SESTP105;Sundsvall
+SESTP106;Grisslehamn-Norrtälje
+SESTP107;Hallstavik-Norrtälje
+SESTP108;Gävle
+SESTP109;Husum-Örnsköldsvik
+SESTP110;Härnösand
+SESTP111;Iggesund-Hudiksvall
+SESTP112;Oxelösund
+SESTP113;Piteå
+SESTP114;Skelleftehamn
+SESTP115;Umeå/Holmsund
+SESTP116;Lugnvik-Kramfors
+SESTP117;Västerås
+SESTP118;Domsjö-Örnsköldsvik
+SESTP122;Ala
+SESTP123;Rönnskär
+SESTP124;Tunadal
+SESTP125;Visby
+SESTP126;Norvik
+SI000010;GENERALNI FINANČNI URAD
+SI001000;LJUBLJANA
+SI001026;KRANJ
+SI001034;LETALIŠČE BRNIK
+SI001042;POŠTNIH POŠILJK
+SI001050;NOVO MESTO
+SI001115;METLIKA
+SI001123;OBREŽJE
+SI001800;ODDELEK ZA TROŠARINE LJUBLJANA
+SI001850;ODDELEK ZA TROŠARINE NOVO MESTO
+SI001913;LJUBLJANA
+SI002006;CELJE
+SI002022;CELJE
+SI002800;ODDELEK ZA TROŠARINE CELJE
+SI003001;NOVO MESTO
+SI003053;DRAVOGRAD
+SI003800;ODDELEK ZA TROŠARINE DRAVOGRAD
+SI003850;ODDELEK ZA TROŠARINE OBREŽJE
+SI004009;MURSKA SOBOTA
+SI004017;MURSKA SOBOTA
+SI004800;ODDELEK ZA TROŠARINE MURSKA SOBOTA
+SI005001;KRANJ
+SI005080;JESENICE
+SI005800;SEKTOR ZA TROŠARINE, OD CBAM KRANJ
+SI006001;KOPER
+SI006036;KOPER
+SI006044;LUKA KOPER
+SI006090;OBMORSKI MEJNI PREHOD PIRAN
+SI006170;MEJNI PREHOD LETALIŠČE PORTOROŽ
+SI006800;ODDELEK ZA TROŠARINE KOPER
+SI007008;MARIBOR
+SI007040;MEJNI PREHOD LETALIŠČE MARIBOR
+SI007067;MARIBOR
+SI007075;GRUŠKOVJE
+SI007800;ODDELEK ZA TROŠARINE MARIBOR
+SI008004;NOVA GORICA
+SI008005;CENTRAL TRANSIT OFFICE
+SI008071;IDRIJA
+SI008128;VRTOJBA
+SI008800;ODDELEK ZA TROŠARINE NOVA GORICA
+SI009043;SEŽANA
+SK100000;FINANČNÉ RIADITEĽSTVO SR
+SK500000;Colný kriminálny úrad SR
+SK510000;CÚ - BANSKÁ BYSTRICA
+SK516400;BANSKÁ BYSTRICA
+SK517200;LUČENEC NS
+SK517500;JESENSKÉ
+SK517700;Zvolen NS
+SK519000;SCÚ Banská Bystrica
+SK519200;SCÚ Lučenec
+SK520000;CÚ - BRATISLAVA
+SK523400;Oddelenie špecialných technológií
+SK524200;BRATISLAVA - LETISKO
+SK525100;Bratislava - Pošta
+SK526400;BRATISLAVA - PRÍSTAV
+SK526700;BRATISLAVA Jonáša
+SK527400;BRATISLAVA MILETIČOVA
+SK528000;SCÚ Bratislava
+SK528400;SCÚ Bratislava - centrála
+SK530000;CÚ - MICHALOVCE
+SK531100;ČIERNA NAD TISOU -ŽELEZNICA A
+SK531102;ČIERNA NAD TISOU-ŠIROKÝ ROZCHOD "C"
+SK531103;ČIERNA NAD TISOU - TKD DOBRÁ
+SK531400;MAŤOVCE - ŽELEZNICA
+SK532100;VYŠNÉ NEMECKÉ
+SK532300;UBĽA
+SK536100;MICHALOVCE
+SK536600;Michalovce Plynárenská
+SK539000;SCÚ Michalovce
+SK560000;CÚ - KOŠICE
+SK564100;KOŠICE - LETISKO
+SK565100;KOŠICE POŠTA
+SK565200;KOŠICE
+SK565300;Košice - Haniska
+SK565301;PCÚ Košice Haniska - pracovisko ŠRT
+SK566500;ROŽŇAVA
+SK567100;SPIŠSKÁ NOVÁ VES
+SK569000;SCÚ Košice
+SK580000;CÚ - Trnava
+SK586100;DUNAJSKÁ STREDA
+SK586101;DUNAJSKÁ STREDA - METRANS
+SK586400;TRNAVA
+SK586500;SENICA
+SK586501;Senica - Skalica
+SK587100;GALANTA
+SK587300;SKALICA
+SK587400;TRNAVA
+SK588000;SCÚ Senica
+SK589100;SCÚ Veľký Meder
+SK600000;CÚ - ŽILINA
+SK606300;MARTIN
+SK606500;ČADCA
+SK606900;ŽILINA - NS
+SK607300;LIPTOVSKÝ MIKULÁŠ
+SK607600;TRSTENÁ
+SK607700;RUŽOMBEROK
+SK607800;ŽILINA
+SK609000;SCÚ Žilina
+SK609200;SCÚ Trstená
+SK610000;CÚ - NITRA
+SK615500;PCÚ Komárno
+SK615700;LEVICE
+SK615800;NOVÉ ZÁMKY - NS
+SK615801;PCÚ Nové Zámky - pracovisko Komárno
+SK616300;TOPOĽČANY
+SK616500;NITRA
+SK618200;NITRA PRIEMYSELNÁ
+SK619000;SCÚ Nitra
+SK620000;CÚ - PREŠOV
+SK624600;POPRAD
+SK626200;HUMENNÉ
+SK626300;PREŠOV NS
+SK626500;SVIDNÍK
+SK627200;STARÁ ĽUBOVŇA
+SK627300;POPRAD
+SK629000;SCÚ Prešov
+SK629200;SCÚ Poprad
+SK629300;SCÚ Bardejov
+SK660000;CÚ - TRENČÍN
+SK666100;TRENČÍN KASÁRENSKÁ
+SK666300;NOVÉ MESTO NAD VÁHOM
+SK666500;PÚCHOV
+SK666700;PRIEVIDZA
+SK667100;ILAVA
+SK667200;Bánovce nad Bebravou
+SK667300;TRENČÍN K VÝSTAVISKU
+SK668000;SCÚ Trenčín
+SK668500;SCÚ Púchov
+SK990000;Úrad pre vybrané hosp. subjekty
+SM000001;Ufficio Tributario Rep. San Marino
+SM000002;Ufficio Tributario Rep. San Marino
+SM000008;Ufficio Tributario Rep. San Marino
+SM000009;Ufficio Tributario Rep. San Marino
+TR000400;Gümrükler Genel Müdürlüğü
+TR040001;Gürbulak Güm. Tic. Bölge Müdürlüğü
+TR041500;DOĞUBEYAZIT GÜMRÜK MÜDÜRLÜĞÜ
+TR041600;GÜRBULAK GÜMRÜK MÜDÜRLÜĞÜ
+TR041700;ERZURUM GÜMRÜK MÜDÜRLÜĞÜ
+TR041800;DİLUCU GÜMRÜK MÜDÜRLÜĞÜ
+TR041900;KARS GÜMRÜK MÜDÜRLÜĞÜ
+TR042200;IĞDIR GÜMRÜK MÜDÜRLÜĞÜ
+TR060000;ORTA ANADOLU GÜMRÜK VE TİCARET BM
+TR060200;ESENBOĞA GÜMRÜK MÜDÜRLÜĞÜ
+TR060500;KONYA GÜMRÜK MÜDÜRLÜĞÜ
+TR060600;KAYSERİ GÜMRÜK MÜDÜRLÜĞÜ
+TR060700;ÜRGÜP GÜMRÜK MÜDÜRLÜĞÜ
+TR061000;AKSARAY GÜMRÜK MÜDÜRLÜĞÜ
+TR061300;KIRIKKALE O.A.R. GÜMRÜK MÜDÜRLÜĞÜ
+TR061500;ANKARA GAR GÜMRÜK MÜDÜRLÜĞÜ
+TR061600;ANKARA GÜMRÜK MÜDÜRLÜĞÜ
+TR062100;KARAMAN GÜMRÜK MÜDÜRLÜĞÜ
+TR062200;KIRŞEHİR GÜMRÜK MÜDÜRLÜĞÜ
+TR062300;NİĞDE GÜMRÜK MÜDÜRLÜĞÜ
+TR062400;KAYSERİ SERBEST BÖLGE MÜDÜRLÜĞÜ
+TR062500;KONYA EREĞLİ GÜMRÜK MÜDÜRLÜĞÜ
+TR070000;BATI AKDENİZ GÜMRÜK VE TİCARET BM
+TR070100;ANTALYA GÜMRÜK MÜDÜRLÜĞÜ
+TR070200;ANTALYA HAVALİMANI GÜMRÜK MÜDÜRLÜĞÜ
+TR070300;ANTALYA SERBEST BÖLGE GÜMRÜK MDR
+TR070400;ALANYA GÜMRÜK MÜDÜRLÜĞÜ
+TR070500;KAŞ GÜMRÜK MÜDÜRLÜĞÜ
+TR070600;FİNİKE GÜMRÜK MÜDÜRLÜĞÜ
+TR070700;ISPARTA GÜMRÜK MÜDÜRLÜĞÜ
+TR070800;DALAMAN HAVALİMANI GÜMRÜK MÜDÜRLÜĞÜ
+TR070900;FETHİYE GÜMRÜK MÜDÜRLÜĞÜ
+TR071000;BODRUM GÜMRÜK MÜDÜRLÜĞÜ
+TR071300;MİLAS HAVALİMANI GÜMRÜK MÜDÜRLÜĞÜ
+TR071400;MARMARİS GÜMRÜK MÜDÜRLÜĞÜ
+TR080000;KAÇKAR GÜMRÜK VE TİCARET BÖLGE MÜD.
+TR080100;HOPA GÜMRÜK MÜDÜRLÜĞÜ
+TR080200;SARP GÜMRÜK MÜDÜRLÜĞÜ
+TR080300;AKTAŞ GÜMRÜK MÜDÜRLÜĞÜ
+TR080400;TÜRKGÖZÜ GÜMRÜK MÜDÜRLÜĞÜ
+TR080500;RİZE GÜMRÜK MÜDÜRLÜĞÜ
+TR160000;ULUDAĞ GÜMRÜK VE TİCARET BM
+TR160100;BURSA GÜMRÜK MÜDÜRLÜĞÜ
+TR160200;MUDANYA GÜMRÜK MÜDÜRLÜĞÜ
+TR160400;GEMLİK GÜMRÜK MÜDÜRLÜĞÜ
+TR160600;BANDIRMA GÜMRÜK MÜDÜRLÜĞÜ
+TR160700;ESKİŞEHİR GÜMRÜK MÜDÜRLÜĞÜ
+TR161200;BALIKESİR GÜMRÜK MÜDÜRLÜĞÜ
+TR161500;YALOVA GÜMRÜK MÜDÜRLÜĞÜ
+TR161600;AYVALIK GÜMRÜK MÜDÜRLÜĞÜ
+TR161700;İNEGÖL GÜMRÜK MÜDÜRLÜĞÜ
+TR161900;KÜTAHYA GÜMRÜK MÜDÜRLÜĞÜ
+TR162100;BOZÜYÜK GÜMRÜK MÜDÜRLÜĞÜ
+TR210000;İPEKYOLU GÜMRÜK VE TİCARET BM
+TR210100;DİYARBAKIR GÜMRÜK MÜDÜRLÜĞÜ
+TR210200;MARDİN GÜMRÜK MÜDÜRLÜĞÜ
+TR210300;NUSAYBİN GÜMRÜK MÜDÜRLÜĞÜ
+TR210400;HABUR GÜMRÜK MÜDÜRLÜĞÜ
+TR210500;BATMAN GÜMRÜK MÜDÜRLÜĞÜ
+TR210600;SİLOPİ GÜMRÜK MÜDÜRLÜĞÜ
+TR220000;TRAKYA GÜMRÜK VE TİCARET BM
+TR220100;KAPIKULE YOLCU SALONU GÜMRÜK MÜD
+TR220200;KAPIKULE TIR GÜMRÜK MÜDÜRLÜĞÜ
+TR220400;KAPIKULE GAR GÜMRÜK MÜDÜRLÜĞÜ
+TR220500;İPSALA GÜMRÜK MÜDÜRLÜĞÜ
+TR220600;UZUNKÖPRÜ GÜMRÜK MÜDÜRLÜĞÜ
+TR220700;PAZARKULE GÜMRÜK MÜDÜRLÜĞÜ
+TR220800;DEREKÖY GÜMRÜK MÜDÜRLÜĞÜ
+TR221300;HAMZABEYLİ GÜMRÜK MÜDÜRLÜĞÜ
+TR270000;GAP GÜMRÜK VE TİCARET BM
+TR270100;GAZİANTEP GÜMRÜK MÜDÜRLÜĞÜ
+TR270200;İSLAHİYE GÜMRÜK MÜDÜRLÜĞÜ
+TR270300;ÖNCÜPINAR GÜMRÜK MÜDÜRLÜĞÜ
+TR270400;ÇOBANBEY GÜMRÜK MÜDÜRLÜĞÜ
+TR270600;AKÇAKALE GÜMRÜK MÜDÜRLÜĞÜ
+TR270900;ŞANLIURFA GÜMRÜK MÜDÜRLÜĞÜ
+TR271000;KARKAMIŞ GÜMRÜK MÜDÜRLÜĞÜ
+TR271100;GAZİANTEP HAVALİMANI GÜMRÜK MDR
+TR271200;ADIYAMAN GÜMRÜK MÜDÜRLÜĞÜ
+TR271300;NİZİP GÜMRÜK MÜDÜRLÜĞÜ
+TR310000;DOĞU AKDENİZ GÜMRÜK VE TİCARET BM
+TR310100;İSKENDERUN GÜMRÜK MÜDÜRLÜĞÜ
+TR310400;CİLVEGÖZÜ GÜMRÜK MÜDÜRLÜĞÜ
+TR310500;YAYLADAĞI GÜMRÜK MÜDÜRLÜĞÜ
+TR310600;İSDEMİR GÜMRÜK MÜDÜRLÜĞÜ
+TR310800;ANTAKYA GÜMRÜK MÜDÜRLÜĞÜ
+TR311200;OSMANİYE GÜMRÜK MÜDÜRLÜĞÜ
+TR330000;ORTA AKDENİZ GÜMRÜK VE TİCARET BM
+TR330100;MERSİN GÜMRÜK MÜDÜRLÜĞÜ
+TR330500;MERSİN SERBEST BÖLGE GÜMRÜK MDR
+TR330600;MERSİN AKARYAKIT GÜMRÜK MÜDÜRLÜĞÜ
+TR330700;TAŞUCU GÜMRÜK MÜDÜRLÜĞÜ
+TR330900;ADANA GÜMRÜK MÜDÜRLÜĞÜ
+TR331000;İNCİRLİK GÜMRÜK MÜDÜRLÜĞÜ
+TR331400;BOTAŞ GÜMRÜK MÜDÜRLÜĞÜ
+TR331500;YUMURTALIK SERBEST BÖLGE GÜMRÜK MDR
+TR331800;Çukurova Havalimanı GM
+TR331900;GÖLOVASI GÜMRÜK MÜDÜRLÜĞÜ
+TR340000;İSTANBUL GÜMRÜK VE TİCARET BM
+TR340100;ATATURK HAVA LİM. YOL. SAL. GÜM.MÜD
+TR340300;ATATÜRK HAVALİMANI KARGO GÜMRÜK MDR
+TR340600;İSTANBUL POSTA GÜMRÜK MÜDÜRLÜĞÜ
+TR340700;BEYLİKDÜZÜ AKARYAKIT GÜMRÜK MÜDÜR.
+TR340800;KARAKÖY YOLCU SALONU GÜMRÜK MÜD
+TR340900;HAYDARPAŞA GÜMRÜK MÜDÜRLÜĞÜ
+TR341200;ERENKÖY GÜMRÜK MÜDÜRLÜĞÜ
+TR341300;MURATBEY GÜMRÜK MÜDÜRLÜĞÜ
+TR341453;İSTANBUL HAVALİMANI GÜMRÜK MÜDÜRLÜĞ
+TR341454;İSTANBUL HAVALİMANI YOLCU SALONU GM
+TR342000;TRAKYA SERBEST BÖLGE GÜMRÜK MDR
+TR342200;İSTANBUL END. VE TIC. SERBEST BÖLGE
+TR342400;YEŞİLKÖY GÜMRÜK MÜDÜRLÜĞÜ
+TR342800;İSTANBUL İHTİSAS SERBEST BÖLGE
+TR343100;AMBARLI GÜMRÜK MÜDÜRLÜĞÜ
+TR343200;SABİHA GÖKÇEN GÜMRÜK MÜDÜRLÜĞÜ
+TR343300;ZEYTİNBURNU GÜMRÜK MÜDÜRLÜĞÜ
+TR343400;PENDİK GÜMRÜK MÜDÜRLÜĞÜ
+TR343500;HALKALI GAR GÜMRÜK MÜDÜRLÜĞÜ
+TR350000;EGE GÜMRÜK VE TİCARET BM
+TR350300;İZMİR GÜMRÜK MÜDÜRLÜĞÜ
+TR350500;İZMİR YOLCU SALONU GÜMRÜK MÜDÜRLÜĞÜ
+TR350700;ADNAN MENDERES GÜMRÜK MÜDÜRLÜĞÜ
+TR350900;DİKİLİ GÜMRÜK MÜDÜRLÜĞÜ
+TR351000;ÇEŞME GÜMRÜK MÜDÜRLÜĞÜ
+TR351100;FOÇA GÜMRÜK MÜDÜRLÜĞÜ
+TR351700;MANİSA GÜMRÜK MÜDÜRLÜĞÜ
+TR351800;KUŞADASI GÜMRÜK MÜDÜRLÜĞÜ
+TR351900;ALİAĞA GÜMRÜK MÜDÜRLÜĞÜ
+TR352100;DENİZLİ GÜMRÜK MÜDÜRLÜĞÜ
+TR352200;EGE SERBEST BÖLGE GÜMRÜK MDR
+TR352800;UŞAK GÜMRÜK MÜDÜRLÜĞÜ
+TR352900;AFYONKARAHİSAR GÜMRÜK MÜDÜRLÜĞÜ
+TR353100;İZMİR SERBEST BÖLGE GÜMRÜK MDR
+TR353200;İZMİR TIR GÜMRÜK MÜDÜRLÜĞÜ
+TR353300;ALAŞEHİR GÜMRÜK MÜDÜRLÜĞÜ
+TR353400;AYDIN GÜMRÜK MÜDÜRLÜĞÜ
+TR410000;DOĞU MARMARA GÜMRÜK VE TİCARET BM
+TR410100;İZMİT GÜMRÜK MÜDÜRLÜĞÜ
+TR410300;DERİNCE GÜMRÜK MÜDÜRLÜĞÜ
+TR410500;DİLOVASI GÜMRÜK MÜDÜRLÜĞÜ
+TR410700;SAKARYA GÜMRÜK MÜDÜRLÜĞÜ
+TR410800;KARASU GÜMRÜK MÜDÜRLÜĞÜ
+TR411300;GEBZE GÜMRÜK MÜDÜRLÜĞÜ
+TR411400;KÖRFEZ PETROKİMYA GÜMRÜK MÜDÜRLÜĞÜ
+TR411500;KARADENİZ EREĞLİ GÜMRÜK MÜDÜRLÜĞÜ
+TR411600;ZONGULDAK GÜMRÜK MÜDÜRLÜĞÜ
+TR411700;KARABÜK GÜMRÜK MÜDÜRLÜĞÜ
+TR411800;BARTIN GÜMRÜK MÜDÜRLÜĞÜ
+TR411900;BOLU GÜMRÜK MÜDÜRLÜĞÜ
+TR440000;FIRAT GÜMRÜK VE TİCARET BM
+TR440100;MALATYA GÜMRÜK MÜDÜRLÜĞÜ
+TR440200;KAHRAMANMARAŞ GÜMRÜK MÜDÜRLÜĞÜ
+TR440300;ELAZIĞ GÜMRÜK MÜDÜRLÜĞÜ
+TR440400;SİVAS GÜMRÜK MÜDÜRLÜĞÜ
+TR440500;BİNGÖL GÜMRÜK MÜDÜRLÜĞÜ
+TR550000;ORTA KARADENİZ GÜMRÜK VE TİCARET BM
+TR550100;SAMSUN GÜMRÜK MÜDÜRLÜĞÜ
+TR550200;ORDU GÜMRÜK MÜDÜRLÜĞÜ
+TR550300;ÜNYE GÜMRÜK MÜDÜRLÜĞÜ
+TR550700;ÇORUM GÜMRÜK MÜDÜRLÜĞÜ
+TR551000;AMASYA GÜMRÜK MÜDÜRLÜĞÜ
+TR551100;İNEBOLU GÜMRÜK MÜDÜRLÜĞÜ
+TR551200;SİNOP GÜMRÜK MÜDÜRLÜĞÜ
+TR551300;ORDU-GİRESUN HAVALİMANI GÜM. MÜD.
+TR590000;BATI MARMARA GÜMRÜK VE TİCARET BM
+TR590100;TEKİRDAĞ GÜMRÜK MÜDÜRLÜĞÜ
+TR590200;ÇORLU HAVALİMANI GÜMRÜK MÜDÜRLÜĞÜ
+TR590300;AVRUPA SERBEST BÖLGE GÜMRÜK MDR
+TR590400;ÇERKEZKÖY GÜMRÜK MÜDÜRLÜĞÜ
+TR590500;ÇANAKKALE GÜMRÜK MÜDÜRLÜĞÜ
+TR590800;BİGA GÜMRÜK MÜDÜRLÜĞÜ
+TR590900;MARMARAEREĞLİSİ GÜMRÜK MÜDÜRLÜĞÜ
+TR610000;DOĞU KARADENİZ GÜMRÜK VE TİCARET BM
+TR610100;TRABZON GÜMRÜK MÜDÜRLÜĞÜ
+TR610400;GİRESUN GÜMRÜK MÜDÜRLÜĞÜ
+TR650000;DOĞU ANADOLU GÜMRÜK VE TİCARET BM
+TR650800;VAN GÜMRÜK MÜDÜRLÜĞÜ
+TR650900;ESENDERE GÜMRÜK MÜDÜRLÜĞÜ
+TR651000;KAPIKÖY GÜMRÜK MÜDÜRLÜĞÜ
+TR651300;YÜKSEKOVA GÜMRÜK MÜDÜRLÜĞÜ
+TR651500;ÜZÜMLÜ GÜMRÜK MÜDÜRLÜĞÜ
+UA100000;Київська митниця
+UA100040;ПП Бориспіль МП Бориспіль
+UA100060;ВМО 1 МП Вишневе
+UA100070;ВМО 2 МП Вишневе
+UA100100;ВМО 1 МП Західний
+UA100110;ВМО 2 МП Західний
+UA100120;ВМО 3 МП Західний
+UA100130;ВМО 4 МП Західний
+UA100140;ВМО 1 МП Київ- центральний
+UA100150;ПП Річпорт МП Київ-центральний
+UA100160;ВМО 3 МП Київ-центральний
+UA100180;ВМО 1 МП Ліски
+UA100190;ВМО 2 МП Ліски
+UA100200;ВМО 3 МП Ліски
+UA100210;ВМО 4 МП Ліски
+UA100230;ВМО 1 МП Південний
+UA100240;ВМО 2 МП Південний
+UA100250;ВМО 3 МП Південний
+UA100260;СМО 1 МП Південний
+UA100270;СМО 2 МП Південний
+UA100290;ВМО 1 МП Спеціалізований
+UA100300;ВМО 2 МП Спеціалізований
+UA100310;ВМО 3 МП Спеціалізований
+UA100320;ВМО 1 МП Столичний
+UA100330;ВМО 2 МП Столичний
+UA100340;ВМО 1 МП Східний
+UA100350;ВМО 2 МП Східний
+UA100360;ВМО 3 МП Східний
+UA100370;МП УкрПошта
+UA100380;ВМО 1 МП Чайки
+UA100390;ВМО 2 МП Чайки
+UA100400;СМО 1 МП Чайки
+UA100410;СМО 2 МП Чайки
+UA100430;ВМО 3 МП Вишневе
+UA100440;ВМО 4 МП Вишневе
+UA100450;СМО 1 МП Ліски
+UA101000;Житомирська митниця
+UA101020;ВМО 1 МП Житомир
+UA101030;ВМО 3 МП Житомир
+UA101040;ВМО 2 МП Житомир
+UA101070;ВМО 1 МП Північний
+UA101080;ВМО 2 МП Північний
+UA101090;МП Звягель
+UA101130;ВМО 3 МП Північний
+UA101150;ВМО 4 МП Північний
+UA102000;Чернігівська митниця
+UA102020;МП Козелець
+UA102030;СМО МП Козелець
+UA102080;ВМО 1 МП Прилуки
+UA102090;ВМО 2 МП Прилуки
+UA102100;СМО 2 МП Прилуки
+UA102110;СМО 1 МП Прилуки
+UA102160;ВМО 1 МП Сновськ
+UA102170;ПК на станції Чернігів
+UA102210;МП Чернігів
+UA102220;ВМО 2 МП Сновськ
+UA110000;Південно-східна митниця
+UA110020;МП Кам'янське
+UA110030;СМО 1 МП Кам'янське
+UA110040;СМО 2 МП Кам'янське
+UA110050;МП Самар
+UA110060;СМО 1 МП Самар
+UA110070;ВМО 1 МП Кривий Ріг
+UA110080;ВМО 2 МП Кривий Ріг
+UA110090;ВМО 3 МП Кривий Ріг
+UA110110;МП Ліски
+UA110120;МП Нікополь
+UA110130;ВМО 1 МП Слобожанський
+UA110140;ВМО 2 МП Слобожанський
+UA110150;МП Дніпро-правобережний
+UA110180;СМО 1 МП Слобожанський
+UA112000;Запорізька митниця
+UA112030;МП Запоріжжя-аеропорт
+UA112080;МП Запоріжжя
+UA120000;Державна митна служба України
+UA204000;Рівненська митниця
+UA204020;ВМО 1 МП Рівне
+UA204030;ВМО 2 МП Рівне
+UA204040;СМО 1 МП Рівне
+UA204060;МП Сарни
+UA204080;МП Дубно
+UA204130;ВМО 3 МП Рівне
+UA204140;СМО 2 МП Рівне
+UA204150;ВМО 4 МП Рівне
+UA205000;Волинська митниця
+UA205020;ПП Ягодин-Дорогуск ВМО 3-6
+UA205030;ВМО 1 МП Ягодин
+UA205040;ПП Ягодин-Дорогуск ВМО 2 МП Ягодин
+UA205050;ВМО 3 МП Ковель
+UA205080;ВМО 1 МП Володимир
+UA205090;ПП Володимир-Волинський-Хрубешув
+UA205100;ВМО 3 МП Володимир
+UA205110;ПП Устилуг-Зосин ВМО 1-4 МП Устилуг
+UA205140;ВМО 1 МП Луцьк
+UA205150;ВМО 2 МП Луцьк
+UA205170;ВМО 3 МП Луцьк
+UA205180;ВМО 2 МП Ковель
+UA205190;ВМО 1 МП Ковель
+UA205200;ВМО 4 МП Ковель
+UA205210;ВМО 7 МП Ягодин
+UA206000;Івано-Франківська митниця
+UA206020;ВМО 2 МП Прикарпаття
+UA206030;ВМО 3 МП Прикарпаття
+UA206050;ВМО 1 МП Прикарпаття
+UA206060;МП Калуш
+UA206070;МП Долина
+UA206080;МП Коломия
+UA209000;Львівська митниця
+UA209030;ПП Краківець-Корчова
+UA209040;ПП Шегині-Медика МП Мостиська
+UA209050;ПП Мостиська-Пшемисль
+UA209060;ПП Рава-Руська-Хребенне
+UA209070;ПП Рава-Руська-Хребенне, Верхрата
+UA209080;ПП Смільниця-Кросценко МП Смільниця
+UA209090;ПП Грушів-Будомєж
+UA209100;ПП Угринів-Долгобичув МП Угринів
+UA209110;ВМО 2 МП Львів-південний
+UA209130;ВМО 3 МП Львів-північний
+UA209140;ВМО 4 МП Львів-північний
+UA209150;ВМО 5 МП Львів-північний
+UA209160;ВМО 2 МП Львів-північний
+UA209170;ВМО 1 МП Городок
+UA209180;ВМО 2 МП Городок
+UA209190;ВМО 3 МП Городок
+UA209200;ВМО 4 МП Городок
+UA209210;ВМО 1 МП Львів-Поштовий
+UA209230;ВМО 1 МП Львів-північний
+UA209250;ВМО 5 МП Мостиська
+UA209260;ВМО 3 МП Львів-південний
+UA209270;ВМО 5 МП Городок
+UA209280;ВМО 2 МП Львів-Поштовий
+UA305000;Закарпатська митниця
+UA305020;ПП Чоп-Захонь, Чоп-Чієрна над Тисою
+UA305030;ПП Чоп-Захонь, Чоп-Чієрна над Тисою
+UA305050;ПК Батєве ПП Саловка-Еперєшке
+UA305060;ПП Чоп-Захонь МП Тиса
+UA305090;ПП Ужгород-Вишнє-Нємецьке ВМО 1-4
+UA305100;ПП Малий Березний-Убля
+UA305110;ВМО 1 МП Виноградів
+UA305120;ВМО 2 МП Виноградів
+UA305130;ВМО 1,4 МП Ужгород-вантажний
+UA305140;ВМО 3 МП Ужгород-вантажний
+UA305150;ВМО 2 МП Ужгород-вантажний
+UA305160;ВМО 1 МП Мукачево
+UA305170;ВМО 2 МП Мукачево
+UA305180;СМО 1 МП Мукачево
+UA305190;ПП Павлове-Матьовце ПК Ужгород
+UA305200;ПП Лужанка-Берегшурань МП Астей
+UA305230;ПП Вилок-Тісабеч ВМО 1-4 МП Вилок
+UA305240;ПП Дякове-Халмеу ВМО 1-4 МП Дякове
+UA305250;ПП Дяково-Халмеу ВМО 5 МП Дякове
+UA305270;ВМО 3 МП Виноградів
+UA305290;ВМО 5 МП Ужгород-вантажний
+UA305350;ПП Велика Паладь-Надьгодош
+UA400000;Хмельницька митниця
+UA400020;МП Кам'янець-Подільський
+UA400030;МП Славута
+UA400040;ВМО 1 МП Хмельницький
+UA400050;СМО 1 МП Хмельницький
+UA400070;ВМО 2 МП Хмельницький
+UA401000;Вінницька митниця
+UA401020;ВМО 1 МП Вінниця
+UA401030;ВМО 2 МП Вінниця
+UA401050;ВМО Вінниця
+UA401060;МП Гайсин
+UA401080;ПП Могилів-Подільський-Отач
+UA401090;ПП Могилів-Подільський-Волчинець
+UA401100;ПП Брониця-Унгурь ВМО 4 МП Дністер
+UA401110;МП Пішанка
+UA401160;ВМО 1 МП Дністер
+UA403000;Тернопільська митниця
+UA403020;ВМО 1 МП Тернопіль
+UA403030;ВМО 2 МП Тернопіль
+UA403040;ВМО 4 МП Тернопіль
+UA403060;МП Чортків
+UA403070;ВМО 3 МП Тернопіль
+UA408000;Чернівецька митниця
+UA408020;ВМО 1 МП Чернівці
+UA408040;ВМО 3 МП Чернівці
+UA408050;ПП Порубне-Сірет ВМО 1-2
+UA408060;ПП Вадул-Сірет ВМО 3 МП Вадул-Сірет
+UA408070;ПП Мамалига-Крива ВМО 1 МП Мамалмга
+UA408080;ПП Мамалига-Крива ВМО 2 МП Мамалмга
+UA408090;ПП Кельменці-Ларга ВМО 1
+UA408100;ПК Ларга ПП Кельменці-Ларга ВМО 2
+UA408110;ПП Россошани-Брічень ВМО 3
+UA408120;ПП Сокиряни-Окниця ВМО 4
+UA408130;ПП Сокиряни-Окниця ВМО 5
+UA408140;ПП Вашківці-Гріменкеуць ВМО 6
+UA408150;ПП Дяківці-Раковець МП Дяківці
+UA408160;ПП Красноїльськ-Вікову де Сус
+UA408170;СМО 1 МП Чернівці
+UA500000;Одеська митниця
+UA500020;ПП Одеський морський порт ВМО 1
+UA500040;ПП Одеський морський порт ВМО 3
+UA500050;ПП Одеський морський порт ВМО 4
+UA500060;ПП Одеський морський порт ВМО 2
+UA500080;ВМО 4 МП Чорноморськ
+UA500090;ПП Чорноморський порт ВМО 3
+UA500100;ПП Чорноморський порт ВМО 2
+UA500110;ПП Чорноморський рибний порт
+UA500120;ПП Чорноморський судноремонт. завод
+UA500130;ПК Визирка ВМО 1 МП Південний порт
+UA500140;ПП Морський порт Південний ВМО 2
+UA500160;ПП Старокозаче-Тудора
+UA500170;ПП Маяки-Удобне-Паланка ВМО 1
+UA500180;ПП Серпневе 1-Басараб'яска ВМО 2
+UA500190;ПП Білгород-Дністровський порт
+UA500200;ПП Малоярославець 1–Чадир-Лунга
+UA500210;ПП Лісне-Сеіць ВМО 2
+UA500220;ВМО 4 МП Дністровський
+UA500310;ПП Кучурган-Новосавицьке
+UA500350;ВМО 5 МП Дністровський
+UA500370;ПП Ізмаїльський морський порт ВМО 1
+UA500380;ПП Рені-Джюрджюлешть ВМО 4
+UA500390;ВМО 3 МП Придунайський
+UA500400;ПП Табаки-Мирне ВМО 2
+UA500410;ПП Усть-Дунайський морський порт
+UA500420;ПП Орлівка ВМО 5 МП Придунайський
+UA500430;ПП Виноградівка-Вулкенєшть ВМО 2
+UA500440;ПП Долинське-Чішмікіой ВМО 4
+UA500450;ПП Рені Джюрджюлешть ВМО 3
+UA500460;ПП Ренійський морський порт ВМО 3
+UA500470;ПП Нові Троянди-Чадир-Лунга ВМО 2
+UA500480;ПП Фрікацей-Етулія ВМО 3
+UA500490;ПК Одеса-Ліски ВМО 1
+UA500500;ВМО 2 МП Одеса-внутрішній
+UA500520;ВМО 3 МП Одеса-внутрішній
+UA500530;СМО 1 МП Придунайський
+UA500540;ВМО 5 МП Чорноморськ
+UA500550;МП Подільськ
+UA500570;ПП Серпневе 1-Басараб'яска ВМО 2
+UA500580;ВМО 6 МП Чорноморськ
+UA500590;СМО 1 МП Одеса-внутрішній
+UA500600;МП Міжнародний аеропорт Одеса
+UA504000;Південна митниця
+UA504070;СМО 2 МП Первомайськ
+UA504080;СМО 1 МП Первомайськ
+UA504170;ВМО 1 МП Костянтинівка
+UA504180;ВМО 2 МП Костянтинівка
+UA504190;СМО 1 МП Костянтинівка
+UA504210;МП Первомайськ
+UA805000;Сумська митниця
+UA805020;ВМО 1 МП Суми
+UA805030;ВМО 2 МП Суми
+UA805090;МП Ромни
+UA805170;МП Шостка
+UA805200;МП Конотоп
+UA806000;Полтавська митниця
+UA806020;ВМО 1 МП Полтава
+UA806040;СМО 1 МП Полтава
+UA806050;ВМО 2 МП Полтава
+UA806070;МП Кременчук
+UA806090;СМО 1 МП Полтава
+UA807000;Харківська митниця
+UA807090;ПК Харків-сортувальний
+UA807180;МП Харків-товарний
+UA807190;ВМО 2 МП Барабашово
+UA807200;ВМО 1 МП Барабашово
+UA807210;МП Бабаї
+UA807230;ВМО 2 МП Аеропорт Харків
+UA901000;Кропивницька митниця
+UA901020;ВМО 1 МП Кропивницький
+UA901030;ВМО 2 МП Кропивницький
+UA901050;МП Олександрія
+UA901060;СМО 1 МП Олександрія
+UA902000;Черкаська митниця
+UA902020;ВМО 1 МП Черкаси
+UA902040;ВМО 2 МП Черкаси
+UA902050;СМО Сміла МП Черкаси
+UA902060;СМО Богдан Логістик МП Черкаси
+UA902070;СМО Корсунь-Шевченківський
+UA902080;МП Умань
+UA902090;СМО Звенигородка МП Умань
+UA903000;Енергетична митниця
+UA903020;ВМО Київ МП Центральний
+UA903040;ВМО Коростень МП Центральний
+UA903050;ВМО Львів МП Західний
+UA903060;ВМО Калуш МП Південно-Західний
+UA903070;ВМО Мукачево МП Західний
+UA903080;ВМО Новоград-Волинський МП Західний
+UA903110;ВМО Одеса МП Південний
+UA903120;ПП Одеський порт МП Південний
+UA903150;ВМО Ізмаїл МП Південний
+UA903170;ПП Миколаївський порт МП Південний
+UA903180;ВМО Полтава МП Центральний
+UA903200;ВМО Чернівці
+UA903210;ВМО Рені МП Південний
+UA903220;ВМО Ковель МП Західний
+UA903230;СМО Вінниця МП Південно-Західний
+UA903240;ВМО Ужгород МП Західний
+UA903250;ВМО Бориспіль МП Центральний
+UA903260;ВМО Одеса вантажний МП Південний
+XI000001;NI Central Community Transit Office
+XI000002;NI PBH
+XI000003;NI AEO HMRC
+XI000014;Belfast International Airport
+XI000081;NI Auth Consignor/nees
+XI000140;George Best (Belfast City)
+XI000142;Belfast
+XI000600;NI BTI
+XI003210;Londonderry
+XI004098;NI Excise Liaison Office
+XI005160;Warrenpoint
+XI005220;Larne
+XICGU001;HMRC CCG Authorisations
+XIEORI01;NI EORI TEAM HMRC
+XIREX001;NI REX DH
+XIREX002;NI REX PBH
+XISOU001;NI DIRECT EXPORTS

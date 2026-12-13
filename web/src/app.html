@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Vamal - verificare documente de transport</title>
+<meta name="claude:search" content="Instrument de verificare a dosarelor de transport rutier: se încarcă PDF-uri și poze ale documentelor (CMR, factură, packing list, declarație vamală), câmpurile sunt citite și comparate, iar un raport arată neconcordanțele de greutate, colete, vehicul, parteneri, birouri vamale și coduri HS. Formular pe două coloane cu previzualizarea documentului și raport cu erori și avertismente.">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f4f6f8; --card: #fff; --ink: #1d2733; --muted: #5d6b7a; --line: #dde3ea;
+    --accent: #1f5fa8; --accent-soft: #e6eef8;
+    --err: #b42318; --err-soft: #fdecea; --warn: #9a6700; --warn-soft: #fff6dd;
+    --ok: #1a7f37; --ok-soft: #e7f5ec;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.45 "Segoe UI", system-ui, -apple-system, Arial, sans-serif; color: var(--ink); background: var(--bg); }
+  header { background: #12324f; color: #fff; padding: 14px 24px; display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  header h1 { margin: 0; font-size: 20px; }
+  header span { color: #b9cde2; font-size: 13px; }
+  main { max-width: 1280px; margin: 0 auto; padding: 20px 24px 60px; }
+  h2 { font-size: 16px; margin: 28px 0 10px; }
+  button, .btn { font: inherit; border: 1px solid var(--line); background: #fff; color: var(--ink); padding: 7px 12px; border-radius: 6px; cursor: pointer; }
+  button:hover, .btn:hover { border-color: var(--accent); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; padding: 10px 20px; font-size: 15px; }
+  button.primary:disabled { opacity: .5; cursor: default; }
+  button.small { padding: 2px 8px; font-size: 12px; }
+  input[type=text], select { font: inherit; padding: 5px 7px; border: 1px solid var(--line); border-radius: 5px; width: 100%; background: #fff; }
+  input[type=text]:focus, select:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+  #drop { border: 2px dashed #9fb3c8; border-radius: 10px; background: #fff; padding: 28px; text-align: center; transition: .15s; }
+  #drop.over { border-color: var(--accent); background: var(--accent-soft); }
+  #drop p { margin: 6px 0; }
+  #drop .big { font-size: 17px; font-weight: 600; }
+  .toolbar { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 14px; align-items: center; }
+  .toolbar label { color: var(--muted); font-size: 13px; display: inline-flex; gap: 6px; align-items: center; }
+  .toolbar input[type=text] { width: 70px; }
+  .privacy { color: var(--muted); font-size: 12px; margin-top: 10px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 14px; }
+  .card.highlight { box-shadow: 0 0 0 3px var(--accent); }
+  .card-head { border-radius: 10px 10px 0 0; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--line); background: #fafbfc; flex-wrap: wrap; }
+  .card-head .name { font-weight: 600; word-break: break-all; }
+  .card-head select { width: auto; }
+  .card-head .spacer { flex: 1; }
+  .badge { font-size: 12px; padding: 2px 8px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+  .badge.photo { background: var(--warn-soft); color: var(--warn); }
+  .card-body { display: grid; grid-template-columns: minmax(220px, 38%) 1fr; }
+  .card-body.noprev { grid-template-columns: 1fr; }
+  .card-body.photo { grid-template-columns: minmax(260px, 50%) 1fr; }
+  .preview .stick { position: sticky; top: 10px; }
+  .preview { padding: 12px; border-right: 1px solid var(--line); background: #f7f8fa; }
+  .preview img { max-width: 100%; border: 1px solid var(--line); border-radius: 4px; cursor: zoom-in; display: block; margin-bottom: 8px; background: #fff; }
+  .preview .note { color: var(--muted); font-size: 12px; }
+  .form { padding: 8px 14px 12px; }
+  .row { display: grid; grid-template-columns: 190px 1fr; gap: 4px 10px; padding: 5px 0; border-bottom: 1px dashed #edf0f3; align-items: start; }
+  .row:last-child { border-bottom: none; }
+  .row label { color: var(--muted); padding-top: 6px; font-size: 13px; }
+  .row .src { font-size: 11px; color: var(--muted); }
+  .hint { font-size: 12px; margin-top: 3px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .hint.diff { color: var(--err); }
+  .hint.same { color: var(--ok); }
+  .hint.info { color: var(--muted); }
+  .form .more { margin-top: 8px; }
+  .empty-note { color: var(--muted); padding: 14px; }
+  #actions { position: sticky; bottom: 0; background: linear-gradient(transparent, var(--bg) 30%); padding: 18px 0 10px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  #report .verdict { padding: 14px 18px; border-radius: 10px; font-size: 17px; font-weight: 600; margin-bottom: 12px; }
+  .verdict.err { background: var(--err-soft); color: var(--err); }
+  .verdict.warn { background: var(--warn-soft); color: var(--warn); }
+  .verdict.ok { background: var(--ok-soft); color: var(--ok); }
+  .verdict small { display: block; font-weight: 400; font-size: 13px; color: var(--ink); margin-top: 4px; }
+  .finding { background: #fff; border: 1px solid var(--line); border-left: 5px solid var(--line); border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; }
+  .finding.EROARE { border-left-color: var(--err); }
+  .finding.AVERTISMENT { border-left-color: #e0a100; }
+  .finding .meta { font-size: 12px; color: var(--muted); display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 3px; }
+  .finding .sev { font-weight: 700; }
+  .finding.EROARE .sev { color: var(--err); }
+  .finding.AVERTISMENT .sev { color: var(--warn); }
+  .finding .docs a { color: var(--accent); cursor: pointer; text-decoration: underline; margin-right: 8px; }
+  .report-actions { display: flex; gap: 8px; margin: 12px 0; flex-wrap: wrap; }
+  #modal { position: fixed; inset: 0; background: rgba(10, 20, 30, .85); display: none; align-items: center; justify-content: center; z-index: 10; flex-direction: column; gap: 10px; }
+  #modal.open { display: flex; }
+  #modal img { max-width: 94vw; max-height: 86vh; background: #fff; transition: transform .2s; }
+  #modal .bar { display: flex; gap: 8px; }
+  .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: spin 1s linear infinite; vertical-align: middle; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .muted { color: var(--muted); }
+  button.claude { background: #f3eefc; border-color: #c9b6ee; color: #4b2a8a; font-weight: 600; }
+  button.claude:hover { border-color: #6b3fc4; }
+  button.claude:disabled { opacity: .6; cursor: default; }
+  .hint.claude { color: #4b2a8a; }
+  .hint.unsure { color: var(--warn); font-weight: 600; }
+  .claude-note { margin: 0; padding: 8px 14px; background: #f7f3fd; color: #3d2470; border-bottom: 1px solid var(--line); font-size: 13px; }
+  #notice { display: none; margin: 10px 0; padding: 10px 14px; border-radius: 8px; background: var(--warn-soft); color: var(--warn); }
+  #notice.show { display: block; }
+  @media (max-width: 860px) {
+    .card-body { grid-template-columns: 1fr; }
+    .preview { border-right: none; border-bottom: 1px solid var(--line); }
+    .row { grid-template-columns: 1fr; }
+  }
+  @media print {
+    header, #intro, #docs-section, #actions, .report-actions, #modal { display: none !important; }
+    body { background: #fff; }
+    main { padding: 0; }
+    .finding { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Agent Vamal</h1>
+  <span>Verificarea concordanței documentelor de transport: greutăți, colete, vehicul, parteneri, birouri vamale, coduri HS</span>
+</header>
+<main>
+  <section id="intro">
+    <div id="drop">
+      <p class="big">Trageți aici documentele transportului</p>
+      <p class="muted">PDF-uri (facturi, packing list, declarații, CMR) și poze de la șoferi (JPG, PNG)</p>
+      <div class="toolbar">
+        <label class="btn">Alege fișiere <input id="file-input" type="file" multiple accept=".pdf,image/*,.json" hidden></label>
+        <button id="add-manual">+ Document completat manual</button>
+        <button id="load-example">Încearcă un exemplu</button>
+        <label class="btn" title="Dosar salvat anterior din această pagină sau din aplicația Java">Deschide dosar salvat (.json) <input id="json-input" type="file" accept=".json" hidden></label>
+      </div>
+      <div class="toolbar">
+        <label>Toleranță greutate <input id="tol-pct" type="text" value="0.5"> %</label>
+        <label>sau minim <input id="tol-kg" type="text" value="1"> kg</label>
+        <label class="btn" title="Lista oficială EU Customs Office List (COL): fișierul XML descărcat de pe portalul Comisiei Europene, sau un CSV cod;denumire">Lista birouri vamale (.xml / .csv) <input id="registry-input" type="file" accept=".xml,.csv,.txt" hidden></label>
+        <span id="registry-status" class="muted">Fără listă: se verifică doar formatul codurilor.</span>
+        <button id="registry-forget" hidden title="Revine la lista oficială inclusă în pagină">Uită lista încărcată</button>
+      </div>
+      <p class="privacy" id="privacy-local">Totul rulează în acest browser. Documentele nu sunt trimise nicăieri și nu este folosit niciun serviciu AI.</p>
+      <p class="privacy" id="privacy-claude" hidden>Citirea și verificarea rulează în browser. Un document ajunge la Claude (prin contul dumneavoastră) doar când apăsați „Citește cu Claude”. Verificarea finală se face tot aici, cu aceleași reguli de fiecare dată.</p>
+    </div>
+  </section>
+
+  <div id="notice" role="status"></div>
+  <section id="docs-section">
+    <h2 id="docs-title" hidden>Documente în dosar</h2>
+    <div id="docs"></div>
+  </section>
+
+  <section id="actions" hidden>
+    <button id="claude-all" class="claude" hidden title="Trimite documentele la Claude prin contul dumneavoastră. Prima dată vi se cere acordul.">✦ Citește documentele cu Claude</button>
+    <button id="run" class="primary">Verifică dosarul</button>
+    <button id="save-json">Salvează dosarul (.json)</button>
+    <button id="clear">Golește dosarul</button>
+    <span id="status" class="muted"></span>
+  </section>
+
+  <section id="report"></section>
+</main>
+
+<div id="modal">
+  <img id="modal-img" alt="">
+  <div class="bar">
+    <button id="rot-left">⟲ Rotește</button>
+    <button id="rot-right">⟳ Rotește</button>
+    <button id="modal-close">Închide (Esc)</button>
+  </div>
+</div>
+
+<script>/*PDFJS_MAIN*/</script>
+<script type="text/plain" id="pdf-worker-src">/*PDFJS_WORKER*/</script>
+<script type="text/plain" id="official-offices">/*OFFICES_CSV*/</script>
+<script type="application/json" id="example-json">/*EXAMPLE_JSON*/</script>
+<script>
+'use strict';
+
+/* =====================================================================
+ *  Configurare pdf.js (inclus în fișier, rulează local)
+ * ===================================================================== */
+// Fișierul offline conține codul worker-ului în pagină; versiunea publicată îl încarcă din fișierul alăturat.
+let workerReady = null;
+function ensurePdfWorker() {
+  if (!window.pdfjsLib) return Promise.resolve();
+  if (!workerReady) {
+    const inline = document.getElementById('pdf-worker-src').textContent.trim();
+    workerReady = (inline ? Promise.resolve(inline) : fetch('pdf.worker.min.js').then(r => r.text()))
+      .then(code => { pdfjsLib.GlobalWorkerOptions.workerSrc = URL.createObjectURL(new Blob([code], { type: 'text/javascript' })); });
+  }
+  return workerReady;
+}
+
+/* Integrare Claude: există doar când pagina e deschisă în claude.ai (altfel totul merge local). */
+const AI = { sample: null, images: 0, downloads: null };
+if (window.claude && typeof window.claude.use === 'function') {
+  claude.use('sample').then(async s => {
+    if (!s) return;
+    AI.sample = s;
+    const lim = await s.limits().catch(() => null);
+    AI.images = lim?.images ? lim.images.maxCount : 0;
+    document.getElementById('privacy-local').hidden = true;
+    document.getElementById('privacy-claude').hidden = false;
+    render();
+  }).catch(() => {});
+  claude.use('downloads').then(d => { AI.downloads = d; }).catch(() => {});
+}
+function notify(msg) {
+  const n = document.getElementById('notice');
+  n.textContent = msg;
+  n.classList.toggle('show', !!msg);
+}
+
+/* =====================================================================
+ *  Definiții: tipuri de documente și câmpuri
+ * ===================================================================== */
+const TYPES = {
+  CMR: 'CMR (scrisoare de trăsură)',
+  INVOICE: 'Factură comercială',
+  PACKING_LIST: 'Packing list',
+  TRANSIT_DECLARATION: 'Declarație de tranzit (T1/T2)',
+  EXPORT_DECLARATION: 'Declarație de export (EX)',
+  OTHER: 'Alt document (nu se verifică)',
+};
+
+// compare: tipul de comparație între documente (false = nu se compară, ex. numărul documentului)
+const FIELDS = [
+  { key: 'number', label: 'Număr document', compare: false },
+  { key: 'date', label: 'Data', compare: false },
+  { key: 'consignorName', label: 'Expeditor / exportator', compare: 'company' },
+  { key: 'consignorId', label: 'EORI / CUI expeditor', compare: 'code' },
+  { key: 'consigneeName', label: 'Destinatar / importator', compare: 'company' },
+  { key: 'consigneeId', label: 'EORI / VAT destinatar', compare: 'code' },
+  { key: 'carrierName', label: 'Transportator', compare: 'company' },
+  { key: 'vehiclePlate', label: 'Nr. înmatriculare vehicul', compare: 'plate' },
+  { key: 'trailerPlate', label: 'Nr. remorcă', compare: 'plate' },
+  { key: 'containers', label: 'Containere', compare: 'list', list: true },
+  { key: 'countryOfLoading', label: 'Țara de încărcare / expediere', compare: 'country' },
+  { key: 'countryOfDestination', label: 'Țara de destinație', compare: 'country' },
+  { key: 'placeOfLoading', label: 'Locul încărcării', compare: 'company' },
+  { key: 'placeOfDelivery', label: 'Locul livrării', compare: 'company' },
+  { key: 'officeOfDeparture', label: 'Birou vamal plecare / export', compare: 'code' },
+  { key: 'officeOfDestination', label: 'Birou vamal destinație', compare: 'code' },
+  { key: 'officesOfTransit', label: 'Birouri vamale de tranzit', compare: 'list', list: true },
+  { key: 'officeOfExit', label: 'Birou vamal de ieșire', compare: 'code' },
+  { key: 'totalPackages', label: 'Număr colete', compare: 'int' },
+  { key: 'totalGrossKg', label: 'Greutate brută (kg)', compare: 'kg' },
+  { key: 'totalNetKg', label: 'Greutate netă (kg)', compare: 'kg' },
+  { key: 'hsCodes', label: 'Coduri HS / NC', compare: 'hs', list: true },
+  { key: 'stampsOk', label: 'Ștampile și semnături prezente', compare: false, check: true },
+];
+const FIELD = Object.fromEntries(FIELDS.map(f => [f.key, f]));
+
+const REQUIRED = {
+  CMR: ['number', 'date', 'consignorName', 'consigneeName', 'carrierName', 'placeOfLoading', 'placeOfDelivery', 'vehiclePlate', 'totalPackages', 'totalGrossKg'],
+  INVOICE: ['number', 'date', 'consignorName', 'consigneeName', 'hsCodes'],
+  PACKING_LIST: ['number', 'totalPackages', 'totalGrossKg', 'totalNetKg'],
+  TRANSIT_DECLARATION: ['number', 'date', 'consignorName', 'consigneeName', 'vehiclePlate', 'countryOfLoading', 'countryOfDestination', 'totalPackages', 'totalGrossKg', 'hsCodes', 'officeOfDeparture', 'officeOfDestination'],
+  EXPORT_DECLARATION: ['number', 'date', 'consignorName', 'consigneeName', 'countryOfLoading', 'countryOfDestination', 'totalPackages', 'totalGrossKg', 'totalNetKg', 'hsCodes', 'officeOfDeparture'],
+  OTHER: [],
+};
+const EXTRA = {
+  CMR: ['consignorId', 'consigneeId', 'trailerPlate', 'containers', 'countryOfLoading', 'countryOfDestination', 'stampsOk'],
+  INVOICE: ['consignorId', 'consigneeId', 'countryOfLoading', 'countryOfDestination', 'totalPackages', 'totalGrossKg', 'totalNetKg'],
+  PACKING_LIST: ['consignorName', 'consigneeName', 'containers', 'hsCodes'],
+  TRANSIT_DECLARATION: ['consignorId', 'consigneeId', 'trailerPlate', 'containers', 'officesOfTransit', 'totalNetKg'],
+  EXPORT_DECLARATION: ['consignorId', 'consigneeId', 'vehiclePlate', 'containers', 'officeOfExit'],
+  OTHER: [],
+};
+function visibleFields(doc) {
+  if (doc.showAll) return FIELDS.map(f => f.key);
+  const set = new Set([...REQUIRED[doc.type], ...EXTRA[doc.type]]);
+  for (const f of FIELDS) if (!isEmpty(doc.fields[f.key])) set.add(f.key);
+  return FIELDS.map(f => f.key).filter(k => set.has(k));
+}
+
+const EU = new Set(['AT', 'BE', 'BG', 'CY', 'CZ', 'DE', 'DK', 'EE', 'ES', 'FI', 'FR', 'GR', 'HR', 'HU', 'IE', 'IT', 'LT', 'LU', 'LV', 'MT', 'NL', 'PL', 'PT', 'RO', 'SE', 'SI', 'SK']);
+const COUNTRY_NAMES = {
+  RO: ['romania', 'rumanien', 'roumanie'], HU: ['ungaria', 'hungary', 'ungarn', 'hongrie', 'magyarorszag'],
+  RS: ['serbia', 'serbien', 'serbie', 'srbija'], DE: ['germania', 'germany', 'deutschland', 'allemagne'],
+  AT: ['austria', 'osterreich', 'autriche'], BG: ['bulgaria', 'bulgarien', 'bulgarie'], MD: ['moldova', 'republica moldova', 'moldawien'],
+  UA: ['ucraina', 'ukraine'], TR: ['turcia', 'turkey', 'turkiye', 'turkei', 'turquie'], IT: ['italia', 'italy', 'italien', 'italie'],
+  PL: ['polonia', 'poland', 'polen', 'pologne'], CZ: ['cehia', 'czech republic', 'czechia', 'tschechien'], SK: ['slovacia', 'slovakia', 'slowakei'],
+  FR: ['franta', 'france', 'frankreich'], NL: ['olanda', 'tarile de jos', 'netherlands', 'niederlande', 'pays-bas'], BE: ['belgia', 'belgium', 'belgien', 'belgique'],
+  ES: ['spania', 'spain', 'spanien', 'espagne'], GR: ['grecia', 'greece', 'griechenland', 'grece'], HR: ['croatia', 'kroatien'], SI: ['slovenia', 'slowenien'],
+  GB: ['marea britanie', 'regatul unit', 'united kingdom', 'great britain', 'grossbritannien'], CH: ['elvetia', 'switzerland', 'schweiz', 'suisse'],
+  BA: ['bosnia', 'bosnia si hertegovina', 'bosnia and herzegovina'], ME: ['muntenegru', 'montenegro'], MK: ['macedonia de nord', 'north macedonia'],
+  AL: ['albania'], PT: ['portugalia', 'portugal'], SE: ['suedia', 'sweden', 'schweden'], DK: ['danemarca', 'denmark', 'danemark'],
+  LT: ['lituania', 'lithuania'], LV: ['letonia', 'latvia'], EE: ['estonia'], FI: ['finlanda', 'finland'], IE: ['irlanda', 'ireland'],
+  LU: ['luxemburg', 'luxembourg'], CY: ['cipru', 'cyprus'], MT: ['malta'], GE: ['georgia'], RU: ['rusia', 'russia'], BY: ['belarus'], KZ: ['kazahstan', 'kazakhstan'],
+};
+
+/* =====================================================================
+ *  Utilitare text
+ * ===================================================================== */
+const isEmpty = v => v == null || (typeof v === 'string' && v.trim() === '') || v === false;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const stripDiacritics = s => String(s).normalize('NFD').replace(/\p{M}+/gu, '');
+const normCode = s => isEmpty(s) ? '' : String(s).toUpperCase().replace(/\s+/g, '');
+const normPlate = s => isEmpty(s) ? '' : String(s).toUpperCase().replace(/[^A-Z0-9]/g, '');
+const normHs = s => String(s).replace(/[\s.]/g, '');
+const LEGAL = new Set(['srl', 'sa', 'sca', 'snc', 'pfa', 'ii', 'sc', 'gmbh', 'ag', 'kg', 'ltd', 'llc', 'inc', 'kft', 'zrt', 'bt', 'doo', 'sro', 'spzoo', 'sp', 'zoo', 'bv', 'nv', 'sas', 'sarl', 'spa', 'co', 'ad', 'ood', 'eood']);
+function normCompany(s) {
+  if (isEmpty(s)) return '';
+  const n = stripDiacritics(s).toLowerCase().replace(/\./g, '').replace(/[^a-z0-9 ]/g, ' ');
+  return n.split(/\s+/).filter(w => w && !LEGAL.has(w)).join(' ');
+}
+function levenshtein(a, b) {
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++) cur[j] = Math.min(cur[j - 1] + 1, prev[j] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[b.length];
+}
+function similarity(a, b) {
+  if (a === b) return 1;
+  const m = Math.max(a.length, b.length);
+  return m === 0 ? 1 : 1 - levenshtein(a, b) / m;
+}
+function toIso(v) {
+  if (isEmpty(v)) return '';
+  const raw = String(v).trim();
+  if (/^[A-Za-z]{2}$/.test(raw)) return raw.toUpperCase();
+  const n = stripDiacritics(raw).toLowerCase();
+  for (const [code, names] of Object.entries(COUNTRY_NAMES)) if (names.includes(n)) return code;
+  return raw.toUpperCase();
+}
+function parseNumber(s) {
+  if (isEmpty(s)) return null;
+  if (typeof s === 'number') return s;
+  s = String(s).replace(/[\s  ]/g, '').replace(/kg$/i, '');
+  if (!s) return null;
+  const d = s.lastIndexOf('.'), c = s.lastIndexOf(',');
+  if (d > -1 && c > -1) {
+    const dec = d > c ? '.' : ',', th = dec === '.' ? ',' : '.';
+    s = s.split(th).join('').replace(dec, '.');
+  } else if (d > -1 || c > -1) {
+    const parts = s.split(d > -1 ? '.' : ',');
+    const thousands = parts.length > 2 || (parts.length === 2 && parts[1].length === 3 && parts[0] !== '0');
+    s = thousands ? parts.join('') : parts.join('.');
+  }
+  const v = Number(s);
+  return Number.isFinite(v) ? v : null;
+}
+const splitList = v => isEmpty(v) ? [] : String(v).split(/[,;\n]+/).map(x => x.trim()).filter(Boolean);
+const fmtKg = v => v.toLocaleString('ro-RO', { maximumFractionDigits: 2 }) + ' kg';
+const fmtNum = v => v.toLocaleString('ro-RO', { maximumFractionDigits: 2 });
+
+/* =====================================================================
+ *  Stare
+ * ===================================================================== */
+const state = { docs: [], nextId: 1, registry: null };
+
+function newDoc(props) {
+  const doc = { id: state.nextId++, fileName: 'Document', kind: 'manual', type: 'OTHER', fields: {}, origin: {}, previews: [], showAll: false, ...props };
+  state.docs.push(doc);
+  return doc;
+}
+const docRef = d => (TYPES[d.type] || d.type).split(' (')[0] + (isEmpty(d.fields.number) ? ' «' + d.fileName + '»' : ' nr. ' + d.fields.number);
+
+/* =====================================================================
+ *  Citirea fișierelor
+ * ===================================================================== */
+async function handleFiles(files) {
+  const list = [...files];
+  for (const file of list) {
+    if (/\.json$/i.test(file.name)) { await importJson(file); continue; }
+    const doc = newDoc({ fileName: file.name, kind: 'loading' });
+    render();
+    try {
+      if (file.type === 'application/pdf' || /\.pdf$/i.test(file.name)) await readPdf(file, doc);
+      else if (file.type.startsWith('image/')) await readImage(file, doc);
+      else { doc.kind = 'manual'; doc.error = 'Format necunoscut - completați manual.'; }
+    } catch (e) {
+      console.error(e);
+      doc.kind = 'manual';
+      doc.error = 'Fișierul nu a putut fi citit (' + e.message + '). Completați datele manual.';
+    }
+    render();
+  }
+}
+
+async function readImage(file, doc) {
+  doc.kind = 'photo';
+  doc.fileUrl = URL.createObjectURL(file);
+  doc.previews = [doc.fileUrl];
+  doc.blobs = [file];
+  doc.type = guessTypeFromName(file.name) || 'CMR';
+}
+
+async function readPdf(file, doc) {
+  doc.fileUrl = URL.createObjectURL(file);
+  if (!window.pdfjsLib) throw new Error('cititorul PDF nu este disponibil');
+  await ensurePdfWorker();
+  const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+  const lines = [];
+  const pages = Math.min(pdf.numPages, 30);
+  for (let p = 1; p <= pages; p++) {
+    const page = await pdf.getPage(p);
+    lines.push(...textLines(await page.getTextContent()));
+  }
+  const textLen = lines.join('').replace(/\s/g, '').length;
+  if (textLen < 40) {
+    // PDF scanat (doar imagine): îl tratăm ca pe o poză
+    doc.kind = 'photo';
+    doc.scanned = true;
+    for (let p = 1; p <= Math.min(pdf.numPages, 4); p++) doc.previews.push(await renderPage(pdf, p, 1.6));
+    doc.blobs = doc.previews.map(dataUrlToBlob);
+    doc.type = guessTypeFromName(file.name) || 'CMR';
+    return;
+  }
+  doc.kind = 'pdf';
+  doc.lines = lines;
+  doc.previews = [await renderPage(pdf, 1, 1.2)];
+  const ex = extract(lines, file.name);
+  doc.type = ex.type;
+  doc.fields = ex.fields;
+  for (const k of Object.keys(ex.fields)) doc.origin[k] = 'auto';
+}
+
+function dataUrlToBlob(url) {
+  const [head, b64] = url.split(',');
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new Blob([bytes], { type: head.match(/data:([^;]+)/)[1] });
+}
+
+async function renderPage(pdf, n, scale) {
+  const page = await pdf.getPage(n);
+  const vp = page.getViewport({ scale });
+  const canvas = document.createElement('canvas');
+  canvas.width = vp.width; canvas.height = vp.height;
+  await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+  return canvas.toDataURL('image/jpeg', 0.85);
+}
+
+// Grupează fragmentele de text din PDF pe rânduri; coloanele sunt separate prin 3 spații.
+function textLines(content) {
+  const items = content.items.filter(i => i.str && i.str.trim() !== '')
+    .map(i => ({ s: i.str, x: i.transform[4], y: i.transform[5], w: i.width }));
+  items.sort((a, b) => (b.y - a.y) || (a.x - b.x));
+  const rows = [];
+  for (const it of items) {
+    const row = rows.find(r => Math.abs(r.y - it.y) <= 3);
+    if (row) row.items.push(it); else rows.push({ y: it.y, items: [it] });
+  }
+  rows.sort((a, b) => b.y - a.y);
+  return rows.map(r => {
+    r.items.sort((a, b) => a.x - b.x);
+    let out = '', end = null;
+    for (const it of r.items) {
+      if (end !== null) {
+        const gap = it.x - end;
+        out += gap > 12 ? '   ' : (gap > 1.5 && !out.endsWith(' ') && !it.s.startsWith(' ') ? ' ' : '');
+      }
+      out += it.s;
+      end = it.x + it.w;
+    }
+    return out.replace(/[ \t]{4,}/g, '   ').trim();
+  });
+}
+
+/* =====================================================================
+ *  Extragerea câmpurilor din textul PDF (reguli, fără AI)
+ * ===================================================================== */
+const NUM_G = /\d{1,3}(?:[.,  ]\d{3})+(?:[.,]\d{1,3})?(?!\d)|\d+(?:[.,]\d+)?/g;
+const PLATE = /\b[A-Z]{1,3}[ -]?\d{1,4}[ -]?[A-Z]{1,3}\b/;
+const OFFICE_G = /\b[A-Z]{2}[A-Z0-9]{6}\b/g;
+const HS_G = /\b\d{4}[ .]?\d{2}(?:[ .]?\d{2}){0,2}\b/g;
+const DATE = /\b(\d{1,2})[./-](\d{1,2})[./-](\d{4})\b|\b(\d{4})-(\d{2})-(\d{2})\b/;
+
+const L = {
+  gross: /(brut[ăa]?\b|gross(\s*weight)?|brutto|poids\s*brut|\bG\.?\s?W\.?(?=\W))/i,
+  net: /(\bnet[ăa]?\b|net\s*weight|netto|poids\s*net|\bN\.?\s?W\.?(?=\W))/i,
+  packages: /(colete|colet\b|packages|pkgs|colli|packst[üu]cke|nombre\s*de\s*colis|ambalaje|number\s*of\s*packages)/i,
+  vehicle: /(înmatriculare|inmatriculare|nr\.?\s*auto|vehicul|autovehicul|truck|tractor|plate|kennzeichen|camion|mijloc(ul)?\s*de\s*transport|identitatea\s*mijlocului)/i,
+  trailer: /(semiremorc[ăa]|remorc[ăa]|remorca|trailer|anh[äa]nger|auflieger)/i,
+  officeDep: /(birou(l)?\s*(vamal\s*)?de\s*(plecare|export)|office\s*of\s*(departure|export)|customs\s*office\s*of\s*export|abgangszollstelle|ausfuhrzollstelle|bureau\s*de\s*d[ée]part)/i,
+  officeDest: /(birou(l)?\s*(vamal\s*)?de\s*destina[țţt]ie|office\s*of\s*destination|bestimmungszollstelle|bureau\s*de\s*destination)/i,
+  officeExit: /(birou(l)?\s*(vamal\s*)?de\s*ie[șşs]ire|office\s*of\s*exit|ausgangszollstelle|bureau\s*de\s*sortie)/i,
+  officeTransit: /(birou(l|ri)?\s*(vamal(e)?\s*)?de\s*tranzit|office(s)?\s*of\s*transit|durchgangszollstelle)/i,
+  countryLoad: /((?:ț|ţ|t)ara\s*de\s*(expediere|încărcare|incarcare|export|plecare)|tara\s*de\s*(expediere|incarcare|export)|country\s*of\s*(dispatch|export|loading|origin\s*of\s*shipment)|versendungsland|ausfuhrland|pays\s*d'exp[ée]dition)/i,
+  countryDest: /((?:ț|ţ|t)ara\s*de\s*destina[țţt]ie|tara\s*de\s*destinatie|country\s*of\s*destination|bestimmungsland|pays\s*de\s*destination)/i,
+  placeLoad: /(locul\s*(de\s*)?(încărcare|încărcării|incarcare|incarcarii|preluării|preluarii|preluare)|place\s*of\s*(loading|taking\s*over)|ort\s*(und\s*tag\s*)?der\s*(übernahme|verladung)|lieu\s*de\s*(chargement|prise\s*en\s*charge))/i,
+  placeDel: /(locul\s*(de\s*)?(livrare|livrării|livrarii|descărcare|descarcare)|place\s*of\s*delivery|auslieferungsort|ort\s*der\s*ablieferung|lieu\s*(pr[ée]vu\s*)?(de|pour)\s*la?\s*livraison)/i,
+  consignor: /(expeditor(ul)?|exportator(ul)?|furnizor(ul)?|v[âa]nz[ăa]tor(ul)?|consignor|shipper|exporter|seller|absender|ausf[üu]hrer|verk[äa]ufer|exp[ée]diteur)/i,
+  consignee: /(destinatar(ul)?|importator(ul)?|cump[ăa]r[ăa]tor(ul)?|beneficiar(ul)?|consignee|importer|buyer|empf[äa]nger|k[äa]ufer|destinataire)/i,
+  carrier: /(transportator(ul)?|carrier|frachtf[üu]hrer|transporteur)/i,
+  id: /\b(EORI|C\.?U\.?I\.?|C\.?I\.?F\.?|cod\s*fiscal|VAT(\s*no)?|TVA|USt-?Id(Nr)?|PIB)\s*(nr\.?|no\.?)?\s*[:.]?\s*([A-Z]{2}\s?[A-Z0-9]{2,15}|\d{2,13})/i,
+  hsHeader: /(cod\s*(tarifar|NC|HS|vamal|marf[ăa])|\bHS\b|\bNC\b|TARIC|commodity\s*code|tariff\s*code|zolltarif|warennummer)/i,
+  date: /(\bdata\b|\bdate\b|datum|emis[ăa]?\s*la)/i,
+};
+const ALL_PARTY_LABELS = [L.consignor, L.consignee, L.carrier];
+
+function guessTypeFromName(name) {
+  const n = stripDiacritics(name).toLowerCase();
+  if (/cmr/.test(n)) return 'CMR';
+  if (/factur|invoice|rechnung|fv[-_ ]?\d/.test(n)) return 'INVOICE';
+  if (/packing|colisaj|\bpl[-_ ]?\d/.test(n)) return 'PACKING_LIST';
+  if (/\bt1\b|\bt2\b|tranzit|transit|ncts/.test(n)) return 'TRANSIT_DECLARATION';
+  if (/export|\bex[-_ ]|declarat|\bdv/.test(n)) return 'EXPORT_DECLARATION';
+  return null;
+}
+
+function detectType(text, name) {
+  const t = stripDiacritics(text).toLowerCase();
+  const score = { CMR: 0, INVOICE: 0, PACKING_LIST: 0, TRANSIT_DECLARATION: 0, EXPORT_DECLARATION: 0 };
+  if (/\bcmr\b/.test(t)) score.CMR += 3;
+  if (/lettre de voiture|scrisoare de trasura|frachtbrief|consignment note/.test(t)) score.CMR += 4;
+  if (/factura|invoice|rechnung|facture/.test(t)) score.INVOICE += 3;
+  if (/total de plata|amount due|pret unitar|unit price|valoare/.test(t)) score.INVOICE += 1;
+  if (/packing\s*list|lista de colisaj|packliste|liste de colisage/.test(t)) score.PACKING_LIST += 5;
+  if (/\bt1\b|\bt2\b|tranzit|\btransit\b/.test(t)) score.TRANSIT_DECLARATION += 2;
+  if (/ncts|declaratie de tranzit|transit declaration/.test(t)) score.TRANSIT_DECLARATION += 3;
+  if (/declaratie de export|export declaration|ausfuhranmeldung|\bex\s?a\b|\baes\b|\becs\b/.test(t)) score.EXPORT_DECLARATION += 4;
+  if (/birou(l)? (vamal )?de iesire|office of exit/.test(t)) score.EXPORT_DECLARATION += 2;
+  if (/\bmrn\b/.test(t)) { score.EXPORT_DECLARATION += 1; score.TRANSIT_DECLARATION += 1; }
+  const byName = guessTypeFromName(name);
+  if (byName) score[byName] += 2;
+  const best = Object.entries(score).sort((a, b) => b[1] - a[1])[0];
+  return best[1] >= 3 ? best[0] : 'OTHER';
+}
+
+// Caută valoarea care urmează după o etichetă: pe același rând sau, dacă lipsește, pe rândul următor.
+function labeled(lines, labelRe, valueRe, { pick = 'first' } = {}) {
+  const found = [];
+  lines.forEach((line, i) => {
+    const m = line.match(labelRe);
+    if (!m) return;
+    const rest = line.slice(m.index + m[0].length);
+    const v = rest.match(valueRe);
+    if (v) found.push({ value: v[1] ?? v[0], i, same: true });
+    else if (lines[i + 1]) {
+      const v2 = lines[i + 1].match(valueRe);
+      if (v2) found.push({ value: v2[1] ?? v2[0], i, same: false });
+    }
+  });
+  if (!found.length) return null;
+  const same = found.filter(f => f.same);
+  const pool = same.length ? same : found;
+  return pick === 'last' ? pool[pool.length - 1].value : pool[0].value;
+}
+
+// Greutăți și colete: preferă rândurile cu „total”; pe rândul următor acceptă doar o valoare clară.
+function labeledNumber(lines, labelRe, { integer = false } = {}) {
+  const cands = [];
+  lines.forEach((line, i) => {
+    const m = line.match(labelRe);
+    if (!m) return;
+    const rest = line.slice(m.index + m[0].length).replace(/\(kg\)|\[kg\]/ig, '');
+    const nums = [...rest.matchAll(NUM_G)].map(x => x[0]);
+    if (nums.length) {
+      cands.push({ v: parseNumber(nums[0]), score: (/total/i.test(line) ? 3 : 1) + (/kg/i.test(rest) ? 1 : 0), i });
+      return;
+    }
+    const next = lines[i + 1];
+    if (!next) return;
+    const n2 = [...next.matchAll(NUM_G)].map(x => x[0]);
+    if (n2.length === 1 || (n2.length && /^\s*[\d.,\s]+\s*kg\b/i.test(next))) cands.push({ v: parseNumber(n2[0]), score: 0.5, i });
+  });
+  const ok = cands.filter(c => c.v != null && c.v > 0 && (!integer || Number.isInteger(c.v)));
+  if (!ok.length) return null;
+  ok.sort((a, b) => (b.score - a.score) || (b.i - a.i));
+  return ok[0].v;
+}
+
+// Text după etichetă (nume firmă, loc): restul rândului sau rândul următor, fără adresă.
+function labeledText(lines, labelRe) {
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    const m = line.match(labelRe);
+    if (!m) continue;
+    let rest = line.slice(m.index + m[0].length).replace(/^[\s:.\-/()0-9]*/, '');
+    rest = rest.split(/\s{3,}/)[0];
+    const otherLabel = [...ALL_PARTY_LABELS, L.placeLoad, L.placeDel, L.countryLoad, L.countryDest].some(re => re !== labelRe && re.test(rest));
+    if (rest && !otherLabel && /[A-Za-zĂÂÎȘȚăâîșț]{2}/.test(rest)) return cleanName(rest);
+    // eticheta e un antet de coloană: luăm coloana corespunzătoare de pe rândul următor
+    const next = lines[i + 1];
+    if (!next) continue;
+    const headerCols = line.split(/\s{3,}/);
+    const col = Math.max(0, headerCols.findIndex(c => labelRe.test(c)));
+    const nextCols = next.split(/\s{3,}/);
+    const v = (nextCols[col] ?? nextCols[0] ?? '').trim();
+    if (v && /[A-Za-zĂÂÎȘȚăâîșț]{2}/.test(v) && !labelRe.test(v)) return cleanName(v);
+  }
+  return null;
+}
+const cleanName = s => s.split(/,|\s+-\s+|\bStr\.|\bstr\.|\bCUI\b|\bEORI\b|\bVAT\b/)[0].trim().slice(0, 80);
+
+function partyId(lines, labelRe) {
+  for (let i = 0; i < lines.length; i++) {
+    if (!labelRe.test(lines[i])) continue;
+    for (let j = i; j < Math.min(lines.length, i + 5); j++) {
+      // nu trecem peste eticheta altui partener
+      if (j > i && ALL_PARTY_LABELS.some(re => re !== labelRe && re.test(lines[j]))) break;
+      const m = lines[j].match(L.id);
+      if (m) return m[m.length - 1].replace(/\s/g, '');
+    }
+  }
+  return null;
+}
+
+function countryNear(lines, labelRe) {
+  const v = labeled(lines, labelRe, /([A-Za-zĂÂÎȘȚăâîșț][A-Za-zĂÂÎȘȚăâîșțäöü .-]{1,30})/);
+  if (!v) return null;
+  const word = v.trim().split(/\s{2,}|,|\(|\//)[0].trim();
+  const iso = toIso(word);
+  if (/^[A-Z]{2}$/.test(iso) && (COUNTRY_NAMES[iso] || EU.has(iso))) return iso;
+  const first = toIso(word.split(/\s+/)[0]);
+  return /^[A-Z]{2}$/.test(first) && COUNTRY_NAMES[first] ? first : null;
+}
+
+function extract(lines, fileName) {
+  const text = lines.join('\n');
+  const type = detectType(text, fileName);
+  const f = {};
+  const set = (k, v) => { if (!isEmpty(v)) f[k] = String(v).trim(); };
+
+  // număr document
+  const mrn = text.match(/\b\d{2}[A-Z]{2}[A-Z0-9]{13}[A-Z0-9]\b/);
+  if (mrn && /DECLARATION/.test(type)) set('number', mrn[0]);
+  else set('number', labeled(lines, /(factur[ăa](\s*fiscal[ăa])?|invoice|rechnung|packing\s*list|cmr|document|scrisoare\s*de\s*tr[ăa]sur[ăa])\s*(seria\s*\S+\s*)?(nr|no|number|nummer|num[ăa]r)\.?\s*[:#]?/i,
+    /([A-Z0-9][A-Z0-9\-\/]{1,30})/));
+  if (f.number && !/\d/.test(f.number)) delete f.number;
+
+  // dată
+  let dmatch = null;
+  for (const l of lines) {
+    const m = l.match(L.date);
+    if (m && (dmatch = l.slice(m.index).match(DATE))) break;
+  }
+  dmatch = dmatch || text.match(DATE);
+  if (dmatch) set('date', dmatch[0]);
+
+  // parteneri
+  set('consignorName', labeledText(lines, L.consignor));
+  set('consigneeName', labeledText(lines, L.consignee));
+  set('carrierName', labeledText(lines, L.carrier));
+  set('consignorId', partyId(lines, L.consignor));
+  set('consigneeId', partyId(lines, L.consignee));
+
+  // vehicul și remorcă (pot fi pe același rând: „Vehicul / Remorcă: BH 12 ABC / BH 34 XYZ”)
+  const vLine = lines.find(l => L.vehicle.test(l) && L.trailer.test(l));
+  if (vLine) {
+    const plates = [...vLine.matchAll(new RegExp(PLATE.source, 'g'))].map(m => m[0]);
+    set('vehiclePlate', plates[0]); set('trailerPlate', plates[1]);
+  }
+  if (!f.vehiclePlate) set('vehiclePlate', labeled(lines, L.vehicle, PLATE));
+  if (!f.trailerPlate) set('trailerPlate', labeled(lines, L.trailer, PLATE));
+  if (f.trailerPlate && normPlate(f.trailerPlate) === normPlate(f.vehiclePlate)) delete f.trailerPlate;
+
+  // containere (cu cifra de control verificată ulterior)
+  const conts = [...new Set([...text.matchAll(/\b[A-Z]{3}[UJZ]\s?\d{6}\s?-?\s?\d\b/g)].map(m => normPlate(m[0])))];
+  if (conts.length) set('containers', conts.join(', '));
+
+  // țări și locuri
+  set('countryOfLoading', countryNear(lines, L.countryLoad));
+  set('countryOfDestination', countryNear(lines, L.countryDest));
+  set('placeOfLoading', labeledText(lines, L.placeLoad));
+  set('placeOfDelivery', labeledText(lines, L.placeDel));
+
+  // birouri vamale
+  set('officeOfDeparture', labeled(lines, L.officeDep, /\b([A-Z]{2}[A-Z0-9]{6})\b/));
+  set('officeOfDestination', labeled(lines, L.officeDest, /\b([A-Z]{2}[A-Z0-9]{6})\b/));
+  set('officeOfExit', labeled(lines, L.officeExit, /\b([A-Z]{2}[A-Z0-9]{6})\b/));
+  const tr = [];
+  lines.forEach((l, i) => {
+    const m = l.match(L.officeTransit);
+    if (!m) return;
+    let codes = l.slice(m.index + m[0].length).match(OFFICE_G) || [];
+    if (!codes.length && lines[i + 1]) codes = lines[i + 1].match(OFFICE_G) || [];
+    tr.push(...codes);
+  });
+  if (tr.length) set('officesOfTransit', [...new Set(tr)].join(', '));
+
+  // greutăți și colete
+  const gross = labeledNumber(lines, L.gross);
+  const net = labeledNumber(lines, L.net);
+  const pk = labeledNumber(lines, L.packages, { integer: true });
+  if (gross != null) set('totalGrossKg', fmtNum(gross));
+  if (net != null) set('totalNetKg', fmtNum(net));
+  if (pk != null) set('totalPackages', pk);
+
+  // coduri HS: pe rândul cu eticheta și în tabelul de sub antet
+  const hs = new Set();
+  lines.forEach((l, i) => {
+    const m = l.match(L.hsHeader);
+    if (!m) return;
+    const scan = [l.slice(m.index + m[0].length), ...lines.slice(i + 1, i + 40)];
+    for (const s of scan) {
+      if (/total/i.test(s)) break;
+      const cleaned = s.replace(new RegExp(DATE.source, 'g'), ' ');
+      for (const c of cleaned.matchAll(HS_G)) {
+        const code = normHs(c[0]);
+        // codurile de 6 cifre scrise cu punct (1250.00) seamănă cu prețurile: le acceptăm doar fără zecimale
+        if (code.length >= 8 || /^\d{4} ?\d{2}$/.test(c[0])) hs.add(code);
+      }
+    }
+  });
+  if (hs.size) set('hsCodes', [...hs].map(fmtHs).join(', '));
+
+  return { type, fields: f };
+}
+const fmtHs = c => c.length >= 8 ? c.slice(0, 4) + ' ' + c.slice(4, 6) + ' ' + c.slice(6) : c;
+
+/* =====================================================================
+ *  Citire cu Claude (doar în claude.ai, la cererea utilizatorului)
+ * ===================================================================== */
+const CLAUDE_FIELDS = `number: numărul documentului (la declarații: MRN-ul)
+date: data documentului, ZZ.LL.AAAA
+consignorName, consignorId: expeditorul/exportatorul/furnizorul și codul lui EORI/CUI/VAT
+consigneeName, consigneeId: destinatarul/importatorul/cumpărătorul și codul lui EORI/VAT
+carrierName: transportatorul
+vehiclePlate, trailerPlate: numărul de înmatriculare al vehiculului și al remorcii, exact cum e scris
+containers: numerele de container, separate prin virgulă
+countryOfLoading, countryOfDestination: țara de încărcare/expediere și țara de destinație, cod ISO din 2 litere (RO, RS...)
+placeOfLoading, placeOfDelivery: locul încărcării și locul livrării (localitatea)
+officeOfDeparture, officeOfDestination, officeOfExit: codurile birourilor vamale de plecare/export, destinație, ieșire (ex. RO123456)
+officesOfTransit: codurile birourilor de tranzit, separate prin virgulă
+totalPackages: numărul total de colete (număr)
+totalGrossKg, totalNetKg: greutatea brută și netă totală în kg (număr, ex. 5500)
+hsCodes: codurile HS/NC ale mărfurilor, separate prin virgulă
+stampsOk: doar la CMR - true dacă vezi ștampila/semnătura expeditorului (căsuța 22) ȘI a transportatorului (căsuța 23), false dacă lipsește vreuna`;
+
+async function readWithClaude(docs) {
+  docs = docs.filter(canClaude);
+  if (!docs.length || !AI.sample) return;
+  const images = [];
+  const parts = docs.map(d => {
+    let src;
+    if (d.kind === 'pdf') {
+      src = `text extras din PDF:\n<<<\n${d.lines.join('\n').slice(0, 15000)}\n>>>`;
+    } else {
+      const free = Math.max(0, AI.images - images.length);
+      const mine = d.blobs.slice(0, free);
+      const first = images.length + 1;
+      images.push(...mine);
+      src = mine.length ? `imaginea ${first}${mine.length > 1 ? '-' + (first + mine.length - 1) : ''} de mai jos (fotografie sau scan)` : null;
+    }
+    return src ? `[document id=${d.id}] fișier „${d.fileName}”, ${src}` : null;
+  });
+  const sent = docs.filter((d, i) => parts[i]);
+  if (!sent.length) { notify('Prea multe imagini într-o singură cerere: folosiți butonul „Citește cu Claude” al fiecărui document.'); return; }
+  const prompt = `Citești documente de transport rutier internațional (CMR, factură, packing list, declarație vamală de tranzit sau export) pentru verificarea lor înainte de vamă.
+Reguli stricte:
+- Scrie DOAR ce apare în document. Nu deduce și nu completa din alte documente.
+- Dacă un câmp nu apare în document: null.
+- Dacă un câmp apare dar e greu de citit (scris de mână neclar, ștampilă peste text, poză neclară): scrie varianta cea mai probabilă și pune numele câmpului în lista "unsure".
+- Numerele: fără separator de mii, cu punct zecimal (5.500,00 kg devine 5500).
+
+Câmpurile de extras:
+${CLAUDE_FIELDS}
+
+Tipul documentului ("type"): CMR, INVOICE, PACKING_LIST, TRANSIT_DECLARATION, EXPORT_DECLARATION sau OTHER.
+
+Documentele:
+${parts.filter(Boolean).join('\n\n')}
+
+Răspunde numai cu un array JSON, câte un obiect pentru fiecare document, de forma:
+[{"id": 3, "type": "CMR", "fields": {"number": "0457", "totalGrossKg": 5500, "vehiclePlate": "BH 12 ABC", ...}, "unsure": ["totalGrossKg"], "note": "o propoziție scurtă despre calitatea documentului sau ce lipsește, ori null"}]`;
+
+  sent.forEach(d => { d.claudeBusy = true; });
+  notify('');
+  render();
+  try {
+    const opts = images.length ? { images } : {};
+    const res = await AI.sample.json(prompt, opts);
+    const list = Array.isArray(res) ? res : (Array.isArray(res?.documents) ? res.documents : [res]);
+    for (const r of list) {
+      const d = sent.find(x => x.id === Number(r?.id)) || (sent.length === 1 ? sent[0] : null);
+      if (d) applyClaude(d, r);
+    }
+  } catch (e) {
+    const msg = {
+      not_granted: 'Nu ați permis paginii să folosească Claude. Puteți completa în continuare manual.',
+      sampling_disabled: 'Claude nu este disponibil pentru acest cont.',
+      rate_limited: e.reason === 'usage_limit' ? 'Ați atins limita de utilizare a contului Claude. Încercați mai târziu sau completați manual.' : 'Prea multe cereri deodată. Încercați din nou peste puțin timp.',
+      image_rejected: 'Imaginea nu a putut fi trimisă (format sau dimensiune). Încercați JPG sau PNG.',
+      refused: 'Claude a refuzat să citească acest document.',
+      invalid_json: 'Răspunsul lui Claude nu a putut fi interpretat. Încercați din nou.',
+      prompt_too_large: 'Documentele sunt prea mari pentru o singură cerere: citiți-le pe rând.',
+      session_expired: 'Sesiunea claude.ai a expirat: reautentificați-vă.',
+    }[e?.code] || 'Citirea cu Claude nu a reușit. Încercați din nou sau completați manual.';
+    notify(msg);
+    if (['not_granted', 'sampling_disabled', 'not_declared', 'capability_disabled', 'capability_removed'].includes(e?.code)) AI.sample = null;
+  } finally {
+    sent.forEach(d => { d.claudeBusy = false; });
+    render();
+  }
+}
+
+function applyClaude(doc, r) {
+  if (!r || typeof r !== 'object') return;
+  if (TYPES[r.type] && (doc.type === 'OTHER' || doc.kind === 'photo')) doc.type = r.type;
+  doc.alt = doc.alt || {};
+  doc.unsure = new Set(Array.isArray(r.unsure) ? r.unsure.map(String).filter(k => FIELD[k]) : []);
+  for (const [k, raw] of Object.entries(r.fields || {})) {
+    if (!FIELD[k] || raw == null || raw === '') continue;
+    let v;
+    if (FIELD[k].check) v = raw === true;
+    else if (Array.isArray(raw)) v = raw.map(String).join(', ');
+    else if (FIELD[k].compare === 'kg') v = parseNumber(raw) != null ? fmtNum(parseNumber(raw)) : String(raw);
+    else v = String(raw).trim();
+    if (FIELD[k].check && !v) continue;
+    const cur = doc.fields[k], origin = doc.origin[k];
+    if (isEmpty(cur) || origin === 'claude') { doc.fields[k] = v; doc.origin[k] = 'claude'; delete doc.alt[k]; }
+    else if (!FIELD[k].check && !(FIELD[k].compare ? sameFor(k, cur, v) : normCode(cur) === normCode(v))) doc.alt[k] = v;
+  }
+  doc.claudeNote = typeof r.note === 'string' && r.note.trim() ? r.note.trim().slice(0, 300) : null;
+  doc.claudeDone = true;
+}
+
+/* =====================================================================
+ *  Conversie formular -> model de verificare
+ * ===================================================================== */
+function toModel(doc) {
+  const f = doc.fields;
+  const hsList = splitList(f.hsCodes);
+  const items = doc.items && f.hsCodes === doc.itemsHs ? doc.items : hsList.map(h => ({ hsCode: h }));
+  return {
+    id: doc.id, type: doc.type, ref: docRef(doc), kind: doc.kind,
+    number: f.number || null, date: f.date || null,
+    consignor: { name: f.consignorName || null, vatOrEori: f.consignorId || null, country: doc.extra?.consignorCountry || null },
+    consignee: { name: f.consigneeName || null, vatOrEori: f.consigneeId || null, country: doc.extra?.consigneeCountry || null },
+    carrier: { name: f.carrierName || null },
+    vehiclePlate: f.vehiclePlate || null, trailerPlate: f.trailerPlate || null,
+    containers: splitList(f.containers), officesOfTransit: splitList(f.officesOfTransit),
+    countryOfLoading: toIso(f.countryOfLoading) || null, countryOfDestination: toIso(f.countryOfDestination) || null,
+    placeOfLoading: f.placeOfLoading || null, placeOfDelivery: f.placeOfDelivery || null,
+    officeOfDeparture: f.officeOfDeparture || null, officeOfDestination: f.officeOfDestination || null, officeOfExit: f.officeOfExit || null,
+    totalPackages: parseNumber(f.totalPackages), totalGrossKg: parseNumber(f.totalGrossKg), totalNetKg: parseNumber(f.totalNetKg),
+    items, stampsOk: f.stampsOk === true,
+    filled: k => !isEmpty(f[k]),
+  };
+}
+
+/* =====================================================================
+ *  REGULI DE VERIFICARE (aceleași ca în aplicația Java)
+ * ===================================================================== */
+const F = (severity, category, code, message, docs = []) => ({ severity, category, code, message, docs });
+
+function cfg() {
+  return { pct: parseNumber(document.getElementById('tol-pct').value) ?? 0.5, kg: parseNumber(document.getElementById('tol-kg').value) ?? 1, maxPayload: 24000 };
+}
+const tolFor = (c, ref) => Math.max(c.kg, Math.abs(ref) * c.pct / 100);
+
+function sameValue(docs, out, category, severity, code, label, get, norm) {
+  const groups = new Map();
+  for (const d of docs) {
+    const raw = get(d);
+    if (isEmpty(raw)) continue;
+    const k = norm(raw);
+    if (!groups.has(k)) groups.set(k, { raw, docs: [] });
+    groups.get(k).docs.push(d);
+  }
+  if (groups.size <= 1) return;
+  const detail = [...groups.values()].map(g => `„${g.raw}” în ${g.docs.map(d => d.ref).join(', ')}`).join('; ');
+  out.push(F(severity, category, code, `${label} diferă între documente: ${detail}.`, [...groups.values()].flatMap(g => g.docs)));
+}
+
+function ruleCompleteness(docs, all) {
+  const out = [];
+  if (!docs.length) { out.push(F('EROARE', 'COMPLETITUDINE', 'DOSAR_GOL', 'Dosarul nu conține niciun document de verificat.')); return out; }
+  if (!docs.some(d => d.type === 'CMR')) out.push(F('EROARE', 'COMPLETITUDINE', 'LIPSA_CMR', 'Lipsește scrisoarea de trăsură CMR din dosar.'));
+  if (!docs.some(d => d.type === 'INVOICE')) out.push(F('EROARE', 'COMPLETITUDINE', 'LIPSA_FACTURA', 'Lipsește factura comercială din dosar.'));
+  if (!docs.some(d => /DECLARATION/.test(d.type))) out.push(F('AVERTISMENT', 'COMPLETITUDINE', 'LIPSA_DECLARATIE', 'Nu există nicio declarație vamală (tranzit sau export) în dosar.'));
+  for (const d of docs) {
+    const missing = REQUIRED[d.type].filter(k => !d.filled(k)).map(k => FIELD[k].label.toLowerCase());
+    if (missing.length) {
+      const why = d.kind === 'pdf' ? 'nu au fost găsite în PDF (lipsesc sau au alt format) - verificați documentul și completați' : 'nu sunt completate';
+      out.push(F('AVERTISMENT', 'COMPLETITUDINE', 'CAMPURI_LIPSA', `${TYPES[d.type]}: câmpuri obligatorii care ${why}: ${missing.join(', ')}.`, [d]));
+    }
+    if (d.type === 'CMR' && !d.stampsOk) out.push(F('AVERTISMENT', 'COMPLETITUDINE', 'CMR_STAMPILE', 'Nu s-a confirmat prezența ștampilelor și semnăturilor pe CMR (expeditor, transportator, destinatar).', [d]));
+  }
+  const ignored = all.filter(d => d.type === 'OTHER');
+  if (ignored.length) out.push(F('INFO', 'COMPLETITUDINE', 'DOCUMENTE_IGNORATE', `${ignored.length} document(e) marcate „Alt document” nu au fost verificate: ${ignored.map(d => d.fileName).join(', ')}.`));
+  return out;
+}
+
+const sumOf = (items, k) => items.length && items.every(i => i[k] != null) ? items.reduce((s, i) => s + i[k], 0) : null;
+const effGross = d => d.totalGrossKg ?? sumOf(d.items, 'grossKg');
+const effNet = d => d.totalNetKg ?? sumOf(d.items, 'netKg');
+const effPk = d => d.totalPackages ?? sumOf(d.items, 'packages');
+
+function ruleWeights(docs, c) {
+  const out = [];
+  for (const d of docs) {
+    if (d.totalGrossKg != null && d.totalGrossKg <= 0) out.push(F('EROARE', 'GREUTATE', 'GREUTATE_INVALIDA', `Greutatea brută trebuie să fie pozitivă (${fmtKg(d.totalGrossKg)}).`, [d]));
+    if (d.totalGrossKg != null && d.totalNetKg != null && d.totalNetKg > d.totalGrossKg)
+      out.push(F('EROARE', 'GREUTATE', 'NETA_PESTE_BRUTA', `Greutatea netă (${fmtKg(d.totalNetKg)}) este mai mare decât cea brută (${fmtKg(d.totalGrossKg)}).`, [d]));
+    d.items.forEach((it, i) => {
+      if (it.grossKg != null && it.netKg != null && it.netKg > it.grossKg)
+        out.push(F('EROARE', 'GREUTATE', 'NETA_PESTE_BRUTA_POZITIE', `Poziția ${i + 1} (${it.description || it.hsCode || ''}): netă ${fmtKg(it.netKg)} > brută ${fmtKg(it.grossKg)}.`, [d]));
+    });
+    for (const [kind, total, k, code] of [['brută', d.totalGrossKg, 'grossKg', 'SUMA_BRUTA_DIFERITA'], ['netă', d.totalNetKg, 'netKg', 'SUMA_NETA_DIFERITA']]) {
+      const s = sumOf(d.items, k);
+      if (total != null && s != null && Math.abs(total - s) > tolFor(c, total))
+        out.push(F('EROARE', 'GREUTATE', code, `Greutatea ${kind} totală (${fmtKg(total)}) nu corespunde cu suma pozițiilor (${fmtKg(s)}).`, [d]));
+    }
+  }
+  for (const [kind, get, code] of [['brută', effGross, 'GREUTATE_BRUTA_DIFERITA'], ['netă', effNet, 'GREUTATE_NETA_DIFERITA']]) {
+    const withV = docs.filter(d => get(d) != null);
+    if (withV.length < 2) continue;
+    const ref = (kind === 'brută' && withV.find(d => d.type === 'CMR')) || withV[0];
+    const rv = get(ref);
+    for (const d of withV) {
+      if (d === ref) continue;
+      const diff = Math.abs(get(d) - rv);
+      if (diff > tolFor(c, rv))
+        out.push(F('EROARE', 'GREUTATE', code, `Greutatea ${kind} diferă: ${ref.ref} = ${fmtKg(rv)}, ${d.ref} = ${fmtKg(get(d))} (diferență ${fmtKg(diff)}, ${(diff / rv * 100).toFixed(2)}%).`, [ref, d]));
+    }
+  }
+  for (const d of docs) {
+    const g = effGross(d);
+    if (g != null && d.vehiclePlate && g > c.maxPayload)
+      out.push(F('AVERTISMENT', 'GREUTATE', 'SUPRAINCARCARE', `Greutatea brută ${fmtKg(g)} depășește încărcătura plauzibilă pentru un camion (${fmtKg(c.maxPayload)}). Verificați valoarea și unitatea de măsură (kg / tone).`, [d]));
+  }
+  return out;
+}
+
+function rulePackages(docs) {
+  const out = [];
+  for (const d of docs) {
+    const s = sumOf(d.items, 'packages');
+    if (d.totalPackages != null && s != null && d.totalPackages !== s)
+      out.push(F('EROARE', 'COLETE', 'SUMA_COLETE_DIFERITA', `Total colete ${d.totalPackages} ≠ suma pozițiilor ${s}.`, [d]));
+  }
+  const withV = docs.filter(d => effPk(d) != null);
+  if (withV.length >= 2) {
+    const ref = withV.find(d => d.type === 'CMR') || withV[0];
+    for (const d of withV) if (d !== ref && effPk(d) !== effPk(ref))
+      out.push(F('EROARE', 'COLETE', 'COLETE_DIFERITE', `Număr de colete diferit: ${ref.ref} = ${effPk(ref)}, ${d.ref} = ${effPk(d)}.`, [ref, d]));
+  }
+  return out;
+}
+
+function iso6346Ok(c) {
+  const val = ch => {
+    if (/\d/.test(ch)) return +ch;
+    let v = 10;
+    for (let x = 65; x < ch.charCodeAt(0); x++) { v++; if (v % 11 === 0) v++; }
+    return v;
+  };
+  let sum = 0;
+  for (let i = 0; i < 10; i++) sum += val(c[i]) * 2 ** i;
+  return sum % 11 % 10 === +c[10];
+}
+
+function ruleTransport(docs) {
+  const out = [];
+  for (const d of docs) {
+    for (const [p, what] of [[d.vehiclePlate, 'vehicul'], [d.trailerPlate, 'remorcă']]) {
+      if (p && !/^(?=.*[A-Z])(?=.*\d)[A-Z0-9]{4,10}$/.test(normPlate(p)))
+        out.push(F('AVERTISMENT', 'TRANSPORT', 'INMATRICULARE_FORMAT', `Număr de înmatriculare ${what} suspect: „${p}”.`, [d]));
+    }
+    for (const c of d.containers) {
+      const n = normPlate(c);
+      if (!/^[A-Z]{3}[UJZ]\d{7}$/.test(n)) out.push(F('EROARE', 'TRANSPORT', 'CONTAINER_FORMAT', `Număr container invalid „${c}” (ISO 6346: 4 litere + 7 cifre).`, [d]));
+      else if (!iso6346Ok(n)) out.push(F('EROARE', 'TRANSPORT', 'CONTAINER_CIFRA_CONTROL', `Cifra de control a containerului „${c}” este greșită (posibilă greșeală de transcriere).`, [d]));
+    }
+    for (const [v, what] of [[d.countryOfLoading, 'țara de încărcare'], [d.countryOfDestination, 'țara de destinație']]) {
+      if (v && !/^[A-Z]{2}$/.test(v)) out.push(F('EROARE', 'TRANSPORT', 'COD_TARA_INVALID', `Țară nerecunoscută pentru ${what}: „${v}” (folosiți codul din 2 litere, ex. RO).`, [d]));
+    }
+    if (d.countryOfLoading && d.countryOfLoading === d.countryOfDestination)
+      out.push(F('AVERTISMENT', 'TRANSPORT', 'TRANSPORT_INTERN', `Țara de încărcare și cea de destinație sunt identice (${d.countryOfLoading}).`, [d]));
+  }
+  sameValue(docs, out, 'TRANSPORT', 'EROARE', 'VEHICUL_DIFERIT', 'Numărul de înmatriculare al vehiculului', d => d.vehiclePlate, normPlate);
+  sameValue(docs, out, 'TRANSPORT', 'EROARE', 'REMORCA_DIFERITA', 'Numărul remorcii', d => d.trailerPlate, normPlate);
+  sameValue(docs, out, 'TRANSPORT', 'EROARE', 'TARA_INCARCARE_DIFERITA', 'Țara de încărcare', d => d.countryOfLoading, normCode);
+  sameValue(docs, out, 'TRANSPORT', 'EROARE', 'TARA_DESTINATIE_DIFERITA', 'Țara de destinație', d => d.countryOfDestination, normCode);
+  sameValue(docs, out, 'TRANSPORT', 'AVERTISMENT', 'LOC_INCARCARE_DIFERIT', 'Locul încărcării', d => d.placeOfLoading, normCompany);
+  sameValue(docs, out, 'TRANSPORT', 'AVERTISMENT', 'LOC_LIVRARE_DIFERIT', 'Locul livrării', d => d.placeOfDelivery, normCompany);
+  const wc = docs.filter(d => d.containers.length);
+  if (wc.length >= 2) {
+    const key = d => d.containers.map(normPlate).sort().join(', ');
+    for (const d of wc.slice(1)) if (key(d) !== key(wc[0]))
+      out.push(F('EROARE', 'TRANSPORT', 'CONTAINERE_DIFERITE', `Containere diferite: ${wc[0].ref} = [${key(wc[0])}], ${d.ref} = [${key(d)}].`, [wc[0], d]));
+  }
+  return out;
+}
+
+function ruleParties(docs) {
+  const out = [];
+  for (const [role, get, prefix] of [['expeditor', d => d.consignor, 'EXPEDITOR'], ['destinatar', d => d.consignee, 'DESTINATAR']]) {
+    const withName = docs.filter(d => !isEmpty(get(d).name));
+    if (withName.length < 2) continue;
+    const ref = withName[0], rp = get(ref);
+    for (const d of withName.slice(1)) {
+      const p = get(d);
+      const sim = similarity(normCompany(rp.name), normCompany(p.name));
+      if (sim < 0.85) out.push(F('EROARE', 'PARTENERI', prefix + '_DIFERIT', `Nume diferit pentru ${role}: „${rp.name}” (${ref.ref}) vs „${p.name}” (${d.ref}).`, [ref, d]));
+      else if (sim < 1) out.push(F('AVERTISMENT', 'PARTENERI', prefix + '_SIMILAR', `Nume ușor diferit pentru ${role} (posibilă greșeală de scriere): „${rp.name}” vs „${p.name}”.`, [ref, d]));
+    }
+    const withId = docs.filter(d => !isEmpty(get(d).vatOrEori));
+    for (const d of withId.slice(1)) if (normCode(get(d).vatOrEori) !== normCode(get(withId[0]).vatOrEori))
+      out.push(F('EROARE', 'PARTENERI', prefix + '_EORI_DIFERIT', `Cod EORI/TVA diferit pentru ${role}: ${get(withId[0]).vatOrEori} (${withId[0].ref}) vs ${get(d).vatOrEori} (${d.ref}).`, [withId[0], d]));
+  }
+  for (const d of docs) for (const p of [d.consignor, d.consignee]) {
+    if (isEmpty(p.vatOrEori)) continue;
+    const id = normCode(p.vatOrEori);
+    if (!/^([A-Z]{2}[A-Z0-9]{1,15}|\d{2,13})$/.test(id)) out.push(F('AVERTISMENT', 'PARTENERI', 'EORI_FORMAT', `Cod EORI/TVA cu format suspect pentru „${p.name || '?'}”: „${p.vatOrEori}”.`, [d]));
+  }
+  return out;
+}
+
+const OFFICE = /^[A-Z]{2}[A-Z0-9]{6}$/;
+const validOffice = o => !isEmpty(o) && OFFICE.test(normCode(o));
+const officeCountry = o => normCode(o).slice(0, 2);
+
+function ruleOffices(docs) {
+  const out = [];
+  const pick = k => (docs.find(d => d.type === 'CMR' && d[k]) || docs.find(d => d[k]))?.[k] || null;
+  const loading = pick('countryOfLoading'), destination = pick('countryOfDestination');
+  for (const d of docs) {
+    for (const [o, role] of [[d.officeOfDeparture, 'plecare'], [d.officeOfDestination, 'destinație'], [d.officeOfExit, 'ieșire'], ...d.officesOfTransit.map(t => [t, 'tranzit'])]) {
+      if (isEmpty(o)) continue;
+      const c = normCode(o);
+      if (!OFFICE.test(c)) out.push(F('EROARE', 'VAMA', 'BIROU_FORMAT', `Cod birou vamal de ${role} invalid: „${o}” (format: 2 litere țară + 6 caractere, ex. RO123456).`, [d]));
+      else if (state.registry && !state.registry.has(c)) out.push(F('AVERTISMENT', 'VAMA', 'BIROU_NECUNOSCUT', `Biroul vamal de ${role} ${c} nu apare în lista de birouri vamale încărcată.`, [d]));
+    }
+    if (validOffice(d.officeOfDeparture) && loading && officeCountry(d.officeOfDeparture) !== loading)
+      out.push(F('EROARE', 'VAMA', 'BIROU_PLECARE_TARA', `Biroul vamal de plecare ${normCode(d.officeOfDeparture)} este în ${officeCountry(d.officeOfDeparture)}, dar marfa se încarcă în ${loading}.`, [d]));
+    if (d.type === 'TRANSIT_DECLARATION') {
+      if (validOffice(d.officeOfDestination) && destination && officeCountry(d.officeOfDestination) !== destination)
+        out.push(F('AVERTISMENT', 'VAMA', 'BIROU_DESTINATIE_TARA', `Biroul de destinație ${normCode(d.officeOfDestination)} este în ${officeCountry(d.officeOfDestination)}, dar destinația mărfii este ${destination}.`, [d]));
+      if (d.officeOfDeparture && normCode(d.officeOfDeparture) === normCode(d.officeOfDestination))
+        out.push(F('EROARE', 'VAMA', 'BIROU_PLECARE_EGAL_DESTINATIE', `Biroul de plecare și cel de destinație sunt identice (${normCode(d.officeOfDeparture)}).`, [d]));
+      const dep = validOffice(d.officeOfDeparture) ? officeCountry(d.officeOfDeparture) : null;
+      const dst = validOffice(d.officeOfDestination) ? officeCountry(d.officeOfDestination) : null;
+      if (dep && dst && dep !== dst && !d.officesOfTransit.length && (!EU.has(dep) || !EU.has(dst)))
+        out.push(F('AVERTISMENT', 'VAMA', 'LIPSA_BIROU_TRANZIT', `Tranzit ${dep} → ${dst} peste granița vamală a UE fără niciun birou de tranzit declarat.`, [d]));
+    }
+    if (d.type === 'EXPORT_DECLARATION') {
+      if (validOffice(d.officeOfDeparture) && !EU.has(officeCountry(d.officeOfDeparture)))
+        out.push(F('EROARE', 'VAMA', 'BIROU_EXPORT_NON_UE', `Biroul de export ${normCode(d.officeOfDeparture)} nu este într-un stat membru UE.`, [d]));
+      if (destination && !EU.has(destination) && isEmpty(d.officeOfExit))
+        out.push(F('EROARE', 'VAMA', 'LIPSA_BIROU_IESIRE', `Marfa pleacă în afara UE (${destination}), dar declarația de export nu are birou vamal de ieșire.`, [d]));
+      if (validOffice(d.officeOfExit) && !EU.has(officeCountry(d.officeOfExit)))
+        out.push(F('EROARE', 'VAMA', 'BIROU_IESIRE_NON_UE', `Biroul de ieșire ${normCode(d.officeOfExit)} trebuie să fie la frontiera externă a UE, nu într-o țară terță.`, [d]));
+      if (destination && EU.has(destination))
+        out.push(F('AVERTISMENT', 'VAMA', 'EXPORT_IN_UE', `Declarație de export, dar destinația (${destination}) este în UE - livrare intracomunitară?`, [d]));
+    }
+  }
+  sameValue(docs, out, 'VAMA', 'EROARE', 'BIROU_PLECARE_DIFERIT', 'Biroul vamal de plecare', d => d.officeOfDeparture, normCode);
+  sameValue(docs, out, 'VAMA', 'EROARE', 'BIROU_DESTINATIE_DIFERIT', 'Biroul vamal de destinație', d => d.officeOfDestination, normCode);
+  sameValue(docs, out, 'VAMA', 'EROARE', 'BIROU_IESIRE_DIFERIT', 'Biroul vamal de ieșire', d => d.officeOfExit, normCode);
+  return out;
+}
+
+function ruleGoods(docs) {
+  const out = [];
+  const isDecl = d => /DECLARATION/.test(d.type);
+  for (const d of docs) for (const it of d.items) {
+    if (isEmpty(it.hsCode)) continue;
+    if (!/^\d{6}(\d{2}){0,2}$/.test(normHs(it.hsCode)))
+      out.push(F('EROARE', 'MARFA', 'HS_FORMAT', `Cod HS/NC invalid „${it.hsCode}” (6, 8 sau 10 cifre).`, [d]));
+  }
+  const hs6 = d => new Set(d.items.map(i => normHs(i.hsCode || '')).filter(c => /^\d{6}(\d{2}){0,2}$/.test(c)).map(c => c.slice(0, 6)));
+  for (const inv of docs.filter(d => d.type === 'INVOICE')) {
+    const a = hs6(inv);
+    if (!a.size) continue;
+    for (const dec of docs.filter(isDecl)) {
+      const b = hs6(dec);
+      if (!b.size) continue;
+      const onlyA = [...a].filter(x => !b.has(x)), onlyB = [...b].filter(x => !a.has(x));
+      if (onlyA.length || onlyB.length)
+        out.push(F('EROARE', 'MARFA', 'HS_DIFERIT', `Codurile HS diferă între factură și declarație. Doar în factură: [${onlyA.join(', ')}]; doar în declarație: [${onlyB.join(', ')}].`, [inv, dec]));
+    }
+  }
+  return out;
+}
+
+const SEV_ORDER = { EROARE: 0, AVERTISMENT: 1, INFO: 2 };
+function runChecks() {
+  const all = state.docs.filter(d => d.kind !== 'loading');
+  const docs = all.filter(d => d.type !== 'OTHER').map(toModel);
+  const c = cfg();
+  const findings = [
+    ...ruleCompleteness(docs, all), ...ruleWeights(docs, c), ...rulePackages(docs), ...ruleTransport(docs),
+    ...ruleParties(docs), ...ruleOffices(docs), ...ruleGoods(docs),
+  ].sort((a, b) => SEV_ORDER[a.severity] - SEV_ORDER[b.severity]);
+  return { date: new Date(), docs, findings };
+}
+
+/* =====================================================================
+ *  Sugestii în formular: ce scrie în celelalte documente
+ * ===================================================================== */
+function normFor(key, v) {
+  const t = FIELD[key].compare;
+  if (t === 'kg' || t === 'int') return parseNumber(v);
+  if (t === 'plate') return normPlate(v);
+  if (t === 'country') return toIso(v);
+  if (t === 'company') return normCompany(v);
+  if (t === 'list') return splitList(v).map(normPlate).sort().join(',');
+  if (t === 'hs') return [...new Set(splitList(v).map(x => normHs(x).slice(0, 6)))].sort().join(',');
+  return normCode(v);
+}
+function sameFor(key, a, b) {
+  const t = FIELD[key].compare;
+  const x = normFor(key, a), y = normFor(key, b);
+  if (t === 'kg') return x != null && y != null && Math.abs(x - y) <= tolFor(cfg(), Math.max(x, y));
+  if (t === 'company') return similarity(x, y) >= 0.85;
+  return x === y;
+}
+function othersFor(doc, key) {
+  const groups = [];
+  for (const d of state.docs) {
+    if (d === doc || d.type === 'OTHER' || d.kind === 'loading') continue;
+    const v = d.fields[key];
+    if (isEmpty(v)) continue;
+    const g = groups.find(g => sameFor(key, g.value, v));
+    if (g) g.docs.push(d); else groups.push({ value: v, docs: [d] });
+  }
+  return groups;
+}
+
+/* =====================================================================
+ *  Interfață
+ * ===================================================================== */
+const ORIGIN_LABEL = { auto: 'citit din PDF', manual: 'introdus manual', confirmed: 'confirmat vizual', import: 'din dosar salvat', claude: 'citit de Claude - verificați' };
+
+function renderField(doc, key) {
+  const f = FIELD[key];
+  const v = doc.fields[key];
+  const origin = doc.origin[key] ? `<div class="src">${ORIGIN_LABEL[doc.origin[key]] || ''}</div>` : '';
+  let input;
+  if (f.check) {
+    input = `<label style="display:flex;gap:8px;align-items:center;padding-top:5px"><input type="checkbox" data-doc="${doc.id}" data-key="${key}" ${v === true ? 'checked' : ''}> da, am verificat pe document</label>`;
+  } else {
+    input = `<input type="text" data-doc="${doc.id}" data-key="${key}" value="${esc(v ?? '')}" placeholder="${f.list ? 'separați cu virgulă' : ''}">`;
+  }
+  let hint = '';
+  if (f.compare && doc.type !== 'OTHER') {
+    const groups = othersFor(doc, key);
+    if (groups.length) {
+      const describe = g => `<b>${esc(g.value)}</b> (${g.docs.map(d => esc(docRef(d))).join(', ')})`;
+      if (isEmpty(v)) {
+        hint = `<div class="hint info">În celelalte documente: ${groups.map(describe).join(' · ')}` +
+          (groups.length === 1 ? ` <button class="small" data-accept="${doc.id}" data-key="${key}" title="Apăsați doar dacă pe acest document vedeți aceeași valoare">✓ Pe document scrie la fel</button>` : '') + '</div>';
+      } else {
+        const diff = groups.filter(g => !sameFor(key, g.value, v));
+        hint = diff.length
+          ? `<div class="hint diff">≠ Diferă de: ${diff.map(describe).join(' · ')}</div>`
+          : `<div class="hint same">✓ Corespunde cu celelalte documente</div>`;
+      }
+    }
+  }
+  const alt = doc.alt?.[key];
+  if (alt != null) hint += `<div class="hint claude">Claude a citit altceva: <b>${esc(alt)}</b> <button class="small" data-usealt="${doc.id}" data-key="${key}">Folosește valoarea lui Claude</button></div>`;
+  if (doc.unsure?.has(key)) hint += `<div class="hint unsure">? Claude nu este sigur de această valoare - verificați pe document</div>`;
+  return `<div class="row"><label>${esc(f.label)}${REQUIRED[doc.type].includes(key) ? ' *' : ''}${origin}</label><div>${input}${hint}</div></div>`;
+}
+
+function canClaude(doc) {
+  if (!AI.sample || doc.kind === 'loading') return false;
+  if (doc.kind === 'pdf') return !!doc.lines?.length;
+  return AI.images > 0 && !!doc.blobs?.length;
+}
+function claudeButton(doc) {
+  if (!canClaude(doc)) return '';
+  return `<button class="small claude" data-claude="${doc.id}" ${doc.claudeBusy ? 'disabled' : ''}>✦ ${doc.claudeDone ? 'Recitește' : 'Citește'} cu Claude</button>`;
+}
+
+function renderDoc(doc) {
+  if (doc.kind === 'loading') {
+    return `<div class="card" id="doc-${doc.id}"><div class="card-head"><span class="spinner"></span><span class="name">${esc(doc.fileName)}</span><span class="muted">se citește...</span></div></div>`;
+  }
+  const badge = doc.kind === 'pdf' ? '<span class="badge">PDF citit automat - verificați valorile</span>'
+    : doc.kind === 'photo' ? `<span class="badge photo">${doc.scanned ? 'PDF scanat' : 'Poză'} - completați privind imaginea</span>`
+    : doc.kind === 'import' ? '<span class="badge">Din dosar salvat</span>' : '<span class="badge">Completat manual</span>';
+  const typeSel = `<select data-type="${doc.id}">${Object.entries(TYPES).map(([k, v]) => `<option value="${k}" ${k === doc.type ? 'selected' : ''}>${v}</option>`).join('')}</select>`;
+  const previews = doc.previews.length
+    ? `<div class="preview"><div class="stick">${doc.previews.map((p, i) => `<img src="${p}" data-zoom="${doc.id}:${i}" alt="previzualizare">`).join('')}
+         <div class="note">Click pe imagine pentru mărire și rotire.${doc.kind === 'pdf' && doc.fileUrl ? ` <a href="${doc.fileUrl}" target="_blank">Deschide PDF-ul</a>` : ''}</div></div></div>`
+    : '';
+  const fields = doc.type === 'OTHER'
+    ? '<div class="empty-note">Alegeți tipul documentului din listă ca să fie inclus în verificare.</div>'
+    : visibleFields(doc).map(k => renderField(doc, k)).join('') +
+      `<div class="more"><button class="small" data-showall="${doc.id}">${doc.showAll ? 'Arată doar câmpurile relevante' : 'Arată toate câmpurile'}</button></div>`;
+  const err = doc.error ? `<div class="hint diff" style="padding:8px 14px">${esc(doc.error)}</div>` : '';
+  return `<div class="card" id="doc-${doc.id}">
+    <div class="card-head"><span class="name">${esc(doc.fileName)}</span>${badge}${typeSel}<span class="spacer"></span>${claudeButton(doc)}<button class="small" data-remove="${doc.id}">Elimină</button></div>
+    ${doc.claudeBusy ? '<p class="claude-note"><span class="spinner"></span> Claude citește documentul... (prima dată vi se cere acordul)</p>' : ''}
+    ${doc.claudeNote ? `<p class="claude-note">Observația lui Claude: ${esc(doc.claudeNote)}</p>` : ''}
+    ${err}
+    <div class="card-body ${previews ? (doc.kind === 'photo' ? 'photo' : '') : 'noprev'}">${previews}<div class="form">${fields}</div></div>
+  </div>`;
+}
+
+function render() {
+  const has = state.docs.length > 0;
+  document.getElementById('docs-title').hidden = !has;
+  document.getElementById('actions').hidden = !has;
+  document.getElementById('docs').innerHTML = state.docs.map(renderDoc).join('');
+  const loading = state.docs.some(d => d.kind === 'loading');
+  document.getElementById('run').disabled = loading;
+  const eligible = state.docs.filter(canClaude);
+  const allBtn = document.getElementById('claude-all');
+  allBtn.hidden = eligible.length < 2;
+  allBtn.disabled = state.docs.some(d => d.claudeBusy);
+  document.getElementById('status').textContent = loading ? 'Se citesc documentele...' : (has ? `${state.docs.length} document(e) în dosar` : '');
+}
+
+function renderReport(rep) {
+  const n = s => rep.findings.filter(f => f.severity === s).length;
+  const errs = n('EROARE'), warns = n('AVERTISMENT');
+  const cls = errs ? 'err' : warns ? 'warn' : 'ok';
+  const verdict = errs ? 'RESPINS - documentele trebuie corectate' : warns ? 'DE VERIFICAT - există avertismente' : 'OK - nu s-au găsit neconcordanțe';
+  const items = rep.findings.map(f => `
+    <div class="finding ${f.severity}">
+      <div class="meta"><span class="sev">${f.severity}</span><span>${f.category}</span><span>${f.code}</span></div>
+      <div>${esc(f.message)}</div>
+      ${f.docs.length ? `<div class="docs meta">Documente: ${[...new Map(f.docs.map(d => [d.id, d])).values()].map(d => `<a data-goto="${d.id}">${esc(d.ref)}</a>`).join('')}</div>` : ''}
+    </div>`).join('');
+  document.getElementById('report').innerHTML = `
+    <h2>Raport de verificare</h2>
+    <div class="verdict ${cls}">${verdict}
+      <small>${rep.docs.length} documente verificate · ${errs} erori · ${warns} avertismente · ${rep.date.toLocaleString('ro-RO')}</small></div>
+    <div class="report-actions">${window.claude ? '' : '<button id="print">Printează / salvează PDF</button>'}<button id="dl-html">Descarcă raportul (.html)</button><button id="dl-report">Descarcă raportul (.json)</button></div>
+    ${items || '<p>Toate verificările au trecut.</p>'}`;
+  const pr = document.getElementById('print');
+  if (pr) pr.onclick = () => window.print();
+  document.getElementById('dl-html').onclick = () => download('raport-vamal.html', reportHtml(rep, verdict), 'text/html');
+  document.getElementById('dl-report').onclick = () => download('raport-vamal.json', JSON.stringify({
+    data: rep.date.toISOString(), verdict, documente: rep.docs.map(d => d.ref),
+    constatari: rep.findings.map(f => ({ severitate: f.severity, categorie: f.category, cod: f.code, mesaj: f.message, documente: f.docs.map(d => d.ref) })),
+  }, null, 2));
+  document.getElementById('report').scrollIntoView({ behavior: 'smooth' });
+}
+
+async function download(name, text, type = 'application/json') {
+  if (AI.downloads) {
+    try { await AI.downloads.save({ filename: name, data: text }); }
+    catch (e) { notify('Fișierul nu a fost salvat.'); }
+    return;
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type }));
+  a.download = name;
+  a.click();
+}
+
+function reportHtml(rep, verdict) {
+  const rows = rep.findings.map(f => `<tr><td>${f.severity}</td><td>${f.category}</td><td>${esc(f.message)}</td><td>${f.docs.map(d => esc(d.ref)).join('<br>')}</td></tr>`).join('');
+  return `<!DOCTYPE html><html lang="ro"><head><meta charset="utf-8"><title>Raport vamal</title>
+<style>body{font:14px/1.45 Arial,sans-serif;margin:30px;color:#111}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:6px 8px;text-align:left;vertical-align:top}th{background:#eee}h1{font-size:20px}</style></head><body>
+<h1>Raport de verificare - ${esc(verdict)}</h1><p>${rep.date.toLocaleString('ro-RO')} · Documente: ${rep.docs.map(d => esc(d.ref)).join(', ')}</p>
+<table><tr><th>Severitate</th><th>Categorie</th><th>Constatare</th><th>Documente</th></tr>${rows || '<tr><td colspan="4">Toate verificările au trecut.</td></tr>'}</table></body></html>`;
+}
+
+/* =====================================================================
+ *  Import / export dosar (compatibil cu aplicația Java)
+ * ===================================================================== */
+function isoDateToRo(s) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? `${m[3]}.${m[2]}.${m[1]}` : s; }
+function roDateToIso(s) {
+  const m = DATE.exec(s || '');
+  if (!m) return null;
+  return m[4] ? `${m[4]}-${m[5]}-${m[6]}` : `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+}
+
+function importShipment(obj, sourceName) {
+  for (const d of obj.documents || []) {
+    const items = d.items || [];
+    const hs = items.map(i => i.hsCode).filter(Boolean).join(', ');
+    const fields = {
+      number: d.number, date: isoDateToRo(d.date),
+      consignorName: d.consignor?.name, consignorId: d.consignor?.vatOrEori,
+      consigneeName: d.consignee?.name, consigneeId: d.consignee?.vatOrEori, carrierName: d.carrier?.name,
+      vehiclePlate: d.vehiclePlate, trailerPlate: d.trailerPlate, containers: (d.containerNumbers || []).join(', '),
+      countryOfLoading: d.countryOfLoading, countryOfDestination: d.countryOfDestination,
+      placeOfLoading: d.placeOfLoading, placeOfDelivery: d.placeOfDelivery,
+      officeOfDeparture: d.officeOfDeparture, officeOfDestination: d.officeOfDestination,
+      officesOfTransit: (d.officesOfTransit || []).join(', '), officeOfExit: d.officeOfExit,
+      totalPackages: d.totalPackages, totalGrossKg: d.totalGrossKg != null ? fmtNum(d.totalGrossKg) : null,
+      totalNetKg: d.totalNetKg != null ? fmtNum(d.totalNetKg) : null, hsCodes: hs, stampsOk: d.stampsOk === true,
+    };
+    for (const k of Object.keys(fields)) if (isEmpty(fields[k])) delete fields[k]; else if (typeof fields[k] === 'number') fields[k] = String(fields[k]);
+    newDoc({
+      fileName: `${sourceName} · ${d.type}`, kind: 'import', type: TYPES[d.type] ? d.type : 'OTHER', fields,
+      origin: Object.fromEntries(Object.keys(fields).map(k => [k, 'import'])),
+      items: items.map(i => ({ ...i })), itemsHs: hs,
+      extra: { consignorCountry: d.consignor?.country, consigneeCountry: d.consignee?.country },
+    });
+  }
+}
+
+async function importJson(file) {
+  try { importShipment(JSON.parse(await file.text()), file.name.replace(/\.json$/i, '')); }
+  catch (e) { notify('Fișierul JSON nu a putut fi citit: ' + e.message); }
+  render();
+}
+
+function exportShipment() {
+  const docs = state.docs.filter(d => d.type !== 'OTHER' && d.kind !== 'loading').map(doc => {
+    const m = toModel(doc);
+    return {
+      type: m.type, number: m.number, date: roDateToIso(m.date),
+      consignor: m.consignor, consignee: m.consignee, carrier: m.carrier,
+      vehiclePlate: m.vehiclePlate, trailerPlate: m.trailerPlate, containerNumbers: m.containers,
+      countryOfLoading: m.countryOfLoading, countryOfDestination: m.countryOfDestination,
+      placeOfLoading: m.placeOfLoading, placeOfDelivery: m.placeOfDelivery,
+      officeOfDeparture: m.officeOfDeparture, officeOfDestination: m.officeOfDestination,
+      officesOfTransit: m.officesOfTransit, officeOfExit: m.officeOfExit,
+      totalPackages: m.totalPackages, totalGrossKg: m.totalGrossKg, totalNetKg: m.totalNetKg,
+      items: m.items, stampsOk: m.stampsOk,
+    };
+  });
+  return { id: 'DOSAR-' + new Date().toISOString().slice(0, 10), documents: docs };
+}
+
+/* =====================================================================
+ *  Evenimente
+ * ===================================================================== */
+const drop = document.getElementById('drop');
+['dragenter', 'dragover'].forEach(e => document.addEventListener(e, ev => { ev.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach(e => document.addEventListener(e, ev => { ev.preventDefault(); if (e === 'drop' || ev.target === document.documentElement) drop.classList.remove('over'); }));
+document.addEventListener('drop', ev => { drop.classList.remove('over'); if (ev.dataTransfer?.files?.length) handleFiles(ev.dataTransfer.files); });
+document.getElementById('file-input').addEventListener('change', e => { handleFiles(e.target.files); e.target.value = ''; });
+document.getElementById('json-input').addEventListener('change', e => { if (e.target.files[0]) importJson(e.target.files[0]); e.target.value = ''; });
+document.getElementById('add-manual').onclick = () => { newDoc({ fileName: 'Document fără fișier', type: 'CMR' }); render(); };
+document.getElementById('load-example').onclick = () => {
+  try { importShipment(JSON.parse(document.getElementById('example-json').textContent), 'exemplu'); } catch (e) { notify('Exemplul nu este disponibil.'); }
+  render();
+};
+// ---------- lista de birouri vamale (EU COL) ----------
+// Aceleași reguli ca CustomsOfficeRegistry.java: XML-ul oficial COL (ReferenceNumber + CustomsOfficeUsualName)
+// sau CSV (cod;denumire, ori cu antet „Reference Number” / „Usual Name”).
+const REGISTRY_KEY = 'agent-vamal.registru-birouri';
+function parseOfficeRegistry(text) {
+  const map = new Map();
+  const put = (code, name) => { if (!map.get(code)) map.set(code, name || ''); };
+  const unesc = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
+  const t = text.replace(/^﻿/, '');
+  if (t.trimStart().startsWith('<')) {
+    const ref = /(?:<(?:[\w.-]+:)?ReferenceNumber\s*>|name\s*=\s*"ReferenceNumber"\s*>)\s*([A-Za-z]{2}[A-Za-z0-9]{6})\s*</g;
+    const nameRe = /(?:<(?:[\w.-]+:)?(?:CustomsOffice)?UsualName\s*>|name\s*=\s*"(?:CustomsOffice)?UsualName"\s*>)([^<]*)</;
+    const hits = [...t.matchAll(ref)];
+    hits.forEach((m, k) => {
+      const seg = t.slice(m.index + m[0].length, k + 1 < hits.length ? hits[k + 1].index : t.length);
+      const n = seg.match(nameRe);
+      put(m[1].toUpperCase(), n ? unesc(n[1].trim()) : '');
+    });
+    return map;
+  }
+  const unq = s => { let v = s.trim(); if (v.length >= 2 && v[0] === '"' && v.endsWith('"')) v = v.slice(1, -1).replace(/""/g, '"'); return v.trim(); };
+  const looksLikeCode = f => { const c = normCode(unq(f)); return OFFICE.test(c) && /\d/.test(c); };
+  const col = (h, keys) => { for (const k of keys) { const i = h.findIndex(x => unq(x).toLowerCase().includes(k)); if (i >= 0) return i; } return -1; };
+  let codeCol = 0, nameCol = -1, headerSeen = false;
+  for (const raw of t.split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line || line.startsWith('#')) continue;
+    const sep = line.includes(';') ? ';' : line.includes('\t') ? '\t' : ',';
+    const f = line.split(sep);
+    if (!headerSeen && !looksLikeCode(f[0])) {
+      headerSeen = true;
+      const c = col(f, ['refer', 'cod', 'code']);
+      if (c >= 0) codeCol = c;
+      nameCol = col(f, ['usual', 'name', 'denumire', 'nume']);
+      if (c >= 0 || nameCol >= 0) continue;
+    }
+    headerSeen = true;
+    if (codeCol >= f.length || !looksLikeCode(f[codeCol])) continue;
+    const nc = nameCol >= 0 ? nameCol : codeCol + 1;
+    put(normCode(unq(f[codeCol])), nc < f.length ? unq(f[nc]) : '');
+  }
+  return map;
+}
+function setRegistry(map, info, official) {
+  state.registry = map && map.size ? map : null;
+  const status = document.getElementById('registry-status');
+  status.textContent = state.registry
+    ? `${state.registry.size} birouri vamale în listă${info ? ' (' + info + ')' : ''}`
+    : 'Fără listă: se verifică doar formatul codurilor.';
+  document.getElementById('registry-forget').hidden = !state.registry || !!official;
+}
+function saveRegistry(map, info) {
+  try {
+    const csv = [...map].map(([c, n]) => c + ';' + n.replace(/[;\r\n]/g, ' ')).join('\n');
+    localStorage.setItem(REGISTRY_KEY, JSON.stringify({ info, csv }));
+    return true;
+  } catch (e) { return false; }
+}
+// Lista oficială COL inclusă în pagină la construire (web/build.py); o listă încărcată de utilizator are prioritate.
+function officialRegistry() {
+  const csv = document.getElementById('official-offices').textContent;
+  const map = parseOfficeRegistry(csv);
+  const src = (csv.match(/sursa:\s*(\S+)/) || [])[1];
+  return { map, info: 'lista oficială COL inclusă' + (src ? ', ' + src : '') };
+}
+function useOfficialRegistry() {
+  const o = officialRegistry();
+  setRegistry(o.map, o.info, true);
+}
+(function restoreRegistry() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(REGISTRY_KEY) || 'null');
+    if (saved && saved.csv) { setRegistry(parseOfficeRegistry(saved.csv), saved.info); return; }
+  } catch (e) { /* stocare indisponibilă */ }
+  useOfficialRegistry();
+})();
+document.getElementById('registry-input').addEventListener('change', async e => {
+  const file = e.target.files[0];
+  e.target.value = '';
+  if (!file) return;
+  const map = parseOfficeRegistry(await file.text());
+  if (!map.size) { notify(`Niciun cod de birou vamal găsit în ${file.name}. Lista anterioară a rămas neschimbată.`); return; }
+  const info = `${file.name}, încărcată ${new Date().toLocaleDateString('ro-RO')}`;
+  setRegistry(map, info);
+  if (!saveRegistry(map, info)) notify('Lista e folosită acum, dar browserul nu a permis salvarea ei; va trebui încărcată din nou data viitoare.');
+});
+document.getElementById('registry-forget').onclick = () => {
+  try { localStorage.removeItem(REGISTRY_KEY); } catch (e) { /* ignorat */ }
+  useOfficialRegistry();
+};
+document.getElementById('run').onclick = () => renderReport(runChecks());
+document.getElementById('save-json').onclick = () => download('dosar-vamal.json', JSON.stringify(exportShipment(), null, 2));
+let clearArmed = null;
+document.getElementById('clear').onclick = e => {
+  const b = e.currentTarget;
+  if (!clearArmed) {
+    b.textContent = 'Apăsați din nou pentru a goli';
+    clearArmed = setTimeout(() => { clearArmed = null; b.textContent = 'Golește dosarul'; }, 4000);
+    return;
+  }
+  clearTimeout(clearArmed); clearArmed = null; b.textContent = 'Golește dosarul';
+  state.docs = []; document.getElementById('report').innerHTML = ''; notify(''); render();
+};
+document.getElementById('claude-all').onclick = () => readWithClaude(state.docs.filter(canClaude));
+
+const docsEl = document.getElementById('docs');
+docsEl.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.type) { const d = state.docs.find(x => x.id === +t.dataset.type); d.type = t.value; render(); return; }
+  if (t.dataset.key) {
+    const d = state.docs.find(x => x.id === +t.dataset.doc);
+    const val = t.type === 'checkbox' ? t.checked : t.value.trim();
+    d.fields[t.dataset.key] = val;
+    d.origin[t.dataset.key] = isEmpty(val) ? undefined : 'manual';
+    render();
+  }
+});
+docsEl.addEventListener('click', e => {
+  const t = e.target.closest('[data-remove],[data-accept],[data-showall],[data-zoom],[data-claude],[data-usealt]');
+  if (!t) return;
+  if (t.dataset.remove) { state.docs = state.docs.filter(d => d.id !== +t.dataset.remove); render(); }
+  else if (t.dataset.accept) {
+    const d = state.docs.find(x => x.id === +t.dataset.accept), key = t.dataset.key;
+    const g = othersFor(d, key)[0];
+    if (g) { d.fields[key] = g.value; d.origin[key] = 'confirmed'; render(); }
+  } else if (t.dataset.showall) { const d = state.docs.find(x => x.id === +t.dataset.showall); d.showAll = !d.showAll; render(); }
+  else if (t.dataset.claude) readWithClaude([state.docs.find(x => x.id === +t.dataset.claude)]);
+  else if (t.dataset.usealt) {
+    const d = state.docs.find(x => x.id === +t.dataset.usealt), key = t.dataset.key;
+    d.fields[key] = d.alt[key]; d.origin[key] = 'claude'; delete d.alt[key]; render();
+  }
+  else if (t.dataset.zoom) { const [id, i] = t.dataset.zoom.split(':'); openModal(state.docs.find(x => x.id === +id).previews[+i]); }
+});
+document.getElementById('report').addEventListener('click', e => {
+  const a = e.target.closest('[data-goto]');
+  if (!a) return;
+  const card = document.getElementById('doc-' + a.dataset.goto);
+  if (!card) return;
+  card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  card.classList.add('highlight');
+  setTimeout(() => card.classList.remove('highlight'), 1800);
+});
+
+// mărire imagine
+let rot = 0;
+const modal = document.getElementById('modal'), modalImg = document.getElementById('modal-img');
+function openModal(src) { rot = 0; modalImg.style.transform = ''; modalImg.src = src; modal.classList.add('open'); }
+const closeModal = () => modal.classList.remove('open');
+document.getElementById('modal-close').onclick = closeModal;
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+document.getElementById('rot-left').onclick = () => { rot -= 90; modalImg.style.transform = `rotate(${rot}deg)`; };
+document.getElementById('rot-right').onclick = () => { rot += 90; modalImg.style.transform = `rotate(${rot}deg)`; };
+
+render();
+</script>
+</body>
+</html>
