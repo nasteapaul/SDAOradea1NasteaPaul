@@ -1,5 +1,25 @@
 # Agent Vamal — verificarea documentelor de transport
 
+## Varianta web (recomandată): `web/agent-vamal.html`
+
+**Un singur fișier HTML** care se deschide cu dublu-click în browser (Chrome, Edge, Firefox).
+Nu se instalează nimic, nu e nevoie de server, nu folosește niciun serviciu AI, iar documentele
+**nu părăsesc calculatorul**.
+
+1. Trageți în pagină documentele transportului: PDF-uri (factură, packing list, declarație, CMR) și poze de la șoferi.
+2. **PDF-urile** sunt citite automat (text extras local cu pdf.js); valorile găsite apar în formular și trebuie doar verificate.
+3. **Pozele** (și PDF-urile scanate) apar lângă un formular; pentru fiecare câmp pagina arată ce scrie în celelalte
+   documente, iar operatorul confirmă („Pe document scrie la fel”) sau scrie valoarea pe care o vede în poză.
+4. **Verifică dosarul** → raport cu erori și avertismente, cu link la documentul în cauză. Se poate printa sau salva ca PDF.
+5. Dosarul se poate salva ca `.json` și redeschide mai târziu (format compatibil cu aplicația Java de mai jos).
+
+Documente de test: `examples/documente-test/` (date fictive; declarația are intenționat altă greutate și alt număr de înmatriculare).
+
+Pentru dezvoltare: sursa este `web/src/app.html`; după modificări rulați `python3 web/build.py`, care include pdf.js
+(Mozilla, licență Apache 2.0, în `web/vendor/pdfjs/`) și exemplul în fișierul final.
+
+## Varianta Java (linie de comandă)
+
 Aplicație Java care primește **dosarul unui transport** (CMR, factură, packing list, declarație de
 tranzit/export) și găsește **neconcordanțele** dintre documente înainte să ajungă la vamă.
 
