@@ -106,6 +106,9 @@
   #view-kb textarea { width: 100%; min-height: 180px; font: inherit; padding: 8px; border: 1px solid var(--line); border-radius: 6px; }
   #view-kb ul { margin: 8px 0 0; padding-left: 18px; }
   #view-kb li { margin: 4px 0; }
+  .mode { margin: 0 0 14px; padding: 12px 16px; border-radius: 10px; background: var(--warn-soft); color: #5c3d00; border: 1px solid #f0d58a; }
+  .mode.on { background: #f3eefc; color: #3d2470; border-color: #ddd0f5; }
+  .mode a { color: inherit; font-weight: 600; }
   #notice { display: none; margin: 10px 0; padding: 10px 14px; border-radius: 8px; background: var(--warn-soft); color: var(--warn); }
   #notice.show { display: block; }
   @media (max-width: 860px) {
@@ -130,6 +133,7 @@
 </header>
 <main>
 <section id="view-check">
+  <div id="mode" class="mode" role="status"></div>
   <section id="intro">
     <div id="drop">
       <p class="big" id="drop-title">Trageți aici documentele transportului</p>
@@ -378,9 +382,22 @@ function ensurePdfWorker() {
 
 /* Integrare Claude: există doar când pagina e deschisă în claude.ai (altfel totul merge local). */
 const AI = { sample: null, images: 0, downloads: null };
+const AGENT_URL = 'https://claude.ai/artifact/91VYDdDiKjWiZmGfgmyzU2';
+function setMode(kind) {
+  const el = document.getElementById('mode');
+  el.classList.toggle('on', kind === 'on');
+  el.innerHTML = {
+    local: `<b>Aceasta este copia locală a aplicației, fără agent AI.</b> Verificarea merge, dar pozele se completează manual. Pentru agentul conectat la contul dumneavoastră Claude deschideți aplicația de aici: <a href="${AGENT_URL}" target="_blank" rel="noopener">${AGENT_URL}</a>`,
+    wait: 'Se conectează agentul la contul dumneavoastră Claude...',
+    off: `<b>Agentul nu s-a putut conecta în această vizualizare.</b> Verificați că sunteți autentificat în claude.ai cu contul care deține aplicația și că ați deschis-o din linkul <a href="${AGENT_URL}" target="_blank" rel="noopener">claude.ai</a> (nu dintr-un fișier descărcat sau într-o filă separată). Între timp puteți lucra manual.`,
+    on: '✦ <b>Agent conectat</b> la contul dumneavoastră Claude. Adăugați documentele: agentul le citește, le verifică și vă dă raportul.',
+  }[kind];
+}
+setMode(window.claude && typeof window.claude.use === 'function' ? 'wait' : 'local');
 if (window.claude && typeof window.claude.use === 'function') {
   claude.use('sample').then(async s => {
-    if (!s) return;
+    if (!s) { setMode('off'); return; }
+    setMode('on');
     AI.sample = s;
     const lim = await s.limits().catch(() => null);
     AI.images = lim?.images ? lim.images.maxCount : 0;
@@ -391,7 +408,7 @@ if (window.claude && typeof window.claude.use === 'function') {
     document.getElementById('ai-status').textContent = '✦ Agent conectat la contul dumneavoastră Claude' + (AI.images ? '' : ' (pozele se completează manual în această vizualizare)');
     render();
     renderKb();
-  }).catch(() => {});
+  }).catch(() => setMode('off'));
   claude.use('downloads').then(d => { AI.downloads = d; }).catch(() => {});
   initKb();
 }
@@ -995,7 +1012,7 @@ Răspunde numai cu un array JSON, câte un obiect pentru fiecare document, de fo
       session_expired: 'Sesiunea claude.ai a expirat: reautentificați-vă.',
     }[e?.code] || 'Citirea cu Claude nu a reușit. Încercați din nou sau completați manual.';
     notify(msg);
-    if (['not_granted', 'sampling_disabled', 'not_declared', 'capability_disabled', 'capability_removed'].includes(e?.code)) AI.sample = null;
+    if (['not_granted', 'sampling_disabled', 'not_declared', 'capability_disabled', 'capability_removed'].includes(e?.code)) { AI.sample = null; setMode('off'); }
     return false;
   } finally {
     sent.forEach(d => { d.claudeBusy = false; });
