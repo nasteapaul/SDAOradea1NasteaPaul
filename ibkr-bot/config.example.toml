@@ -1,0 +1,48 @@
+# Copiază acest fișier în config.toml și modifică ce e nevoie.
+
+[ibkr]
+host = "127.0.0.1"
+# IB Gateway pe contul demo: 4002.  TWS pe contul demo: 7497.
+port = 4002
+client_id = 17
+# "futures" = long și short pe futures crypto CME (strategia testată).
+# "crypto"  = crypto spot la IBKR, doar long (varianta mai slabă în test).
+mod = "futures"
+bursa_crypto = "PAXOS"        # sau "ZEROHASH", după ce îți arată `python -m bot verifica`
+tif_crypto = "IOC"
+zile_minime_expirare = 7      # trece pe contractul următor cu 7 zile înainte de expirare
+
+[buget]
+ron = 5000
+ron_pe_usd = 4.40             # cursul pe care îl folosește botul ca să transforme bugetul în USD
+
+[strategie]
+levier = 2.0                  # 1 = moderat, 2 = recomandat pentru „profitabil, nu sigur”, 3 = foarte riscant
+volatilitate_tinta = 0.40
+plafon_volatilitate = 3.0
+
+[risc]
+expunere_maxima_pe_moneda = 3.0   # plafon absolut, ca multiplu din bugetul monedei
+pierdere_maxima_pe_zi = 0.10      # închide tot dacă botul pierde 10% într-o zi (UTC)
+pierdere_maxima_totala = 0.50     # oprește botul definitiv dacă pierde jumătate din buget
+prag_minim_tranzactie = 0.15      # nu ajusta poziția pentru schimbări sub 15% din bugetul monedei
+
+# Semnalele se calculează pe prețurile Binance; ordinele merg la IBKR.
+# Simbolurile futures sunt cele ale contractelor CME „Spot-Quoted”. Verifică-le cu: python -m bot cauta BTC
+[[active]]
+semnal = "BTCUSDT"
+crypto = "BTC"
+futures = "QBTC"
+bursa_futures = "CME"
+
+[[active]]
+semnal = "ETHUSDT"
+crypto = "ETH"
+futures = "QETH"
+bursa_futures = "CME"
+
+[[active]]
+semnal = "SOLUSDT"
+crypto = "SOL"
+futures = "QSOL"
+bursa_futures = "CME"

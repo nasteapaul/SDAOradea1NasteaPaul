@@ -1,0 +1,6 @@
+config.toml
+stare/
+STOP
+.venv/
+__pycache__/
+.pytest_cache/
