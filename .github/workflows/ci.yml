@@ -45,3 +45,10 @@ jobs:
             echo "::error::web/agent-vamal.html sau web/artifact/ nu corespund cu web/src/app.html. Rulați python3 web/build.py și faceți commit."
             exit 1
           fi
+
+  medicamente:
+    name: Aplicația de medicamente (teste)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --test medicamente/teste/*.mjs
