@@ -92,10 +92,12 @@ dialog .cap { margin: 0; }
 fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 legend { padding: 0; margin-bottom: .4rem; }
 .pastile { display: flex; flex-wrap: wrap; gap: .5rem; }
-.pastile label { position: relative; display: grid; place-items: center; min-height: 2.75rem; padding: 0 .9rem; border-radius: 2rem; background: var(--hartie); box-shadow: inset 0 0 0 1px var(--linie); cursor: pointer; }
-.pastile input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
-.pastile label:has(:checked) { background: var(--verde); color: var(--pe-verde); box-shadow: none; }
-.pastile label:has(:focus-visible) { outline: 3px solid var(--verde); outline-offset: 2px; }
+.pastile label { position: relative; cursor: pointer; }
+.pastile input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; }
+.pastile span { display: grid; place-items: center; grid-auto-flow: column; gap: .35rem; min-height: 2.75rem; padding: 0 .9rem; border-radius: 2rem; background: var(--hartie); box-shadow: inset 0 0 0 1px var(--linie); }
+.pastile :checked + span { background: var(--verde); color: var(--pe-verde); box-shadow: none; }
+.pastile [type=checkbox]:checked + span::before { content: "✓"; font-weight: 700; }
+.pastile :focus-visible + span { outline: 3px solid var(--verde); outline-offset: 2px; }
 .actiuni { display: grid; gap: .5rem; }
 .rand { display: flex; gap: .5rem; }
 .rand input { flex: 1; min-width: 0; }
@@ -107,3 +109,12 @@ legend { padding: 0; margin-bottom: .4rem; }
 }
 #mesaj:empty { display: none; }
 #mesaj button { background: none; color: inherit; font-weight: 700; text-decoration: underline; padding: 0 .25rem; }
+
+button:disabled { opacity: .5; cursor: default; }
+.gasit { display: flex; gap: .25rem; align-items: flex-start; }
+.gasit > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.gasit label { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.9rem; cursor: pointer; }
+.gasit [type=checkbox] { width: 1.4rem; height: 1.4rem; accent-color: var(--verde); margin: 0; }
+.gasit p { font-size: .92rem; padding: .2rem .2rem 0; }
+.lipit { position: sticky; bottom: 0; background: var(--fond); padding: .5rem 0; }
+.cutie .simplu { padding: 0; text-align: left; }

@@ -1,6 +1,7 @@
 import {
   PENTRU, UNITATI, cantitate, cauta, citeste, nevoiAle, normal, ordoneaza, stareExpirare, stareNoua, uneste, vii,
 } from './date.js';
+import { dinNotite, textDinFisier } from './notite.js';
 
 const CHEIE = 'medicamente-v1';
 const $ = (id) => document.getElementById(id);
@@ -77,6 +78,8 @@ function cutie(m) {
     m.substanta && h('p', { class: 'sters' }, m.substanta),
     h('p', { class: 'sters' }, [nevoi, m.pentru !== PENTRU[0] && m.pentru, m.loc].filter(Boolean).join(' · ')),
     m.note && h('p', { class: 'sters' }, m.note),
+    stari.completat[1](m) && h('button', { type: 'button', class: 'simplu', onclick: () => formular(m) },
+      `Alege ${[!nevoi && 'nevoile', !m.exp && 'data expirării'].filter(Boolean).join(' și ')}`),
     st === 'expirat' && h('p', { class: 'avertisment' }, 'Expirat. Nu îl mai folosiți.'),
     m.cant !== null && h('div', { class: 'jos' },
       h('span', {}, m.cant === 0 ? 'S-a terminat' : cantitate(m.cant, m.unitate)),
@@ -95,7 +98,7 @@ const stari = {
   expirate: ['Expirate', (m) => stareExpirare(m.exp) === 'expirat', 'expirat'],
   curand: ['Expiră curând', (m) => stareExpirare(m.exp) === 'curand', 'curand'],
   terminate: ['De cumpărat', (m) => m.cant === 0, ''],
-  necategorisite: ['Fără nevoie aleasă', (m) => nevoiAle(m, stare).length === 0, ''],
+  completat: ['De completat', (m) => !m.exp || nevoiAle(m, stare).length === 0, ''],
 };
 
 let termen = '';
@@ -121,6 +124,7 @@ function ecranNevoi() {
     return [cap('Medicamentele din casă'), h('div', { class: 'gol-ecran' },
       h('p', {}, 'Luați cutiile la rând: scrieți numele, termenul de pe cutie și la ce vă ajută.'),
       h('button', { type: 'button', class: 'principal', onclick: () => formular() }, 'Adaugă primul medicament'),
+      h('button', { type: 'button', onclick: () => importNotite() }, 'Adaugă din notițe'),
       h('button', { type: 'button', class: 'simplu', onclick: () => $('fisier').click() }, 'Am primit lista de pe alt telefon'))];
   }
   const nevoi = vii(stare.nevoi).map((n) => ({ ...n, nr: toate.filter((m) => m.nevoi.includes(n.id)).length }));
@@ -210,8 +214,8 @@ function formular(med, nevoie) {
     oninput: () => { f.elements.nume.setCustomValidity(''); f.elements.an.setCustomValidity(''); },
   },
   camp('Nume', h('input', { name: 'nume', value: med?.nume ?? '', maxlength: '120', autocomplete: 'off', required: true })),
-  h('fieldset', {}, h('legend', {}, 'La ce ajută'), h('div', { class: 'pastile' }, vii(stare.nevoi).map((n) => h('label', {},
-    h('input', { type: 'checkbox', name: 'nevoi', value: n.id, checked: med ? med.nevoi.includes(n.id) : n.id === nevoie }), n.nume)))),
+  h('fieldset', {}, h('legend', {}, 'La ce ajută (alegeți una sau mai multe)'), h('div', { class: 'pastile' }, vii(stare.nevoi).map((n) => h('label', {},
+    h('input', { type: 'checkbox', name: 'nevoi', value: n.id, checked: med ? med.nevoi.includes(n.id) : n.id === nevoie }), h('span', {}, n.nume))))),
   h('fieldset', {}, h('legend', {}, 'Expiră în'), h('div', { class: 'doua' },
     h('select', { name: 'luna', 'aria-label': 'Luna expirării' }, optiuni([['', 'Luna'],
       ...Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, '0')).map((l) => [l, l])], luna)),
@@ -220,7 +224,7 @@ function formular(med, nevoie) {
     camp('Câte aveți', h('input', { name: 'cant', type: 'number', inputmode: 'numeric', min: '0', max: '9999', step: '1', value: String(med?.cant ?? '') })),
     camp('Ce fel', h('select', { name: 'unitate' }, optiuni(Object.keys(UNITATI).map((u) => [u, u]), med?.unitate ?? 'comprimate')))),
   h('fieldset', {}, h('legend', {}, 'Pentru cine'), h('div', { class: 'pastile' }, PENTRU.map((p) => h('label', {},
-    h('input', { type: 'radio', name: 'pentru', value: p, checked: p === (med?.pentru ?? PENTRU[0]) }), p)))),
+    h('input', { type: 'radio', name: 'pentru', value: p, checked: p === (med?.pentru ?? PENTRU[0]) }), h('span', {}, p))))),
   camp('Substanța activă (opțional)', h('input', { name: 'substanta', value: med?.substanta ?? '', maxlength: '120', placeholder: 'de ex. ibuprofen 400 mg', autocomplete: 'off' })),
   camp('Unde îl țineți (opțional)', h('input', { name: 'loc', value: med?.loc ?? '', maxlength: '120', placeholder: 'de ex. sertarul din baie', autocomplete: 'off' })),
   camp('Notițe (opțional)', h('textarea', { name: 'note', rows: 2, maxLength: 500 }, med?.note ?? '')),
@@ -241,6 +245,7 @@ function meniu() {
   const instalata = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   deschide('Opțiuni', h('div', { class: 'continut' },
     h('div', { class: 'actiuni' },
+      h('button', { type: 'button', onclick: () => importNotite() }, 'Adaugă din notițe'),
       h('button', { type: 'button', onclick: editorNevoi }, 'Modifică nevoile'),
       h('button', { type: 'button', onclick: trimite }, 'Trimite lista pe alt telefon'),
       h('button', { type: 'button', onclick: () => $('fisier').click() }, 'Adaugă lista primită')),
@@ -291,6 +296,83 @@ function editorNevoi() {
     }, 'Șterge')))));
 }
 
+// ---------- Import din notițe ----------
+
+function importNotite(text = '', eroare = '') {
+  const zona = h('textarea', { 'aria-label': 'Textul notiței', rows: 7, placeholder: 'Nurofen\nSmecta - diaree\nPanadol exp 03/2027' });
+  zona.value = text;
+  const stareFisier = h('p', { class: eroare ? 'avertisment' : 'sters', role: 'status' }, eroare);
+  // Fără „accept”: iPhone-ul ar ascunde unele fișiere, de ex. .md.
+  const fisier = h('input', {
+    type: 'file', hidden: true,
+    onchange: async () => {
+      const ales = fisier.files[0];
+      if (!ales) return;
+      stareFisier.className = 'sters';
+      stareFisier.textContent = 'Citesc fișierul…';
+      let continut;
+      try {
+        continut = await textDinFisier(ales);
+      } catch (e) {
+        if (!stareFisier.isConnected) return;
+        importNotite(zona.value, e.message === 'internet' ? 'Pentru fișiere PDF e nevoie de internet. Conectați-vă și încercați din nou.'
+          : 'Nu pot citi acest tip de fișier. Deschideți notița, copiați textul și lipiți-l aici.');
+        return;
+      }
+      if (!stareFisier.isConnected) return;
+      try { adaugaLista(citeste(continut)); return; } catch { /* nu e lista aplicației, deci e o notiță */ }
+      arata(continut, 'În fișier nu este text, poate doar o poză sau scris de mână. Copiați textul din notiță și lipiți-l aici.');
+    },
+  });
+  const arata = (continut, gol) => {
+    const gasite = dinNotite(continut, stare);
+    if (gasite.length) verificaNotite(gasite, continut);
+    else importNotite(continut.trim(), gol);
+  };
+  deschide('Adaugă din notițe', h('form', {
+    onsubmit: (e) => { e.preventDefault(); arata(zona.value, 'Lipiți întâi textul notiței.'); },
+  },
+  h('button', { type: 'button', onclick: () => fisier.click() }, 'Alege fișierul'), fisier, stareFisier,
+  camp('Sau lipiți textul, câte un medicament pe rând', zona),
+  h('button', { type: 'submit', class: 'principal' }, 'Continuă')));
+}
+
+function verificaNotite(gasite, text) {
+  const buton = h('button', { type: 'submit', class: 'principal' });
+  const numeNevoi = (ids) => vii(stare.nevoi).filter((n) => ids.includes(n.id)).map((n) => n.nume).join(', ');
+  const randuri = gasite.map((g) => {
+    const bifa = h('input', { type: 'checkbox', checked: g.ales, 'aria-label': `Adaugă ${g.nume}`, onchange: () => numara() });
+    const nume = h('input', { value: g.nume, maxlength: '120', 'aria-label': 'Nume' });
+    const detalii = [g.exista && 'Apare deja în listă', g.exp && `EXP ${arataExp(g.exp)}`, numeNevoi(g.nevoi), g.note].filter(Boolean).join(' · ');
+    return { g, bifa, nume, el: h('div', { class: 'gasit' }, h('label', {}, bifa), h('div', {}, nume, detalii && h('p', { class: 'sters' }, detalii))) };
+  });
+  const alese = () => randuri.filter((r) => r.bifa.checked && r.nume.value.trim());
+  const numara = () => { buton.disabled = !alese().length; buton.textContent = `Adaugă ${numar(alese().length)}`; };
+  numara();
+  deschide('Verificați lista', h('form', {
+    oninput: numara,
+    onsubmit: (e) => {
+      e.preventDefault();
+      const veche = stare;
+      const noi = alese().map(({ g, nume }) => ({
+        id: crypto.randomUUID(), nume: nume.value.trim(), substanta: '', cant: null, unitate: 'comprimate', exp: g.exp,
+        pentru: PENTRU[0], nevoi: g.nevoi, loc: '', note: g.note, m: Date.now(), sters: false,
+      }));
+      if (!noi.length) return;
+      stare = { ...stare, med: [...stare.med, ...noi] };
+      if (!salveaza()) { stare = veche; return; }
+      fereastra.close();
+      const ruta = noi.some(stari.completat[1]) ? '#/stare/completat' : '#/toate';
+      if (location.hash === ruta) deseneaza(); else location.hash = ruta;
+      mesaj(`Am adăugat ${numar(noi.length)}.`);
+    },
+  },
+  h('p', { class: 'sters' }, 'Debifați rândurile care nu sunt medicamente. Nevoile și datele le completați după aceea.'),
+  randuri.map((r) => r.el),
+  h('div', { class: 'actiuni lipit' }, buton,
+    h('button', { type: 'button', class: 'simplu', onclick: () => importNotite(text) }, 'Înapoi la text'))));
+}
+
 // ---------- Schimbul de liste între telefoane ----------
 
 async function trimite() {
@@ -311,6 +393,15 @@ async function trimite() {
   mesaj(`Am descărcat fișierul ${nume}.`);
 }
 
+function adaugaLista(primita) {
+  const veche = stare;
+  stare = uneste(stare, primita);
+  fereastra.close();
+  if (salveaza()) mesaj(`Listele sunt unite: aveți ${numar(vii(stare.med).length)}.`);
+  else stare = veche;
+  deseneaza();
+}
+
 $('fisier').addEventListener('change', async (e) => {
   const fisier = e.target.files[0];
   e.target.value = '';
@@ -323,12 +414,7 @@ $('fisier').addEventListener('change', async (e) => {
     mesaj('Fișierul acesta nu este o listă trimisă din aplicație.');
     return;
   }
-  const veche = stare;
-  stare = uneste(stare, primita);
-  fereastra.close();
-  if (salveaza()) mesaj(`Listele sunt unite: aveți ${numar(vii(stare.med).length)}.`);
-  else stare = veche;
-  deseneaza();
+  adaugaLista(primita);
 });
 
 $('adauga').addEventListener('click', () => {

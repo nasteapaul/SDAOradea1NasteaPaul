@@ -1,7 +1,7 @@
 // Măriți versiunea la fiecare modificare a aplicației, altfel telefoanele păstrează varianta veche.
 const PREFIX = 'medicamente-';
-const CACHE = PREFIX + '1';
-const FISIERE = ['./', 'app.js', 'date.js', 'stil.css', 'manifest.webmanifest', 'icoane/180.png', 'icoane/192.png', 'icoane/512.png'];
+const CACHE = PREFIX + '2';
+const FISIERE = ['./', 'app.js', 'date.js', 'notite.js', 'stil.css', 'manifest.webmanifest', 'icoane/180.png', 'icoane/192.png', 'icoane/512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE)
